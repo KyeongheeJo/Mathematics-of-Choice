@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서로의 수를 읽다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게.
+   IDEA: 보수표에서 균형을 찾고, 직접 반복 게임을 두고, 전략들의 대회와 생태계를 돌린다.
+   COLOUR: 짙은 파랑 #1F4E79, 초록 #3E8E5E(협력), 빨강 #B33A3A(배신), 금색 #C8961E(균형). 전략 색 여러 개. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--grn:#3E8E5E;--red:#B33A3A;--gold:#C8961E;--panel:#f6f7f9;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--grn:#7cc49a;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--grn:#7cc49a;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.c{background:var(--grn);border-color:var(--grn);color:#fff;font-weight:700}
+button.d{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mx{border-collapse:separate;border-spacing:6px;margin:8px auto 0;font-variant-numeric:tabular-nums}
+.mx th{font-size:13.5px;color:var(--mute);font-weight:500;padding:4px}
+.mx td{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;text-align:center;min-width:110px;font-size:15px;position:relative}
+.mx td.ne{background:var(--hi);border:2px solid var(--gold)}
+.mx .a{color:var(--navy);font-weight:700}.mx .b{color:var(--grn);font-weight:700}
+.mx .br{font-size:12px;color:var(--gold);font-weight:700;display:block}
+select{font:inherit;font-size:15px;min-height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%}
+.env{margin-top:10px;font-size:14.5px;padding:8px 10px;border:1px dashed var(--rule);border-radius:8px;background:var(--bg)}
+.lab{display:flex;flex-direction:column;gap:12px;font-size:12px;color:var(--mute);justify-content:flex-start;margin-right:4px}.lab span{height:26px;display:flex;align-items:center}
+.hist{position:relative;display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.mv{display:flex;flex-direction:column;gap:12px;align-items:center;font-size:11px;color:var(--mute)}
+.mv{margin-right:18px}.mv i{width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;font-size:12px}
+.score{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.num{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.num b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.num span{font-size:13px;color:var(--mute)}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px;margin-top:8px}
+.chk label{display:flex;gap:8px;align-items:flex-start;font-size:14px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--navy)}
+.chk b{display:block;font-size:14.5px}
+.chk small{color:var(--mute);font-size:12.5px;line-height:1.4}
+label.rg{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label.rg output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.rank{display:grid;gap:6px;margin-top:8px}
+.rk{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.rk .t{height:16px;border-radius:4px;background:var(--rule);overflow:hidden}.rk .t i{display:block;height:100%}
+.chart{position:relative;height:300px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.mx td{min-width:80px;padding:8px}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>서로의 수를 읽다</h1>
+<p class="lede">『선택의 수학』 14장의 실험대입니다. 보수표에서 내시 균형을 찾아보고, 반복 죄수의 딜레마를 직접 두어 본 뒤, 액설로드처럼 여러 전략을 겨루게 하고 세대를 거듭시켜 협력이 살아남는지 봅니다.</p>
+
+<h2 class="sec">실험 하나 · 균형은 어디에 있나</h2>
+<p class="lede">게임을 고르면 두 사람의 보수표가 나옵니다. 각 칸의 ‘최선’ 표시는 상대의 수를 전제로 그 사람에게 가장 좋은 대응입니다. 두 사람 모두 최선인 칸, 곧 누구도 혼자 바꿔서 나아질 수 없는 칸이 내시 균형입니다.</p>
+<div class="btns" role="group" aria-label="게임"><button data-g="pd" class="on">두 죄수 (그림 32)</button><button data-g="chicken">치킨 게임</button><button data-g="rps">가위바위보 (그림 33)</button></div>
+<div class="two"><div class="card"><table class="mx" id="mx"></table></div><div class="card"><div class="status" id="st1" style="margin-top:0" aria-live="polite"></div></div></div>
+
+<h2 class="sec">실험 둘 · 반복 죄수의 딜레마 직접 두기</h2>
+<p class="lede">상대 전략을 하나 고르고, 판마다 협력할지 배신할지 정하세요. 두 사람은 한 판에 <b>동시에</b> 냅니다. 상대는 이번 판의 내 수를 보지 못하고, 지난 판까지의 기록만 보고 미리 정해 둡니다. 몇 판으로 끝나는지는 미리 알려 주지 않습니다. 점수는 액설로드 대회와 같습니다: 둘 다 협력 3점씩, 둘 다 배신 1점씩, 혼자 배신하면 5점과 0점.</p>
+<div class="two">
+  <div class="card"><label for="opp" style="font-weight:500">상대</label> <select id="opp"></select>
+    <div class="btns"><button class="c" id="mC">협력</button><button class="d" id="mD">배신</button><button id="mR">새 상대와 다시</button></div>
+    <div class="env" id="env" aria-live="polite"></div><div class="hist" id="hist" aria-label="지금까지의 수"></div><small id="arrnote" style="margin-top:6px"></small></div>
+  <div class="card"><div class="score"><div class="num"><b id="me"></b><span>내 점수</span></div><div class="num"><b id="op"></b><span>상대 점수</span></div></div>
+    <div class="status" id="st2" aria-live="polite"></div></div>
+</div>
+
+<h2 class="sec">실험 셋 · 액설로드의 대회 (그림 35)</h2>
+<p class="lede">참가 전략을 고르고 대회를 엽니다. 모든 전략이 서로, 그리고 자기 복제본과 200판씩 겨루고, 판당 평균 점수로 순위를 매깁니다. 아래 그래프는 점수가 높은 전략일수록 다음 세대에 더 많이 퍼지는 ‘생태계’를 50세대 돌린 결과입니다.</p>
+<div class="card" style="margin-top:12px"><div class="chk" id="field"></div>
+  <label class="rg" for="noise" style="max-width:520px">실수 확률 (의도와 반대로 둘 확률) <output id="noiseo"></output></label><input id="noise" type="range" min="0" max="0.1" step="0.01" value="0" style="max-width:520px">
+  <div class="btns"><button id="go" class="on">대회 열기</button></div></div>
+<div class="two">
+  <div class="card"><h3>대회 순위 (판당 평균 점수)</h3><div class="rank" id="rank"></div></div>
+  <div class="card"><h3>생태계: 세대에 따른 전략의 몫</h3><div class="chart"><svg id="eco" role="img" aria-label="세대에 따른 전략의 몫"></svg></div></div>
+</div>
+<div class="status" id="st3" aria-live="polite" style="background:var(--panel)"></div>
+
+<p class="note">실험 하나의 두 죄수 보수표는 책 본문의 형량(년)을 그대로 쓰며 작을수록 좋습니다. 치킨 게임과 가위바위보의 숫자는 설명을 위해 정한 값입니다. 가위바위보에는 순수 전략의 균형이 없고, 셋을 1/3씩 섞는 혼합전략만이 균형입니다.<br>
+실험 셋의 전략 가운데 ‘몰래 배신’과 ‘떠보기꾼’은 액설로드 대회에 실제로 나왔던 전략의 생각을 단순하게 옮긴 것입니다. 무작위가 섞인 전략이 있어 대회를 열 때마다 점수가 조금씩 달라지며, 대회는 매번 10번 되풀이해 평균합니다. 어떤 전략이 이기는지는 누가 참가하느냐에 크게 달려 있습니다. 액설로드도 이 점을 강조했습니다. 생태계는 각 전략의 몫에 그 세대의 평균 점수를 곱해 다음 세대의 몫을 정합니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+/* 실험 하나 */
+const GM={pd:{r:['입 다물기','자백'],c:['입 다물기','자백'],u:[[[-1,-1],[-5,0]],[[0,-5],[-3,-3]]],fmt:v=>v===0?'석방':`${-v}년`,unit:'형량(짧을수록 좋음)'},
+  chicken:{r:['꺾기','직진'],c:['꺾기','직진'],u:[[[0,0],[-1,1]],[[1,-1],[-10,-10]]],fmt:v=>v>0?`+${v}`:String(v),unit:'보수'},
+  rps:{r:['가위','바위','보'],c:['가위','바위','보'],u:[[[0,0],[-1,1],[1,-1]],[[1,-1],[0,0],[-1,1]],[[-1,1],[1,-1],[0,0]]],fmt:v=>v>0?'이김':v<0?'짐':'비김',unit:'승패'}};
+let GK='pd';
+function render1(){document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===GK));const g=GM[GK],R=g.r.length,C=g.c.length;
+  const brA=(j)=>{const m=Math.max(...g.u.map(r=>r[j][0]));return g.u.map(r=>r[j][0]===m)},brB=(i)=>{const m=Math.max(...g.u[i].map(x=>x[1]));return g.u[i].map(x=>x[1]===m)};
+  const ne=[];let h=`<tr><th></th><th colspan="${C}">사람 2</th></tr><tr><th>사람 1</th>${g.c.map(c=>`<th class="b">${c}</th>`).join('')}</tr>`;
+  for(let i=0;i<R;i++){h+=`<tr><th class="a">${g.r[i]}</th>`;for(let j=0;j<C;j++){const a=brA(j)[i],b=brB(i)[j],n=a&&b;if(n)ne.push([i,j]);const[u1,u2]=g.u[i][j];
+    h+=`<td class="${n?'ne':''}"><span class="a">${g.fmt(u1)}</span> / <span class="b">${g.fmt(u2)}</span><span class="br">${a?'1의 최선':''}${a&&b?' · ':''}${b?'2의 최선':''}</span></td>`}h+='</tr>'}
+  $('mx').innerHTML=h;
+  $('st1').innerHTML=GK==='pd'?`사람 2가 입을 다물든 자백하든, 사람 1에게는 자백이 최선입니다(우월전략). 사람 2도 마찬가지입니다. 그래서 <b>(자백, 자백)</b>이 유일한 내시 균형이고, 둘은 각자 3년을 삽니다. 함께 입을 다물었다면 1년이었는데도, 그 칸에서는 누구든 혼자 자백으로 바꾸면 석방되니 버티지 못합니다.`
+    :GK==='chicken'?`내시 균형이 둘입니다: <b>(꺾기, 직진)</b>과 <b>(직진, 꺾기)</b>. 둘 다 안정적이지만 누가 영웅이 될지는 정해지지 않습니다. 둘 다 직진하는 칸은 파멸(−10)이고, 균형이 아닙니다.`
+    :`어떤 칸에도 두 사람의 ‘최선’이 함께 있지 않습니다. 순수 전략의 균형이 없습니다. 무엇이든 정해 두면 상대가 그것을 이기는 수로 바꿉니다. 셋을 정확히 1/3씩 무작위로 섞으면, 상대가 무엇을 내든 이길 확률과 질 확률이 같아집니다. 이것이 유일한 균형(혼합전략)입니다.`}
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{GK=b.dataset.g;render1()}));
+
+/* 전략 */
+const ST={
+  tft:{n:'팃포탯',d:'첫판은 협력, 그다음은 상대가 직전에 한 대로',f:(m,o)=>o.length?o[o.length-1]:'C'},
+  allc:{n:'항상 협력',d:'무슨 일이 있어도 협력',f:()=>'C'},
+  alld:{n:'항상 배신',d:'무슨 일이 있어도 배신',f:()=>'D'},
+  rand:{n:'무작위',d:'반반으로 협력·배신',f:()=>Math.random()<.5?'C':'D'},
+  joss:{n:'몰래 배신',d:'팃포탯처럼 하되, 협력할 차례에 10%로 몰래 배신',f:(m,o)=>{const v=o.length?o[o.length-1]:'C';return v==='C'&&Math.random()<.1?'D':v}},
+  grim:{n:'원한',d:'한 번이라도 배신당하면 끝까지 배신',f:(m,o)=>o.includes('D')?'D':'C'},
+  tester:{n:'떠보기꾼',d:'첫판에 배신해 떠보고, 상대가 갚지 않으면 번갈아 배신하며 이용',f:(m,o)=>{const n=m.length;if(n===0)return'D';if(n<3)return'C';if(o.slice(0,3).includes('D'))return o[o.length-1];return n%2?'D':'C'}},
+  gtft:{n:'너그러운 팃포탯',d:'팃포탯이되, 배신당해도 1/3은 용서하고 협력',f:(m,o)=>!o.length||o[o.length-1]==='C'?'C':(Math.random()<1/3?'C':'D')},
+  tf2t:{n:'두 번 참기',d:'두 판 연속 배신당해야 한 번 갚음',f:(m,o)=>o.length>=2&&o[o.length-1]==='D'&&o[o.length-2]==='D'?'D':'C'},
+  pav:{n:'파블로프',d:'점수가 좋으면 하던 대로, 나쁘면 바꾸기',f:(m,o)=>{if(!m.length)return'C';return m[m.length-1]===o[o.length-1]?'C':'D'}}};
+const KEYS=Object.keys(ST),COL={tft:'#1F4E79',allc:'#3E8E5E',alld:'#B33A3A',rand:'#8a8f98',joss:'#C8961E',grim:'#9a4a4a',tester:'#8A5FA8',gtft:'#2E74B5',tf2t:'#5FA88A',pav:'#B5762E'};
+const PAY={CC:[3,3],CD:[0,5],DC:[5,0],DD:[1,1]};
+
+/* 실험 둘 */
+const G2={opp:'tft',me:[],op:[],sm:0,so:0,len:0,done:false};
+$('opp').innerHTML=KEYS.map(k=>`<option value="${k}">${ST[k].n}</option>`).join('')+'<option value="secret">비밀 (무작위로 하나)</option>';
+function new2(){const v=$('opp').value;G2.opp=v==='secret'?KEYS[Math.floor(Math.random()*KEYS.length)]:v;G2.secret=v==='secret';G2.me=[];G2.op=[];G2.sm=G2.so=0;G2.len=8+Math.floor(Math.random()*7);G2.done=false;G2.pend=ST[G2.opp].f([],[]);G2.why='';render2()}
+const W=x=>x==='C'?'협력':'배신';
+function follows(k,i){// 상대의 i번째 수가 나의 i-1번째 수를 따라 한 것인가
+  if(G2.secret||i<1)return false;if(k==='tft')return true;if(k==='joss'||k==='gtft')return G2.op[i]===G2.me[i-1];if(k==='tester')return i>=3&&G2.me.slice(0,3).includes('D');return false}
+function drawArrows(){const h=$('hist'),old=h.querySelector('svg.arr');if(old)old.remove();const cols=h.querySelectorAll('.mv');if(cols.length<2)return;
+  const hb=h.getBoundingClientRect();let p='',any=false;const c=css('--gold');
+  for(let i=1;i<cols.length;i++){if(!follows(G2.opp,i))continue;any=true;const a=cols[i-1].children[0].getBoundingClientRect(),b=cols[i].children[1].getBoundingClientRect();
+    const x1=a.right-hb.left+1,y1=a.bottom-hb.top-2,x2=b.left-hb.left-1,y2=b.top-hb.top+2;p+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.4" marker-end="url(#ah2)"/>`}
+  if(!any)return;h.insertAdjacentHTML('beforeend',`<svg class="arr" style="position:absolute;left:0;top:0;width:${hb.width}px;height:${hb.height}px;pointer-events:none;overflow:visible" aria-hidden="true"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker></defs>${p}</svg>`)}
+function reason(k,me,op,y){const n=me.length,last=n?me[n-1]:null;switch(k){
+ case 'tft':return n===0?'팃포탯은 첫판에 무조건 협력합니다.':`팃포탯은 당신이 지난 판(${n}판)에 ${W(last)}한 것을 보고 ${W(y)}했습니다.`;
+ case 'allc':return '항상 협력은 무슨 일이 있어도 협력합니다.';case 'alld':return '항상 배신은 무슨 일이 있어도 배신합니다.';
+ case 'rand':return '무작위는 동전을 던져 정합니다.';
+ case 'joss':return n===0?'첫판이라 협력했습니다.':(last==='C'&&y==='D'?'지난 판에 당신이 협력했지만, 몰래 배신했습니다(10% 확률).':`당신이 지난 판에 ${W(last)}한 것을 따라 ${W(y)}했습니다.`);
+ case 'grim':return me.includes('D')?'당신이 한 번 배신한 뒤로는 끝까지 배신합니다.':'아직 배신당한 적이 없어 협력합니다.';
+ case 'tester':return n===0?'첫판에 배신해 떠봅니다.':n<3?'떠본 뒤 잠시 협력합니다.':(me.slice(0,3).includes('D')?`당신이 갚을 줄 알아서, 팃포탯처럼 지난 판의 ${W(last)}을 따라 합니다.`:'당신이 갚지 않아서, 번갈아 배신하며 이용합니다.');
+ case 'gtft':return n===0?'첫판이라 협력했습니다.':last==='C'?'당신이 지난 판에 협력해서 협력했습니다.':(y==='C'?'당신이 지난 판에 배신했지만 용서했습니다(1/3 확률).':'당신이 지난 판에 배신해서 되갚았습니다.');
+ case 'tf2t':return y==='D'?'당신이 두 판 연속 배신해서 한 번 갚았습니다.':'두 판 연속 배신당하기 전까지는 협력합니다.';
+ case 'pav':return n===0?'첫판이라 협력했습니다.':(op[n-1]===last?'지난 판 결과가 좋아서(둘 다 같은 수) 협력했습니다.':'지난 판 결과가 나빠서(서로 다른 수) 배신했습니다.');}return ''}
+function play(x){if(G2.done)return;const y=G2.pend;G2.why=reason(G2.opp,G2.me.slice(),G2.op.slice(),y);G2.me.push(x);G2.op.push(y);const p=PAY[x+y];G2.sm+=p[0];G2.so+=p[1];if(G2.me.length>=G2.len)G2.done=true;else G2.pend=ST[G2.opp].f(G2.op,G2.me);render2()}
+function render2(){$('me').textContent=G2.sm;$('op').textContent=G2.so;$('mC').disabled=$('mD').disabled=G2.done;
+  $('env').innerHTML=G2.done?'게임이 끝났습니다.':`<b>${G2.me.length+1}판</b> · 상대는 이번 판의 수를 이미 정해 봉투에 넣었습니다 ✉. 당신의 수를 고르면 두 봉투를 동시에 엽니다.`;
+  $('hist').innerHTML=(G2.me.length?'<div class="lab"><span>나</span><span>상대</span></div>':'')+G2.me.map((x,i)=>`<div class="mv"><i style="background:${x==='C'?css('--grn'):css('--red')}">${x==='C'?'협':'배'}</i><i style="background:${G2.op[i]==='C'?css('--grn'):css('--red')}">${G2.op[i]==='C'?'협':'배'}</i>${i+1}</div>`).join('')+(G2.me.length?'':'<span style="color:var(--mute);font-size:14px">두면 윗줄에 내 수, 아랫줄에 상대의 수가 쌓입니다.</span>');
+  drawArrows();$('arrnote').textContent=G2.me.length>1&&!G2.secret&&['tft','joss','gtft','tester'].includes(G2.opp)?'금색 화살표: 상대가 나의 지난 판 수를 다음 판에 그대로 따라 한 자리입니다.':'';
+  const n=G2.me.length,cc=G2.me.filter((x,i)=>x==='C'&&G2.op[i]==='C').length;
+  $('st2').textContent=!n?`상대: ${G2.secret?'비밀':ST[G2.opp].n}. ${G2.secret?'누구인지 맞혀 보세요.':ST[G2.opp].d+'.'}`
+    :G2.done?`${n}판으로 끝났습니다. 나 ${G2.sm}점, 상대 ${G2.so}점. 함께 협력한 판이 ${cc}번입니다.`+(G2.secret?` 상대는 ‘${ST[G2.opp].n}’였습니다(${ST[G2.opp].d}).`:'')+(cc<n?` 끝까지 서로 협력했다면 둘 다 ${3*n}점이었습니다.`:'')
+    :`${n}판: 나 ${W(G2.me[n-1])}, 상대 ${W(G2.op[n-1])}. `+(G2.secret?'':G2.why)}
+$('mC').addEventListener('click',()=>play('C'));$('mD').addEventListener('click',()=>play('D'));$('mR').addEventListener('click',new2);$('opp').addEventListener('change',new2);
+
+/* 실험 셋 */
+const DEF=new Set(['tft','allc','alld','rand','joss','grim','tester']);
+$('field').innerHTML=KEYS.map(k=>`<label><input type="checkbox" value="${k}" ${DEF.has(k)?'checked':''}><span><b><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COL[k]};margin-right:5px"></span>${ST[k].n}</b><small>${ST[k].d}</small></span></label>`).join('');
+function match(a,b,R,noise){const ma=[],mb=[];let sa=0,sb=0;for(let r=0;r<R;r++){let x=ST[a].f(ma,mb),y=ST[b].f(mb,ma);if(Math.random()<noise)x=x==='C'?'D':'C';if(Math.random()<noise)y=y==='C'?'D':'C';ma.push(x);mb.push(y);const p=PAY[x+y];sa+=p[0];sb+=p[1]}return[sa/R,sb/R]}
+function run(){const field=[...$('field').querySelectorAll('input:checked')].map(i=>i.value),noise=+$('noise').value;if(field.length<2){$('st3').textContent='전략을 둘 이상 골라 주세요.';return}
+  const n=field.length,M=field.map(()=>new Array(n).fill(0)),REPS=10;
+  for(let r=0;r<REPS;r++)for(let i=0;i<n;i++)for(let j=i;j<n;j++){const[a,b]=match(field[i],field[j],200,noise);M[i][j]+=a/REPS;if(i!==j)M[j][i]+=b/REPS}
+  const sc=field.map((_,i)=>M[i].reduce((a,b)=>a+b,0)/n),ord=field.map((k,i)=>[k,sc[i]]).sort((a,b)=>b[1]-a[1]);
+  $('rank').innerHTML=ord.map(([k,v])=>`<div class="rk"><span>${ST[k].n}</span><div class="t"><i style="width:${v/5*100}%;background:${COL[k]}"></i></div><span>${v.toFixed(2)}</span></div>`).join('');
+  // ecology
+  let x=field.map(()=>1/n);const H=[x.slice()];for(let g=0;g<50;g++){const f=field.map((_,i)=>M[i].reduce((a,m,j)=>a+m*x[j],0));const z=x.reduce((a,xi,i)=>a+xi*f[i],0);x=x.map((xi,i)=>xi*f[i]/z);H.push(x.slice())}
+  drawEco(field,H);
+  const fin=field.map((k,i)=>[k,H[H.length-1][i]]).sort((a,b)=>b[1]-a[1]),nice=['tft','allc','grim','gtft','tf2t','pav'];
+  const coop=fin.filter(([k])=>nice.includes(k)).reduce((a,[,v])=>a+v,0);
+  $('st3').textContent=`대회 1위는 ‘${ST[ord[0][0]].n}’(판당 ${ord[0][1].toFixed(2)}점). 50세대 뒤 생태계에서 가장 많이 남은 전략은 ‘${ST[fin[0][0]].n}’(${(fin[0][1]*100).toFixed(0)}%)이고, 먼저 배신하지 않는 ‘신사적’ 전략들이 모두 합쳐 ${(coop*100).toFixed(0)}%를 차지합니다.`+(noise>0&&field.includes('tft')&&field.includes('gtft')?` 실수 확률 ${Math.round(noise*100)}%에서 팃포탯은 ${sc[field.indexOf('tft')].toFixed(2)}점, 너그러운 팃포탯은 ${sc[field.indexOf('gtft')].toFixed(2)}점입니다. 실수가 끼어들면 팃포탯끼리는 보복이 메아리처럼 이어지기 쉬워, 용서가 섞인 전략이 손해를 덜 봅니다.`:noise>0&&field.includes('tft')?' 실수가 끼어들 때 팃포탯이 어떻게 되는지 보려면 ‘너그러운 팃포탯’도 참가시켜 견주어 보세요.':'')}
+function drawEco(field,H){const s=$('eco'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;const L=36,R=W-12,T=10,B=Hh-28,X=g=>L+(R-L)*g/50,Y=v=>B-(B-T)*v;let h='';
+  [0,.25,.5,.75,1].forEach(v=>h+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${L-5}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${v*100}%</text>`);
+  [0,10,20,30,40,50].forEach(g=>h+=`<text x="${X(g)}" y="${B+16}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${g}</text>`);h+=`<text x="${(L+R)/2}" y="${Hh-2}" text-anchor="middle" font-size="11" fill="${css('--mute')}">세대</text>`;
+  field.forEach((k,i)=>{h+=`<polyline points="${H.map((x,g)=>X(g).toFixed(1)+','+Y(x[i]).toFixed(1)).join(' ')}" fill="none" stroke="${COL[k]}" stroke-width="2.4"/>`;const v=H[H.length-1][i];if(v>0.06)h+=`<text x="${R-2}" y="${Y(v)-5}" text-anchor="end" font-size="12" font-weight="700" fill="${COL[k]}">${ST[k].n}</text>`});s.innerHTML=h;s._last=[field,H]}
+$('noise').addEventListener('input',()=>{$('noiseo').textContent=Math.round(+$('noise').value*100)+'%'});$('noiseo').textContent='0%';
+$('go').addEventListener('click',run);
+const ro=new ResizeObserver(()=>{const l=$('eco')._last;if(l)drawEco(...l);drawArrows()});ro.observe($('hist'));ro.observe($('eco'));
+render1();new2();run();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>불확실한 것에 값을 매기다</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 멈춘 승부의 판돈을 앞으로의 확률로 나눈다. 막대 위의 받침점이 기댓값이다. 무한대의 기댓값이 손에 쥐면 몇 원인지 본다.
+   COLOUR: 짙은 파랑 #1F4E79(A), 초록 #3E8E5E(B), 빨강 #B33A3A(받침점), 금색 #C8961E. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--grn:#3E8E5E;--red:#B33A3A;--gold:#C8961E;--panel:#f6f7f9;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--grn:#7cc49a;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--grn:#7cc49a;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label.rg{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label.rg output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.cnt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cnt span{min-width:7em;font-weight:500}
+.cnt b{min-width:1.8em;text-align:center;font-variant-numeric:tabular-nums;font-size:18px}
+.split{display:flex;height:46px;border-radius:8px;overflow:hidden;margin-top:12px;font-weight:700;color:#fff;font-size:15px}
+.split div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .3s}
+.seqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sq{display:flex;gap:2px;padding:4px;border-radius:6px;border:2px solid var(--rule);background:var(--bg)}
+.sq i{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:12px;color:#fff}
+.sq.wa{border-color:var(--navy)}.sq.wb{border-color:var(--grn)}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+#ch2 text,#ch2 polygon{pointer-events:none}
+.chart{position:relative;height:300px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.num{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.num b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.25}
+.num span{font-size:13px;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>불확실한 것에 값을 매기다</h1>
+<p class="lede">『선택의 수학』 1장의 실험대입니다. 중간에 멈춘 승부의 판돈을 어떻게 나눌지, 기댓값이 왜 분포의 무게중심인지, 그리고 기댓값이 무한대인 게임이 실제로는 왜 몇 원짜리로 느껴지는지 직접 확인합니다.</p>
+
+<h2 class="sec">실험 하나 · 점수의 문제 (그림 1)</h2>
+<p class="lede">두 사람이 판돈을 걸고 먼저 목표 점수에 닿는 쪽이 다 가져가기로 했는데, 승부가 중간에 멈췄습니다. 지금까지의 점수가 아니라, 계속했다면 각자 이겼을 확률로 나눕니다.</p>
+<div class="two">
+  <div class="card">
+    <div class="cnt"><span>목표 점수</span><button class="sm" data-c="t" data-d="-1" aria-label="목표 점수 줄이기">−</button><b id="tv"></b><button class="sm" data-c="t" data-d="1" aria-label="목표 점수 늘리기">+</button></div>
+    <div class="cnt"><span style="color:var(--navy)">A의 점수</span><button class="sm" data-c="a" data-d="-1" aria-label="A 점수 줄이기">−</button><b id="av"></b><button class="sm" data-c="a" data-d="1" aria-label="A 점수 늘리기">+</button></div>
+    <div class="cnt"><span style="color:var(--grn)">B의 점수</span><button class="sm" data-c="b" data-d="-1" aria-label="B 점수 줄이기">−</button><b id="bv"></b><button class="sm" data-c="b" data-d="1" aria-label="B 점수 늘리기">+</button></div>
+    <label class="rg" for="pw">한 판에서 A가 이길 확률 <output id="pwo"></output></label><input id="pw" type="range" min="0.1" max="0.9" step="0.05" value="0.5">
+    <div class="split" id="split"><div id="sa" style="background:var(--navy)"></div><div id="sb" style="background:var(--grn)"></div></div>
+    <div class="status" id="st1" aria-live="polite"></div>
+  </div>
+  <div class="card"><h3>페르마의 셈: 남은 판을 모두 치렀다고 치고 늘어놓기</h3><p id="fp"></p><div class="seqs" id="seqs"></div></div>
+</div>
+
+<h2 class="sec">실험 둘 · 무게중심에 값이 있다 (그림 2)</h2>
+<p class="lede">결과마다 막대를 세우고 그 높이를 확률로 둡니다. 막대들이 균형을 이루는 받침점(▲)이 기댓값입니다. 막대를 눌러 높이를 바꿔 보세요.</p>
+<div class="btns" role="group" aria-label="예시"><button data-e="dice" class="on">주사위 게임</button><button data-e="bent">찌그러진 주사위</button><button data-e="out">야외 행사 (강행)</button><button data-e="lot">복권</button></div>
+<div class="two">
+  <div class="card"><div class="chart"><svg id="ch2" role="img" aria-label="분포와 받침점"></svg></div><p id="hint2" style="margin-top:6px"></p></div>
+  <div class="card"><table class="tbl" id="t2"></table><div class="status" id="st2" aria-live="polite"></div></div>
+</div>
+
+<h2 class="sec">실험 셋 · 무한대의 상금, 왜 돈을 걸지 않나</h2>
+<p class="lede">동전을 앞면이 나올 때까지 던져, n번째에 처음 앞면이 나오면 2ⁿ원을 받습니다. 기댓값은 무한대입니다. 정말 그런지 판을 늘려 가며 평균 상금을 재 보고, 베르누이의 효용으로 이 게임의 값을 다시 매겨 봅니다.</p>
+<div class="two">
+  <div class="card"><div class="chart"><svg id="ch3" role="img" aria-label="판 수에 따른 평균 상금"></svg></div>
+    <div class="btns"><button class="main" id="g1k">1,000판 더</button><button id="g100k">10만 판 더</button><button id="g0">처음부터</button></div></div>
+  <div class="card"><div class="nums"><div class="num"><b id="n3a"></b><span>지금까지 판 수</span></div><div class="num"><b id="n3b"></b><span>한 판 평균 상금</span></div><div class="num"><b id="n3c"></b><span>가장 큰 상금</span></div><div class="num"><b id="n3d"></b><span>효용으로 본 이 게임의 값</span></div></div>
+    <label class="rg" for="wl">내가 가진 재산 <output id="wlo"></output></label><input id="wl" type="range" min="0" max="8" step="1" value="0">
+    <div class="status" id="st3" aria-live="polite"></div></div>
+</div>
+
+<p class="note">실험 하나: A가 이기려면 a점, B가 이기려면 b점이 더 필요할 때, 많아야 a + b − 1판이면 승부가 납니다. 페르마는 그 판들을 모두 치렀다고 치고 가능한 결과를 늘어놓아 셌습니다. 한 판 승률이 반반이 아닐 때는 각 나열에 그 확률을 곱해 더합니다. 책의 예(목표 3점, A 2점, B 1점, 판돈 64만 원)는 3 : 1, 48만 원과 16만 원입니다.<br>
+실험 둘: 기댓값 = Σ (값 × 확률). 복권은 한 장 1,000원, 100만 장 중 한 장이 5억 원인 책의 예입니다(당첨 막대는 너무 낮아 보이지 않으므로 숫자로 나타냅니다). 야외 행사는 맑으면(60%) +100만 원, 비가 오면(40%) −50만 원입니다.<br>
+실험 셋: 효용으로 본 값은 베르누이의 로그 효용을 따른 확실성 등가입니다. 재산 W인 사람에게 이 게임의 값 c는 log(W + c) = Σ (1/2ⁿ) log(W + 2ⁿ)을 만족합니다. 재산이 0이면 정확히 4원입니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const won=v=>Math.round(v).toLocaleString()+'원';
+/* 실험 하나 */
+const S={t:3,a:2,b:1,pot:640000};
+function C(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r}
+function render1(){S.a=Math.min(S.a,S.t-1);S.b=Math.min(S.b,S.t-1);const p=+$('pw').value,q=1-p,a=S.t-S.a,b=S.t-S.b,n=a+b-1;
+  let PA=0;for(let k=a;k<=n;k++)PA+=C(n,k)*p**k*q**(n-k);
+  $('tv').textContent=S.t;$('av').textContent=S.a;$('bv').textContent=S.b;$('pwo').textContent=Math.round(p*100)+'%';
+  const fa=Math.round(PA*1000)/1000;$('sa').style.width=(PA*100)+'%';$('sb').style.width=((1-PA)*100)+'%';$('sa').textContent=PA>0.12?`A ${won(S.pot*PA)}`:'';$('sb').textContent=1-PA>0.12?`B ${won(S.pot*(1-PA))}`:'';
+  const g=(x,y)=>y?g(y,x%y):x,ratio=()=>{if(p!==0.5)return null;const num=Math.round(PA*2**n),den=2**n-num,gg=g(num,den);return`${num/gg} : ${den/gg}`};
+  $('st1').innerHTML=`A는 ${a}점, B는 ${b}점이 더 필요합니다. 계속했다면 A가 이길 확률 <b>${(PA*100).toFixed(1)}%</b>, B는 ${(100-PA*100).toFixed(1)}%. 판돈 64만 원을 ${ratio()?ratio()+'로, ':''}A ${won(S.pot*PA)}, B ${won(S.pot*(1-PA))}으로 나눕니다.`+(S.a!==S.b?` 지금까지의 점수(${S.a} : ${S.b})대로 나눴다면 A ${won(S.pot*S.a/(S.a+S.b||1))}이었습니다.`:'');
+  // 페르마
+  if(n<=5){const rows=[];for(let m=0;m<2**n;m++){const seq=[...Array(n)].map((_,i)=>m>>(n-1-i)&1?'B':'A'),wa=seq.filter(x=>x==='A').length>=a;rows.push([seq,wa])}
+    const cA=rows.filter(r=>r[1]).length;
+    $('fp').innerHTML=`남은 승부는 많아야 ${n}판입니다. ${n}판을 모두 치렀다고 치면 가능한 결과는 2<sup>${n}</sup> = ${2**n}가지. 그 가운데 A가 ${a}판 이상 이기는 것(파란 테두리)이 ${cA}가지, B가 이기는 것(초록 테두리)이 ${2**n-cA}가지입니다.`+(p!==0.5?' (한 판 승률이 반반이 아니면 나열마다 확률이 달라 개수 대신 확률을 더합니다.)':'');
+    $('seqs').innerHTML=rows.map(([s,w])=>`<div class="sq ${w?'wa':'wb'}">${s.map(x=>`<i style="background:${x==='A'?css('--navy'):css('--grn')}">${x}</i>`).join('')}</div>`).join('')}
+  else{$('fp').textContent=`남은 승부가 많아야 ${n}판이라 가능한 결과가 ${(2**n).toLocaleString()}가지입니다. 늘어놓기에는 많아 확률만 계산했습니다. 점수를 목표에 가깝게 해 보세요.`;$('seqs').innerHTML=''}}
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.c,d=+b.dataset.d;if(k==='t')S.t=Math.max(2,Math.min(7,S.t+d));else S[k]=Math.max(0,Math.min(S.t-1,S[k]+d));render1();b.focus()}));
+$('pw').addEventListener('input',render1);
+
+/* 실험 둘 */
+const EX={dice:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,1,1,1],lab:v=>v.toLocaleString()+'원',edit:true},bent:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,2,3,4],lab:v=>v.toLocaleString()+'원',edit:true},
+  out:{v:[-50,100],p:[4,6],lab:v=>(v>0?'+':'')+v+'만 원',edit:true},lot:{v:[0,500000000],p:[999999,1],lab:v=>v?'5억 원':'꽝',edit:false}};
+let EK='dice',EV;
+function load2(k){EK=k;EV={v:EX[k].v.slice(),p:EX[k].p.slice()};document.querySelectorAll('[data-e]').forEach(b=>b.classList.toggle('on',b.dataset.e===k));render2()}
+function render2(){const x=EX[EK],T=EV.p.reduce((a,b)=>a+b,0),pr=EV.p.map(v=>v/T),mean=EV.v.reduce((s,v,i)=>s+v*pr[i],0);
+  const s=$('ch2'),W=s.clientWidth,H=s.clientHeight;if(W){const L=30,R=W-30,T0=16,B=H-76,lo=Math.min(...EV.v),hi=Math.max(...EV.v),pad=(hi-lo)*0.08||1,X=v=>L+(R-L)*(v-lo+pad)/(hi-lo+2*pad),mx=Math.max(...pr),Y=p=>B-(B-T0)*p/(mx*1.1);let h='';
+    h+=`<line x1="${L}" x2="${R}" y1="${B}" y2="${B}" stroke="${css('--ink')}" stroke-width="3"/>`;
+    EV.v.forEach((v,i)=>{const bw=Math.min(54,(R-L)/EV.v.length*0.6),xx=X(v);h+=`<g data-i="${i}" style="cursor:${x.edit?'pointer':'default'}"><rect x="${xx-bw/2}" y="${Y(pr[i])}" width="${bw}" height="${Math.max(1,B-Y(pr[i]))}" fill="${css('--blue')}" fill-opacity=".8"/><rect x="${xx-bw/2}" y="${T0}" width="${bw}" height="${B-T0}" fill="transparent"/></g><text x="${xx}" y="${Y(pr[i])-6}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${(pr[i]*100).toFixed(pr[i]<0.001?4:1)}%</text><text x="${xx}" y="${B+18}" text-anchor="middle" font-size="12" fill="${css('--ink')}">${x.lab(v)}</text>`});
+    const fx=X(mean);h+=`<line x1="${fx}" x2="${fx}" y1="${B}" y2="${B+28}" stroke="${css('--red')}" stroke-dasharray="2 2"/><polygon points="${fx},${B+26} ${fx-12},${B+48} ${fx+12},${B+48}" fill="${css('--red')}"/><text x="${fx}" y="${B+66}" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--red')}">기댓값 ${EX[EK].lab(Math.round(mean*100)/100)}</text>`;
+    s.innerHTML=h;if(x.edit)s.querySelectorAll('[data-i]').forEach(g=>g.addEventListener('pointerdown',ev=>{const r=s.getBoundingClientRect(),py=ev.clientY-r.top,frac=Math.max(0.02,Math.min(1,(B-py)/(B-T0)));const i=+g.dataset.i;const others=EV.p.reduce((a,b,j)=>j===i?a:a+b,0);const want=frac*mx*1.1;EV.p[i]=Math.max(0.05,want*others/(1-Math.min(0.95,want)));document.querySelectorAll('[data-e]').forEach(b=>b.classList.remove('on'));render2()}))}
+  $('hint2').textContent=x.edit?'막대가 있는 칸을 누르면 그 높이로 막대가 바뀝니다.':'당첨 확률이 100만분의 1이라 당첨 막대는 보이지 않습니다.';
+  $('t2').innerHTML='<tr><th>결과</th><th>확률</th><th>값 × 확률</th></tr>'+EV.v.map((v,i)=>`<tr><td>${EX[EK].lab(v)}</td><td>${(pr[i]*100).toFixed(pr[i]<0.001?4:1)}%</td><td>${EX[EK].lab(Math.round(v*pr[i]*100)/100)}</td></tr>`).join('')+`<tr><td><b>기댓값</b></td><td></td><td><b>${EX[EK].lab(Math.round(mean*100)/100)}</b></td></tr>`;
+  const t={dice:mean===3500?'눈마다 확률이 1/6로 같으니 받침점은 정확히 3,500원입니다. 참가비가 3,500원이면 공정한 게임입니다.':`받침점이 ${won(mean)}으로 옮겨 갔습니다. 높은 막대 쪽으로 기웁니다.`,bent:`큰 눈이 더 잘 나오는 주사위라 받침점이 ${won(mean)}으로 오른쪽에 있습니다.`,
+    out:`야외 강행의 기댓값은 0.6 × 100 + 0.4 × (−50) = ${Math.round(mean*10)/10}만 원입니다. 실내로 옮기면 날씨와 상관없이 20만 원입니다. 기댓값은 야외가 높지만, 결과의 폭은 −50에서 +100까지 넓습니다. 한 번뿐인 행사에서 50만 원 손해를 감당하기 어렵다면 실내도 똑같이 합리적입니다.`,
+    lot:`5억 원 × 100만분의 1 = 500원. 1,000원을 내고 평균 500원을 돌려받는, 사는 사람에게 불리한 게임입니다. 받침점은 꽝 쪽에 거의 붙어 있습니다.`}[EK]||`기댓값은 ${mean.toFixed(1)}입니다.`;
+  $('st2').textContent=EK==='dice'&&mean!==3500?`받침점이 ${won(mean)}으로 옮겨 갔습니다. 확률이 큰 막대 쪽으로 기웁니다.`:t}
+document.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>load2(b.dataset.e)));
+
+/* 실험 셋 */
+let G={n:0,sum:0,max:0,hist:[],next:1};
+function play(k){for(let i=0;i<k;i++){let n=1;while(Math.random()<0.5)n++;const v=2**n;G.n++;G.sum+=v;if(v>G.max)G.max=v;if(G.n>=G.next){G.hist.push([G.n,G.sum/G.n]);G.next=Math.ceil(G.next*1.12)}}G.hist.push([G.n,G.sum/G.n]);render3()}
+function ce(W){let s=0;for(let n=1;n<=200;n++)s+=Math.log(W+2**n)/2**n;return Math.exp(s)-W}
+const WL=[0,1e3,1e4,1e5,1e6,1e7,1e8,1e9,1e10];
+function render3(){const W0=WL[+$('wl').value];$('wlo').textContent=W0?W0.toLocaleString()+'원':'0원';
+  $('n3a').textContent=G.n.toLocaleString();$('n3b').textContent=G.n?(G.sum/G.n).toFixed(1)+'원':'—';$('n3c').textContent=G.n?G.max.toLocaleString()+'원':'—';$('n3d').textContent=ce(W0).toFixed(1)+'원';
+  const s=$('ch3'),Wd=s.clientWidth,H=s.clientHeight;if(Wd){const L=46,R=Wd-12,T=12,B=H-32,nmax=Math.max(1000,G.n),ymax=Math.max(20,...G.hist.map(h=>h[1]))*1.1,X=n=>L+(R-L)*Math.log10(Math.max(1,n))/Math.log10(nmax),Y=v=>B-(B-T)*v/ymax;let h='';
+    for(let k=0;k<=4;k++){const v=ymax*k/4;h+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${v.toFixed(0)}원</text>`}
+    for(let e=0;10**e<=nmax;e++)h+=`<text x="${X(10**e)}" y="${B+16}" text-anchor="${10**e*10>nmax?'end':'middle'}" font-size="11" fill="${css('--mute')}">${(10**e).toLocaleString()}</text>`;
+    h+=`<text x="${(L+R)/2}" y="${H-2}" text-anchor="middle" font-size="11" fill="${css('--mute')}">판 수 (10배씩 눈금)</text>`;
+    let p='';for(let n=1;n<=nmax;n*=1.2)p+=(p?'L':'M')+X(n).toFixed(1)+','+Y(Math.log2(n)+1).toFixed(1);h+=`<path d="${p}" fill="none" stroke="${css('--gold')}" stroke-dasharray="5 4" stroke-width="2"/><text x="${R-4}" y="${Y(Math.log2(nmax)+1)-6}" text-anchor="end" font-size="11.5" fill="${css('--gold')}">어림: log₂(판 수) + 1</text>`;
+    if(G.hist.length)h+=`<polyline points="${G.hist.map(([n,v])=>X(n).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${css('--navy')}" stroke-width="2.4"/>`;s.innerHTML=h}
+  $('st3').innerHTML=(G.n?`${G.n.toLocaleString()}판을 해 보니 한 판 평균 상금이 ${(G.sum/G.n).toFixed(1)}원입니다. 판을 10배 늘려도 평균은 3~4원 남짓 오를 뿐입니다(금색 점선). 가끔 터지는 큰 상금이 평균을 끌어올리지만, 그런 판은 너무 드뭅니다. `:'판을 늘려 가며 평균 상금을 재 보세요. ')+
+    `베르누이의 로그 효용으로 따지면 재산 ${W0?W0.toLocaleString()+'원':'0원'}인 사람에게 이 게임은 약 <b>${ce(W0).toFixed(1)}원</b>짜리입니다. 기댓값이 무한대인 게임에 몇천 원 이상을 내려는 사람이 거의 없는 까닭입니다.`}
+$('g1k').addEventListener('click',()=>play(1000));$('g100k').addEventListener('click',()=>play(100000));$('g0').addEventListener('click',()=>{G={n:0,sum:0,max:0,hist:[],next:1};render3()});$('wl').addEventListener('input',render3);
+
+const ro=new ResizeObserver(()=>{render2();render3()});ro.observe($('ch2'));ro.observe($('ch3'));
+new MutationObserver(()=>{render1();render2();render3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+render1();load2('dice');render3();
+}
+</script>
+</body>
+</html>

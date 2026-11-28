@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같은 표, 다른 승자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 같은 순위표를 다섯 셈법으로 센다. 일대일 대결은 화살표로. 경계선을 다시 그으면 의석이 바뀐다.
+   COLOUR: 짙은 파랑 #1F4E79, 파랑 #2E74B5, 빨강 #B33A3A. 후보 색 넷. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--panel:#f6f7f9;--hi:#fdf1d8;
+  --cA:#B33A3A;--cB:#2E74B5;--cC:#3E8E5E;--cD:#8A5FA8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--panel:#1a1e23;--hi:#3a3020;--cA:#e07a7a;--cB:#6aa6dc;--cC:#7cc49a;--cD:#c29be0}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--panel:#1a1e23;--hi:#3a3020;--cA:#e07a7a;--cB:#6aa6dc;--cC:#7cc49a;--cD:#c29be0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:38px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.sm{min-height:36px;min-width:36px;padding:0 8px;font-size:14px}
+.prof{width:100%;border-collapse:collapse;font-size:15px}
+.prof td{padding:6px 4px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.cnt{display:flex;align-items:center;gap:4px}
+.cnt b{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums;font-size:17px}
+.rank{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.cand{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:17px;color:#fff;font-weight:700;font-size:15px}
+.gt{color:var(--mute);margin:0 1px}
+.swap{min-height:34px;min-width:26px;padding:0;font-size:13px;border-radius:6px;color:var(--mute)}
+.res{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.res th,.res td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.res th:first-child,.res td:first-child{text-align:left}
+.res th{font-size:13px;color:var(--mute);font-weight:500}
+.res td.win{background:var(--hi);font-weight:700}
+.res td.w{font-weight:700}
+.fig{position:relative;height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--panel);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;max-width:360px;aspect-ratio:1/1;margin:8px auto 0;touch-action:manipulation}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0;border-radius:0;min-height:0;font-size:0}
+.cell .dot{width:46%;height:46%;border-radius:50%}
+.pal{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.pal button{min-width:44px;font-weight:700}
+.seats{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.seat{width:34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+.hist{position:relative;height:230px}.hist>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>같은 표, 다른 승자</h1>
+<p class="lede">『선택의 수학』 5장의 실험대입니다. 실험 하나에서는 같은 순위표를 다섯 가지 방식으로 세어 보고, 실험 둘에서는 같은 유권자를 선거구로 묶는 경계선만 바꾸어 의석이 어떻게 달라지는지 봅니다.</p>
+
+<h2 class="sec">실험 하나 · 다섯 가지 셈</h2>
+<p class="lede">왼쪽 표는 유권자 무리별 순위입니다. 사람 수를 − +로 바꾸거나, 이웃한 두 후보 사이의 ⇄를 눌러 순서를 맞바꾸면 오른쪽 결과가 바로 다시 계산됩니다.</p>
+<div class="btns" role="group" aria-label="예시">
+  <button data-p="book" class="on">책의 표 2 (100명, 후보 넷)</button>
+  <button data-p="cycle">콩도르세의 역설 (3명, 후보 셋)</button>
+  <button data-p="spoiler">다수결의 표 갈림 (후보 셋)</button>
+</div>
+<div class="two">
+  <div class="card"><h3>유권자의 순위표</h3><p>왼쪽일수록 더 좋아하는 후보입니다.</p>
+    <table class="prof" id="prof"></table>
+    <div class="btns"><button id="addRow">무리 하나 더하기</button></div></div>
+  <div>
+    <div class="card"><h3>다섯 가지 방식의 결과</h3><p>노란 칸이 각 방식의 당선자입니다.</p><table class="res" id="res"></table></div>
+    <div class="card" style="margin-top:14px"><h3>일대일 대결</h3><p>화살표는 이긴 쪽에서 진 쪽으로 갑니다. 숫자는 표 차이입니다.</p><div class="fig" id="pf"><svg id="pairs" role="img" aria-label="일대일 대결 그림"></svg></div></div>
+  </div>
+</div>
+<div class="status" id="st1" aria-live="polite"></div>
+
+<h2 class="sec">실험 둘 · 표가 아니라 경계선을 그리다</h2>
+<p class="lede">유권자 25명이 가로세로 다섯 칸씩 살고 있습니다. 빨강 지지자가 15명(60%), 파랑 지지자가 10명(40%)입니다. 이들을 5명씩 다섯 선거구로 묶고, 선거구마다 다수(3명 이상)를 얻은 쪽이 한 석을 가져갑니다.</p>
+<div class="two">
+  <div class="card"><h3>선거구 지도</h3><p>아래에서 선거구 번호를 고른 뒤 칸을 누르면 그 칸이 그 선거구에 들어갑니다. 선거구는 5칸씩, 칸끼리 변으로 이어져야 합니다.</p>
+    <div class="grid" id="grid" role="grid" aria-label="유권자 25명과 선거구"></div>
+    <div class="pal" id="pal"></div>
+    <div class="seats" id="seats" aria-live="polite"></div>
+    <div class="btns">
+      <button data-m="rows">가로줄로 나누기</button><button data-m="cols">세로줄로 나누기</button><button data-m="blue">파랑에 유리하게</button><button data-m="red">빨강에 유리하게</button><button data-m="rand">아무 지도나 하나</button>
+    </div>
+    <div class="btns"><button id="shuffle">유권자 자리 섞기</button></div>
+  </div>
+  <div class="card"><h3>규칙을 지키는 모든 지도에서 빨강이 얻는 의석</h3><p id="histNote">5칸씩 이어진 다섯 선거구로 나누는 방법은 모두 4006가지입니다. 막대는 그 가운데 빨강이 몇 석을 얻는 지도가 몇 개인지를 셉니다. 진한 막대가 지금 지도의 결과입니다.</p>
+    <div class="hist"><svg id="hist" role="img" aria-label="모든 지도에서의 빨강 의석 분포"></svg></div>
+    <div class="status" id="st2" aria-live="polite" style="background:var(--bg)"></div></div>
+</div>
+
+<p class="note">실험 하나의 다섯 방식은 책의 정의를 따릅니다. 결선 투표는 1순위 표의 1, 2위만 남겨 다시 세고, 헤어 방식은 1순위 표가 가장 적은 후보를 한 명씩 떨어뜨리며 그 표를 다음 순위로 넘깁니다. 보르다 점수는 후보가 넷이면 3·2·1·0점, 셋이면 2·1·0점입니다. 쌍쌍 비교는 일대일로 이긴 횟수를 셉니다. 동점이 생겨 결선 진출자나 탈락자를 정할 수 없으면 ‘동점’으로 표시합니다. ‘다수결의 표 갈림’ 예시는 설명을 위해 만든 숫자입니다.<br>
+실험 둘의 지도는 모두 5칸씩 변으로 이어진 다섯 선거구이며, 그런 지도 4006가지를 페이지가 직접 모두 찾아 셉니다. 무작위 지도를 수천 개 만들어 지금 지도와 견주는 방식(책의 미주 18)을, 작은 격자에서는 모든 지도를 다 세는 것으로 대신했습니다. 버려진 표는 진 쪽의 모든 표와, 이긴 쪽이 당선에 필요한 3표를 넘겨 얻은 표입니다. 효율성 격차 = (빨강의 버려진 표 − 파랑의 버려진 표) ÷ 전체 25표.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col=c=>`var(--c${c})`;
+
+/* ---------- 실험 하나 ---------- */
+const PRESETS={
+  book:{C:['A','B','C','D'],G:[[35,'ABCD'],[30,'DBCA'],[25,'CBDA'],[10,'BCAD']]},
+  cycle:{C:['A','B','C'],G:[[1,'ABC'],[1,'BCA'],[1,'CAB']]},
+  spoiler:{C:['A','B','C'],G:[[40,'ABC'],[35,'BCA'],[25,'CBA']]}};
+let P={C:[],G:[]};
+function load(k){P={C:PRESETS[k].C.slice(),G:PRESETS[k].G.map(([n,s])=>[n,s.split('')])};document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===k));render1()}
+const total=()=>P.G.reduce((a,[n])=>a+n,0);
+function firsts(rem){const f=Object.fromEntries(rem.map(c=>[c,0]));P.G.forEach(([n,r])=>{const t=r.find(c=>rem.includes(c));if(t)f[t]+=n});return f}
+const argmax=o=>{const m=Math.max(...Object.values(o));return Object.keys(o).filter(k=>o[k]===m)};
+function pair(a,b){let x=0,y=0;P.G.forEach(([n,r])=>{r.indexOf(a)<r.indexOf(b)?x+=n:y+=n});return[x,y]}
+function compute(){const C=P.C,m=C.length,out=[];
+  const f=firsts(C);out.push({name:'다수결 (1순위 표)',vals:f,win:argmax(f)});
+  const sorted=C.slice().sort((a,b)=>f[b]-f[a]);let ro={name:'결선 투표 (1·2위만 남김)',vals:{},win:[]};
+  if(m===2||f[sorted[1]]>f[sorted[2]]){const two=sorted.slice(0,2),g=firsts(two);ro.vals=Object.fromEntries(C.map(c=>[c,two.includes(c)?g[c]:null]));ro.win=argmax(g);ro.label=`(${two.join('·')}만 남김)`}else{ro.tie='1·2위를 정할 수 없는 동점'}
+  out.push(ro);
+  let rem=C.slice(),hare={name:'헤어 방식 (꼴찌부터 한 명씩)',vals:{},win:[]},steps=[];
+  while(rem.length>1){const g=firsts(rem),mn=Math.min(...rem.map(c=>g[c])),lo=rem.filter(c=>g[c]===mn);
+    if(argmax(g).length===1&&g[argmax(g)[0]]*2>total()){break}
+    if(lo.length>1&&lo.length<rem.length){hare.tie='탈락자를 정할 수 없는 동점';break}if(lo.length===rem.length){hare.tie='모두 동점';break}
+    steps.push(lo[0]);rem=rem.filter(c=>c!==lo[0])}
+  if(!hare.tie){const g=firsts(rem);hare.vals=Object.fromEntries(C.map(c=>[c,rem.includes(c)?g[c]:null]));hare.win=argmax(Object.fromEntries(rem.map(c=>[c,g[c]])));hare.steps=steps}
+  out.push(hare);
+  const bo=Object.fromEntries(C.map(c=>[c,0]));P.G.forEach(([n,r])=>r.forEach((c,i)=>bo[c]+=n*(m-1-i)));out.push({name:`보르다 점수 (${[...Array(m).keys()].map(i=>m-1-i).join('·')})`,vals:bo,win:argmax(bo)});
+  const cw=Object.fromEntries(C.map(c=>[c,0])),beats=[];for(let i=0;i<m;i++)for(let j=i+1;j<m;j++){const[a,b]=[C[i],C[j]],[x,y]=pair(a,b);if(x>y){cw[a]++;beats.push([a,b,x,y])}else if(y>x){cw[b]++;beats.push([b,a,y,x])}else beats.push([a,b,x,y,true])}
+  out.push({name:'쌍쌍 비교 (이긴 횟수)',vals:cw,win:argmax(cw)});
+  const condor=C.find(c=>cw[c]===m-1&&beats.filter(b=>!b[4]&&b[0]===c).length===m-1);
+  return{out,beats,condor}}
+function render1(){const C=P.C;
+  $('prof').innerHTML='<tr><td style="font-size:13px;color:var(--mute)">사람 수</td><td style="font-size:13px;color:var(--mute)">순위</td><td></td></tr>'+P.G.map(([n,r],gi)=>`<tr><td><div class="cnt"><button class="sm" data-g="${gi}" data-d="-1" aria-label="${r.join('>')} 무리 한 명 빼기">−</button><b>${n}</b><button class="sm" data-g="${gi}" data-d="1" aria-label="${r.join('>')} 무리 한 명 더하기">+</button></div></td>
+    <td><div class="rank">${r.map((c,i)=>`${i?`<button class="swap" data-g="${gi}" data-s="${i}" aria-label="${r[i-1]}와 ${c} 순서 바꾸기">⇄</button>`:''}<span class="cand" style="background:${col(c)}">${c}</span>`).join('')}</div></td>
+    <td>${P.G.length>1?`<button class="sm" data-del="${gi}" aria-label="이 무리 지우기">×</button>`:''}</td></tr>`).join('')+`<tr><td><b style="padding-left:6px">${total()}</b>명</td><td colspan="2" style="color:var(--mute);font-size:13px">모두</td></tr>`;
+  $('prof').querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{const g=P.G[+b.dataset.g];g[0]=Math.max(0,Math.min(999,g[0]+ +b.dataset.d*(window.event&&window.event.shiftKey?10:1)));render1();focusBack(`[data-g="${b.dataset.g}"][data-d="${b.dataset.d}"]`)}));
+  $('prof').querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const r=P.G[+b.dataset.g][1],i=+b.dataset.s;[r[i-1],r[i]]=[r[i],r[i-1]];document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('on'));render1();focusBack(`[data-g="${b.dataset.g}"][data-s="${i}"]`)}));
+  $('prof').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{P.G.splice(+b.dataset.del,1);render1()}));
+  const R=compute();
+  $('res').innerHTML='<tr><th>집계 방식</th>'+C.map(c=>`<th><span class="cand" style="background:${col(c)};min-width:26px;height:26px;font-size:13px">${c}</span></th>`).join('')+'<th>당선자</th></tr>'+
+    R.out.map(o=>`<tr><td>${o.name}</td>${C.map(c=>{const v=o.vals[c];return`<td class="${o.win.includes(c)&&o.win.length===1?'win':''}">${v==null?'—':v}</td>`}).join('')}<td class="w">${o.tie?`<span style="color:var(--mute);font-weight:400">${o.tie}</span>`:o.win.length>1?o.win.join(', ')+' 동점':o.win[0]}</td></tr>`).join('');
+  drawPairs(R.beats);
+  const ws=new Set(R.out.filter(o=>!o.tie&&o.win.length===1).map(o=>o.win[0]));
+  let t=ws.size===0?'동점이 많아 어느 방식으로도 당선자 한 명을 정할 수 없습니다.':ws.size===1?`같은 ${total()}명의 표를 다섯 방식으로 세었더니, 정해진 당선자는 모두 ${[...ws][0]}입니다.`:`같은 ${total()}명의 표를 다섯 방식으로 세었더니 당선자가 ${ws.size}명(${[...ws].join(', ')})으로 갈렸습니다.`;
+  const cyc=R.beats.length&&!R.condor;
+  t+=R.condor?` ${R.condor}는 다른 모든 후보를 일대일로 이기는 콩도르세 승자입니다`+(R.out[0].win.includes(R.condor)?'.':`. 그런데 다수결로는 1순위 표 ${R.out[0].vals[R.condor]}표에 그칩니다.`)
+    :findCycle(R.beats)?` 일대일 대결이 ${findCycle(R.beats)}처럼 빙빙 돕니다. 콩도르세 승자가 없습니다.`:' 콩도르세 승자가 없습니다(일대일 동점이 있습니다).';
+  $('st1').textContent=t}
+function focusBack(sel){const e=$('prof').querySelector(sel);if(e)e.focus()}
+function findCycle(beats){const C=P.C,adj=Object.fromEntries(C.map(c=>[c,[]]));beats.forEach(b=>{if(!b[4])adj[b[0]].push(b[1])});
+  for(const a of C)for(const b of adj[a])for(const c of adj[b])if(adj[c].includes(a))return`${a}→${b}→${c}→${a}`;return null}
+function drawPairs(beats){const s=$('pairs'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const C=P.C,m=C.length,r=Math.min(W,H)/2-34,cx=W/2,cy=H/2;
+  const pos=Object.fromEntries(C.map((c,i)=>{const a=-Math.PI/2+2*Math.PI*i/m;return[c,[cx+r*Math.cos(a),cy+r*Math.sin(a)]]}));let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${css('--ink')}"/></marker></defs>`;
+  beats.forEach(([a,b,x,y,tie])=>{const[p,q]=[pos[a],pos[b]],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,R0=22;
+    const x1=p[0]+ux*R0,y1=p[1]+uy*R0,x2=q[0]-ux*R0,y2=q[1]-uy*R0,mx=x1+(x2-x1)*0.36,my=y1+(y2-y1)*0.36;
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${css('--ink')}" stroke-opacity="${tie?.35:.75}" stroke-width="2"${tie?' stroke-dasharray="4 4"':` marker-end="url(#ar)"`}/>`;
+    h+=`<rect x="${mx-26}" y="${my-11}" width="52" height="22" rx="11" fill="${css('--bg')}" stroke="${css('--rule')}"/><text x="${mx}" y="${my+5}" text-anchor="middle" font-size="12.5" fill="${css('--ink')}">${x}:${y}</text>`});
+  C.forEach(c=>{const[x,y]=pos[c];h+=`<circle cx="${x}" cy="${y}" r="20" fill="${css('--c'+c)}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${c}</text>`});s.innerHTML=h}
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.p)));
+$('addRow').addEventListener('click',()=>{P.G.push([5,P.C.slice()]);render1()});
+
+/* ---------- 실험 둘 ---------- */
+const N=5,S=25,NB=[...Array(S).keys()].map(i=>{const r=Math.floor(i/N),c=i%N,a=[];if(r)a.push(i-N);if(r<N-1)a.push(i+N);if(c)a.push(i-1);if(c<N-1)a.push(i+1);return a});
+function partitions(){const out=[],asg=new Int8Array(S).fill(-1);
+  function rec(k){let s=-1;for(let i=0;i<S;i++)if(asg[i]<0){s=i;break}if(s<0){out.push(Int8Array.from(asg));return}
+    const seen=new Set();(function grow(set){if(set.length===5){const key=set.slice().sort((a,b)=>a-b).join();if(seen.has(key))return;seen.add(key);set.forEach(i=>asg[i]=k);rec(k+1);set.forEach(i=>asg[i]=-1);return}
+      const fr=new Set();set.forEach(i=>NB[i].forEach(j=>{if(asg[j]<0&&!set.includes(j))fr.add(j)}));for(const j of fr){set.push(j);grow(set);set.pop()}})([s])}
+  rec(0);return out}
+const ALL=partitions();
+let LAY='0011001111011101010011110'.split('').map(Number); // 1 = 빨강
+let MAP=[...Array(S).keys()].map(i=>Math.floor(i/N)),PEN=0;
+const DC=['#c9d6e6','#e9d3b8','#cfe3d4','#e3cde6','#efe0a8'],DCd=['#33475e','#5e4a33','#33503c','#4f3a55','#5a5126'];
+const dcol=k=>matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark'?DCd[k]:DC[k];
+function seatsOf(map){const red=[0,0,0,0,0],sz=[0,0,0,0,0];for(let i=0;i<S;i++){sz[map[i]]++;red[map[i]]+=LAY[i]}return{red,sz}}
+function valid(map){const{sz}=seatsOf(map);if(sz.some(v=>v!==5))return'선거구마다 5칸이어야 합니다';
+  for(let k=0;k<5;k++){const cells=[...Array(S).keys()].filter(i=>map[i]===k),seen=new Set([cells[0]]),st=[cells[0]];while(st.length){const u=st.pop();NB[u].forEach(v=>{if(map[v]===k&&!seen.has(v)){seen.add(v);st.push(v)}})}if(seen.size!==5)return`${k+1}번 선거구가 끊겨 있습니다`}return null}
+let HIST=[];function hist(){HIST=[0,0,0,0,0,0];for(const p of ALL){const red=[0,0,0,0,0];for(let i=0;i<S;i++)red[p[i]]+=LAY[i];HIST[red.filter(v=>v>=3).length]++}}
+function render2(){const g=$('grid');let h='';
+  for(let i=0;i<S;i++){const k=MAP[i],r=Math.floor(i/N),c=i%N,b=(j,side)=>j<0||MAP[j]!==k?`border-${side}:3px solid ${css('--ink')};`:`border-${side}:1px solid ${css('--rule')};`;
+    h+=`<button class="cell" data-i="${i}" role="gridcell" aria-label="${r+1}행 ${c+1}열, ${LAY[i]?'빨강':'파랑'} 지지자, ${k+1}번 선거구" style="background:${dcol(k)};${b(r?i-N:-1,'top')}${b(r<N-1?i+N:-1,'bottom')}${b(c?i-1:-1,'left')}${b(c<N-1?i+1:-1,'right')}"><span class="dot" style="background:${LAY[i]?css('--red'):css('--blue')}"></span></button>`}
+  g.innerHTML=h;g.querySelectorAll('.cell').forEach(b=>b.addEventListener('click',()=>{MAP[+b.dataset.i]=PEN;render2();g.querySelector(`[data-i="${b.dataset.i}"]`).focus()}));
+  $('pal').innerHTML='<span style="font-size:14px;color:var(--mute)">칠할 선거구</span>'+[0,1,2,3,4].map(k=>`<button data-k="${k}" class="${k===PEN?'on':''}" style="${k===PEN?'':`background:${dcol(k)};color:var(--ink)`}" aria-pressed="${k===PEN}">${k+1}</button>`).join('');
+  $('pal').querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{PEN=+b.dataset.k;render2()}));
+  const err=valid(MAP),{red}=seatsOf(MAP);
+  if(err){$('seats').innerHTML=`<span style="color:var(--mute);font-size:14px">${err}. 지도를 마저 그려 주세요.</span>`;$('st2').textContent='지도가 완성되면 의석과 분포 속 자리가 나옵니다.';drawHist(-1);return}
+  const rs=red.filter(v=>v>=3).length;
+  $('seats').innerHTML=red.map((v,k)=>`<div class="seat" style="background:${v>=3?css('--red'):css('--blue')}" title="${k+1}번: 빨강 ${v}, 파랑 ${5-v}">${k+1}</div>`).join('')+`<span style="align-self:center;font-size:15px;margin-left:6px">빨강 <b>${rs}</b>석 · 파랑 <b>${5-rs}</b>석</span>`;
+  let wr=0,wb=0;red.forEach(v=>{if(v>=3){wr+=v-3;wb+=5-v}else{wb+=(5-v)-3;wr+=v}});const eg=(wr-wb)/25;
+  const n=HIST[rs],tot=ALL.length,le=HIST.slice(0,rs+1).reduce((a,b)=>a+b,0),ge=HIST.slice(rs).reduce((a,b)=>a+b,0);
+  $('st2').textContent=`이 지도에서 빨강은 ${rs}석입니다. 규칙을 지키는 지도 ${tot.toLocaleString()}가지 가운데 빨강이 ${rs}석인 지도는 ${n.toLocaleString()}가지(${(n/tot*100).toFixed(1)}%)입니다.`+
+    (rs<=2&&le/tot<0.05?` 빨강이 이보다 적게 얻는 지도는 전체의 ${(le/tot*100).toFixed(1)}%뿐이니, 보통의 지도에서는 좀처럼 나오지 않는 결과입니다.`:rs>=5&&ge/tot<0.05?` 빨강이 이만큼 얻는 지도는 전체의 ${(ge/tot*100).toFixed(1)}%뿐입니다.`:'')+
+    ` 버려진 표는 빨강 ${wr}표, 파랑 ${wb}표이고, 효율성 격차는 ${(eg<0?'−':'')+Math.abs(eg*100).toFixed(0)}%로 ${eg>0?'빨강의 표가 더 많이 버려졌습니다':eg<0?'파랑의 표가 더 많이 버려졌습니다':'양쪽이 같습니다'}.`;
+  drawHist(rs)}
+function drawHist(cur){const s=$('hist'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=50,R=W-10,T=16,B=H-36,mx=Math.max(...HIST),bw=(R-L)/6;let h='';
+  [0,.5,1].forEach(f=>{const v=Math.round(mx*f),y=B-(B-T)*f;h+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="${css('--rule')}"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${v.toLocaleString()}</text>`});
+  HIST.forEach((v,i)=>{const hh=(B-T)*v/mx,x=L+i*bw+bw*0.15;h+=`<rect x="${x}" width="${bw*0.7}" y="${B-hh}" height="${hh}" fill="${css('--red')}" fill-opacity="${i===cur?1:.3}"${i===cur?` stroke="${css('--ink')}" stroke-width="2"`:''}/>`;
+    h+=`<text x="${x+bw*0.35}" y="${B+16}" text-anchor="middle" font-size="12" fill="${css('--ink')}">${i}석</text>`;if(v)h+=`<text x="${x+bw*0.35}" y="${B-hh-5}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${v.toLocaleString()}</text>`});
+  h+=`<text x="${(L+R)/2}" y="${H-4}" text-anchor="middle" font-size="11" fill="${css('--mute')}">빨강이 얻는 의석 (전체 표는 빨강 60%)</text>`;s.innerHTML=h}
+function pickMap(m){if(m==='rows')MAP=[...Array(S).keys()].map(i=>Math.floor(i/N));else if(m==='cols')MAP=[...Array(S).keys()].map(i=>i%N);
+  else{const want=m==='blue'?Math.min(...HIST.map((v,i)=>v?i:9)):m==='red'?Math.max(...HIST.map((v,i)=>v?i:-1)):-1;
+    const cand=ALL.filter(p=>{if(want<0)return true;const red=[0,0,0,0,0];for(let i=0;i<S;i++)red[p[i]]+=LAY[i];return red.filter(v=>v>=3).length===want});
+    MAP=Array.from(cand[Math.floor(Math.random()*cand.length)])}render2()}
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>pickMap(b.dataset.m)));
+$('shuffle').addEventListener('click',()=>{const a=LAY.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}LAY=a;hist();render2()});
+
+function redraw(){const R=compute();drawPairs(R.beats);render2()}
+const ro=new ResizeObserver(()=>{drawPairs(compute().beats);drawHist(valid(MAP)?-1:seatsOf(MAP).red.filter(v=>v>=3).length)});ro.observe($('pf'));ro.observe($('hist'));
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+hist();load('book');render2();
+}
+</script>
+</body>
+</html>

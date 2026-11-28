@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>틀린 숫자를 잡아내는 법</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 번호 한 줄. 자리마다 가중치를 곱해 더하고 나머지를 본다. 한 자리를 바꾸거나 두 자리를 뒤바꿔 경보가 울리는지 본다.
+   COLOUR: 짙은 파랑 #1F4E79, 파랑 #2E74B5, 빨강 #B33A3A(놓친 오류), 초록 #3E8E5E(잡은 오류), 금색 #C8961E(검사숫자). Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--grn:#3E8E5E;--gold:#C8961E;--panel:#f6f7f9;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.card{background:var(--panel);border-radius:10px;padding:14px;margin-top:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.inrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.inrow input{font:inherit;font-size:20px;letter-spacing:.08em;min-height:46px;width:min(100%,22ch);border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-variant-numeric:tabular-nums}
+.wtab{overflow-x:auto;margin-top:12px}
+.wt{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.wt td,.wt th{padding:5px 0;text-align:center;min-width:34px;border-bottom:1px solid var(--rule)}
+.wt th{font-size:12px;color:var(--mute);font-weight:500;text-align:left;padding-right:10px;white-space:nowrap}
+.wt td.ck{background:var(--hi);font-weight:700}
+.dg{display:inline-flex;align-items:center;justify-content:center;width:30px;height:38px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);font-size:20px;font-weight:700}
+.dg.ck{border-color:var(--gold);border-width:2px}
+.dg.chg{background:var(--hi);border-color:var(--ink)}
+.calc{margin-top:10px;font-size:15.5px;line-height:1.8;font-variant-numeric:tabular-nums}
+.calc b{color:var(--navy)}
+.big{font-size:22px;font-weight:700}
+.ok{color:var(--grn);font-weight:700}.ng{color:var(--red);font-weight:700}
+.errrow{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px;align-items:flex-end}
+.col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.col button{min-height:32px;min-width:30px;padding:0;font-size:13px;border-radius:6px}
+.swp{min-height:26px!important;font-size:12px!important;color:var(--mute)}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15.5px}
+.status.alert{border-left-color:var(--red)}.status.good{border-left-color:var(--grn)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.pairs{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;font-variant-numeric:tabular-nums;font-size:13.5px}
+.pairs span{padding:2px 6px;border-radius:4px;background:var(--bg);border:1px solid var(--red);color:var(--red)}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>틀린 숫자를 잡아내는 법</h1>
+<p class="lede">『선택의 수학』 11장의 실험대입니다. 번호의 마지막 한 자리, 검사숫자가 어떻게 계산되는지 따라가고, 한 자리를 잘못 적거나 이웃한 두 자리를 뒤바꿨을 때 그 실수를 잡아내는지 직접 시험해 봅니다.</p>
+
+<div class="btns" role="group" aria-label="방식">
+  <button data-k="upc" class="on">상품 바코드 UPC-A (그림 26)</button>
+  <button data-k="ean">상품 바코드 EAN-13</button>
+  <button data-k="luhn">신용카드 (룬 알고리즘)</button>
+  <button data-k="isbn">옛 ISBN-10 (11법산)</button>
+</div>
+
+<h2 class="sec">실험 하나 · 마지막 한 자리 구하기</h2>
+<div class="card"><h3 id="kname"></h3><p id="kdesc"></p>
+  <div class="inrow"><label for="num" style="font-weight:500">검사숫자를 뺀 앞자리</label><input id="num" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+  <div class="wtab"><table class="wt" id="wt"></table></div>
+  <div class="calc" id="calc" aria-live="polite"></div></div>
+
+<h2 class="sec">실험 둘 · 실수를 넣어 보기</h2>
+<p class="lede">완성된 번호입니다. 숫자 위의 ▲▼로 한 자리를 바꾸거나, 사이의 ⇄로 이웃한 두 자리를 맞바꿔 보세요. 검사가 실수를 잡는지 바로 보여 줍니다.</p>
+<div class="card"><div class="errrow" id="err"></div>
+  <div class="btns"><button id="restore">원래 번호로</button></div>
+  <div class="status" id="st2" aria-live="polite"></div></div>
+
+<h2 class="sec">실험 셋 · 무엇을 잡고 무엇을 놓치나</h2>
+<p class="lede">지금 번호에서 일어날 수 있는 실수를 모두 만들어 검사에 넣어 봅니다. 아래 표는 이웃한 두 숫자의 모든 조합(서로 다른 두 숫자 90가지)을 방식마다 시험한 결과입니다.</p>
+<div class="card"><div class="calc" id="mine" aria-live="polite" style="margin-top:0"></div></div>
+<div class="card"><table class="tbl" id="cmp"></table></div>
+
+<p class="note">UPC-A는 왼쪽부터 홀수 번째 자리에 3, 짝수 번째 자리에 1을 곱해 더하고, 검사숫자까지 넣은 가중합이 10법산으로 0이 되게 합니다. EAN-13은 같은 원리로 가중치가 1, 3 순서입니다(한국 상품은 880으로 시작합니다). 룬 알고리즘은 오른쪽 끝(검사숫자)에서부터 두 번째 자리마다 2를 곱하고, 10 이상이면 두 자릿수를 더한 뒤 모두 합해 10의 배수인지 봅니다. 옛 ISBN-10은 왼쪽부터 10, 9, …, 1을 곱한 합이 11법산으로 0이 되게 하며, 검사숫자가 10이면 X로 적습니다. 예시 번호 가운데 UPC-A는 책의 예(03600029145)이고, 카드 번호 4111 1111 1111 1111은 결제 시험용으로 널리 알려진 번호입니다. 이 페이지는 입력한 번호를 어디에도 보내지 않습니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const K={
+ upc:{name:'UPC-A (12자리, 10법산)',desc:'왼쪽부터 홀수 번째 자리 × 3, 짝수 번째 자리 × 1. 가중합을 10으로 나눈 나머지를 10에서 뺀 값이 검사숫자입니다(나머지가 0이면 0).',len:11,ex:'03600029145',
+   w:(i,n)=>i%2===0?3:1,mod:10},
+ ean:{name:'EAN-13 (13자리, 10법산)',desc:'왼쪽부터 홀수 번째 자리 × 1, 짝수 번째 자리 × 3. 나머지 셈은 UPC-A와 같습니다.',len:12,ex:'880123456789',w:(i,n)=>i%2===0?1:3,mod:10},
+ luhn:{name:'룬 알고리즘 (신용카드 16자리)',desc:'검사숫자 바로 왼쪽 자리부터 두 칸마다 × 2, 10 이상이면 두 자릿수를 더합니다. 모두 더한 합이 10의 배수가 되게 검사숫자를 정합니다.',len:15,ex:'411111111111111',luhn:true,mod:10},
+ isbn:{name:'옛 ISBN-10 (10자리, 11법산)',desc:'왼쪽부터 10, 9, 8, …, 2를 곱해 더하고, 검사숫자 × 1까지 넣은 합이 11의 배수가 되게 합니다. 검사숫자가 10이면 X로 적습니다.',len:9,ex:'030640615',w:(i,n)=>10-i,mod:11}};
+let KEY='upc',FULL=[],ORIG=[];
+const val=c=>c==='X'?10:+c,show=v=>v===10?'X':String(v);
+function terms(d,k,withCheck){// d: digits array (full if withCheck)
+  const n=d.length;if(k.luhn)return d.map((x,i)=>{const fromRight=n-1-i,dbl=withCheck?fromRight%2===1:fromRight%2===0;let v=val(x)*(dbl?2:1);return{w:dbl?2:1,raw:val(x)*(dbl?2:1),v:v>9?v-9:v}});
+  return d.map((x,i)=>({w:k.w(i,n),raw:val(x)*k.w(i,n),v:val(x)*k.w(i,n)}))}
+function checkDigit(d,k){const t=terms(d,k,false),s=t.reduce((a,b)=>a+b.v,0);if(k.mod===11){const c=(11-s%11)%11;return{s,c}}return{s,c:(10-s%10)%10}}
+function valid(full,k){const t=terms(full,k,true);if(k.mod===11){const s=full.reduce((a,x,i)=>a+val(x)*(10-i),0);return s%11===0}return t.reduce((a,b)=>a+b.v,0)%10===0}
+function load(k){KEY=k;document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('num').value=K[k].ex;$('num').maxLength=K[k].len;render1()}
+function render1(){const k=K[KEY];let raw=$('num').value.replace(/\D/g,'').slice(0,k.len);if($('num').value!==raw)$('num').value=raw;$('kname').textContent=k.name;$('kdesc').textContent=k.desc;
+  if(raw.length<k.len){$('wt').innerHTML='';$('calc').innerHTML=`<span style="color:var(--mute)">숫자 ${k.len}개를 넣어 주세요(지금 ${raw.length}개).</span>`;return}
+  const d=raw.split(''),t=terms(d,k,false),{s,c}=checkDigit(d,k);
+  $('wt').innerHTML=`<tr><th>자리</th>${d.map((_,i)=>`<td>${i+1}</td>`).join('')}<td class="ck">${k.len+1}</td></tr><tr><th>숫자</th>${d.map(x=>`<td><b>${x}</b></td>`).join('')}<td class="ck">?</td></tr><tr><th>가중치</th>${t.map(x=>`<td>×${x.w}</td>`).join('')}<td class="ck">${k.mod===11?'×1':k.luhn?'×1':`×${k.w(k.len,k.len+1)}`}</td></tr><tr><th>곱</th>${t.map(x=>`<td>${x.raw}${x.raw!==x.v?`<br><small style="color:var(--mute)">→${x.v}</small>`:''}</td>`).join('')}<td class="ck"></td></tr>`;
+  let h=`가중합 = <b>${s}</b>. `;
+  if(k.mod===11)h+=`${s} ÷ 11의 나머지는 ${s%11}. 11에서 빼면 ${11-s%11}${(11-s%11)%11!==11-s%11?' → 11은 0으로':''}. 검사숫자 = <span class="big">${show(c)}</span>${c===10?' (10이라 한 자리로 적을 수 없어 X)':''}. 검사숫자까지 넣으면 합이 ${s+c} = 11 × ${(s+c)/11}.`;
+  else h+=`${s} ÷ 10의 나머지는 ${s%10}. 10에서 빼면 ${10-s%10}${s%10===0?' → 10은 0으로':''}. 검사숫자 = <span class="big">${c}</span>. 검사숫자까지 넣으면 합이 ${s+c}, 10의 배수입니다.`;
+  if(KEY==='upc'&&raw==='03600029145')h+=' (책의 예: 홀수 번째 합 14 × 3 = 42, 짝수 번째 합 16, 모두 58.)';
+  $('calc').innerHTML=h;FULL=d.concat(show(c));ORIG=FULL.slice();render2();render3()}
+function render2(){const k=K[KEY],ok=valid(FULL,k),changed=FULL.some((x,i)=>x!==ORIG[i]);
+  $('err').innerHTML=FULL.map((x,i)=>`<div class="col">${i<FULL.length?`<button data-u="${i}" aria-label="${i+1}번째 자리 하나 올리기">▲</button>`:''}<span class="dg ${i===FULL.length-1?'ck':''} ${x!==ORIG[i]?'chg':''}">${x}</span><button data-dn="${i}" aria-label="${i+1}번째 자리 하나 내리기">▼</button></div>${i<FULL.length-1?`<div class="col"><button class="swp" data-s="${i}" aria-label="${i+1}번째와 ${i+2}번째 자리 바꾸기">⇄</button></div>`:''}`).join('');
+  const cyc=(i,d)=>{const m=(i===FULL.length-1&&k.mod===11)?11:10;FULL[i]=show((val(FULL[i])+d+m)%m);render2()};
+  $('err').querySelectorAll('[data-u]').forEach(b=>b.addEventListener('click',()=>{cyc(+b.dataset.u,1);$('err').querySelector(`[data-u="${b.dataset.u}"]`).focus()}));
+  $('err').querySelectorAll('[data-dn]').forEach(b=>b.addEventListener('click',()=>{cyc(+b.dataset.dn,-1);$('err').querySelector(`[data-dn="${b.dataset.dn}"]`).focus()}));
+  $('err').querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.s;[FULL[i],FULL[i+1]]=[FULL[i+1],FULL[i]];render2();$('err').querySelector(`[data-s="${i}"]`).focus()}));
+  const st=$('st2');st.classList.toggle('alert',changed&&ok);st.classList.toggle('good',changed&&!ok);
+  st.innerHTML=!changed?`원래 번호입니다. 검사 결과: <span class="ok">올바른 번호</span>.`:ok?`번호가 바뀌었는데 검사를 <span class="ng">통과했습니다</span>. 이 실수는 놓쳤습니다.`+(k.mod===10&&!k.luhn?' 3과 1을 번갈아 곱하는 방식은 차가 5인 두 숫자를 뒤바꾼 실수를 잡지 못합니다.':k.luhn?' 룬 알고리즘은 09와 90을 뒤바꾼 실수를 잡지 못합니다.':''):`검사 결과: <span class="ok">오류를 잡았습니다</span>. 어디가 틀렸는지는 알려 주지 않습니다. ‘맞다/틀리다’만 알려 주는 경보입니다.`}
+function render3(){const k=K[KEY],n=FULL.length;let s1=0,c1=0,s2=0,c2=0;const miss=[];
+  for(let i=0;i<n;i++){const m=(i===n-1&&k.mod===11)?11:10;for(let v=0;v<m;v++){if(v===val(ORIG[i]))continue;const f=ORIG.slice();f[i]=show(v);s1++;if(!valid(f,k))c1++}}
+  for(let i=0;i<n-1;i++){if(ORIG[i]===ORIG[i+1])continue;const f=ORIG.slice();[f[i],f[i+1]]=[f[i+1],f[i]];s2++;if(!valid(f,k))c2++;else miss.push(`${i+1}–${i+2}번째 ${ORIG[i]}${ORIG[i+1]}→${ORIG[i+1]}${ORIG[i]}`)}
+  $('mine').innerHTML=`지금 번호(${ORIG.join('')})에서 한 자리를 다른 숫자로 바꾸는 실수 ${s1}가지 가운데 <b>${c1}</b>가지를 잡았고, 이웃한 서로 다른 두 숫자를 뒤바꾸는 실수 ${s2}가지 가운데 <b>${c2}</b>가지를 잡았습니다.`+(miss.length?`<div class="pairs">${miss.map(m=>`<span>놓침: ${m}</span>`).join('')}</div>`:(k.mod===11?'':`<br><span style="color:var(--mute);font-size:14px">이 번호에는 이 방식이 놓치는 조합(${k.luhn?'0과 9':'차가 5인 두 숫자'})이 이웃해 있지 않습니다. 위에서 앞자리를 고쳐 그런 두 숫자를 이웃하게 놓아 보세요.</span>`));
+  // 비교표: 인접한 두 숫자 쌍 a,b (a≠b) 90가지
+  const schemes=[['모든 자리에 1을 곱하는 10법산',(a,b)=>false],['UPC-A·EAN (3과 1, 10법산)',(a,b)=>(3*a+b-(3*b+a))%10!==0],['룬 알고리즘 (신용카드)',(a,b)=>{const f=x=>{const v=2*x;return v>9?v-9:v};return(f(a)+b-(f(b)+a))%10!==0}],['ISBN-10 (11법산)',(a,b)=>true]];
+  const rows=schemes.map(([nm,fn])=>{let c=0;const ms=[];for(let a=0;a<10;a++)for(let b=0;b<10;b++){if(a===b)continue;if(fn(a,b))c++;else if(a<b)ms.push(`${a}${b}`)}return[nm,c,ms]});
+  $('cmp').innerHTML='<tr><th>방식</th><th>한 자리 실수</th><th>이웃한 두 자리 뒤바꿈 (90가지)</th><th>놓치는 뒤바꿈</th></tr>'+rows.map(([nm,c,ms])=>`<tr><td>${nm}</td><td>모두 잡음</td><td>${c}가지 잡음 (${(c/90*100).toFixed(1)}%)</td><td style="font-size:13px">${c===0?'모두 놓침':ms.length?ms.map(x=>x+'↔'+x[1]+x[0]).join(', '):'없음'}</td></tr>`).join('')+
+    `<tr><td colspan="4" style="text-align:left;color:var(--mute);font-size:13.5px">10법산 방식은 한 자리로 딱 떨어지는 대신 뒤바꿈 일부를 놓치고, 11법산은 뒤바꿈을 모두 잡는 대신 검사숫자가 10일 때 ‘X’라는 기호를 떠안습니다.</td></tr>`}
+$('num').addEventListener('input',render1);$('restore').addEventListener('click',()=>{FULL=ORIG.slice();render2()});
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.k)));
+load('upc');
+}
+</script>
+</body>
+</html>

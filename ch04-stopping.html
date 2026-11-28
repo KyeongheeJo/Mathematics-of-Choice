@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>언제 멈출 것인가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 직접 면접해 보고, 셋일 때 여섯 순서를 세어 보고, 관찰 비율 곡선에서 37%를 찾는다.
+   COLOUR: 짙은 파랑 #1F4E79, 파랑 #2E74B5, 빨강 #B33A3A, 금색 #C8961E(최고). Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--gold:#C8961E;--panel:#f6f7f9;--obs:#e8edf3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--obs:#222a33}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--obs:#222a33}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:38px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:block;font-weight:500;font-size:15px;margin-top:6px}
+label output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.now{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:18px;text-align:center}
+.now .k{font-size:14px;color:var(--mute)}
+.now .big{font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.25;margin:4px 0}
+.row{display:grid;gap:3px;margin-top:14px}
+.slot{height:46px;border-radius:5px;background:var(--obs);display:flex;align-items:flex-end;justify-content:center;font-size:11px;color:var(--mute);position:relative;overflow:hidden}
+.slot .bar{position:absolute;left:0;right:0;bottom:0;background:var(--blue);opacity:.75}
+.slot.cur{outline:2px solid var(--ink)}
+.slot.pick .bar{background:var(--red);opacity:1}
+.slot.best::after{content:"★";position:absolute;top:1px;left:0;right:0;text-align:center;color:var(--gold);font-size:14px}
+.slot span{position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.num{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.num b{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}
+.num span{font-size:13px;color:var(--mute)}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.perm{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:6px}
+.perm td,.perm th{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.perm th{font-size:13px;color:var(--mute);font-weight:500}
+.pc{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:15px;border:1px solid var(--rule);background:var(--bg);font-weight:700;margin:0 2px}
+.pc.sk{opacity:.4}.pc.pk{background:var(--red);border-color:var(--red);color:#fff}
+.ok{color:var(--navy);font-weight:700}.no{color:var(--mute)}
+.chart{position:relative;height:320px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.score{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>언제 멈출 것인가</h1>
+<p class="lede">『선택의 수학』 4장의 실험대입니다. 지원자를 한 명씩 만나며 직접 골라 보고, 지원자가 셋일 때 여섯 가지 순서를 하나하나 세어 본 뒤, 관찰에 쓰는 몫을 바꿔 가며 37퍼센트를 찾아봅니다.</p>
+
+<h2 class="sec">실험 하나 · 직접 면접해 보기</h2>
+<p class="lede">지원자가 무작위 순서로 한 명씩 들어옵니다. 여러분이 아는 것은 그 사람이 지금까지 본 사람들 가운데 몇 등인지뿐입니다. 뽑으면 거기서 끝, 보내면 다시 부를 수 없습니다. 진짜 1등을 뽑으면 성공입니다.</p>
+<div class="two">
+  <div class="card">
+    <div class="now" aria-live="polite"><div class="k" id="who"></div><div class="big" id="rel"></div><div class="k" id="hint"></div></div>
+    <div class="btns"><button class="main" id="take">뽑기</button><button id="pass">보내기</button><button id="again">새 지원자들로 다시</button></div>
+    <div class="row" id="row" aria-label="지원자 줄"></div>
+    <small style="margin-top:6px">막대는 끝난 뒤에 드러나는 실제 실력입니다. ★가 진짜 1등, 붉은 막대가 뽑은 사람입니다.</small>
+  </div>
+  <div class="card">
+    <label for="n1">지원자 수 <output id="n1o"></output></label><input id="n1" type="range" min="3" max="30" step="1" value="12">
+    <small>바꾸면 새 판이 시작됩니다.</small>
+    <div class="score"><div class="num"><b id="sc1"></b><span>내 성공 / 시도</span></div><div class="num"><b id="sc2"></b><span>같은 판에서 37% 규칙이었다면</span></div><div class="num"><b id="sc3"></b><span>이론상 37% 규칙의 성공 확률</span></div></div>
+    <div class="status" id="st1" aria-live="polite"></div>
+  </div>
+</div>
+
+<h2 class="sec">실험 둘 · 지원자가 셋일 때 (그림 8)</h2>
+<p class="lede">실력 1, 2, 3등인 세 사람이 들어오는 순서는 여섯 가지입니다. 앞에서 몇 명을 일부러 보낼지 고르면, 여섯 순서마다 누구를 뽑게 되는지 표시합니다.</p>
+<div class="btns" role="group" aria-label="앞에서 보낼 사람 수"><button data-k="0">아무도 보내지 않기 (첫 사람 뽑기)</button><button data-k="1" class="on">첫 사람은 보내기</button><button data-k="2">둘을 보내기</button></div>
+<div class="card" style="margin-top:12px"><table class="perm" id="perm"></table><div class="status" id="st2" aria-live="polite"></div></div>
+
+<h2 class="sec">실험 셋 · 마법의 숫자, 37퍼센트 (그림 10)</h2>
+<p class="lede">지원자 수를 정하면, 앞에서 보내는 몫에 따라 진짜 1등을 뽑을 확률이 어떻게 달라지는지 곡선으로 그립니다. 점은 그 전략으로 실제로 수천 번 뽑아 본 결과입니다.</p>
+<div class="two">
+  <div class="card"><div class="chart"><svg id="ch" role="img" aria-label="관찰 비율에 따른 성공 확률"></svg></div></div>
+  <div class="card">
+    <label for="n3">지원자 수 <output id="n3o"></output></label><input id="n3" type="range" min="3" max="100" step="1" value="100">
+    <label for="topk">‘성공’의 기준 <output id="topo"></output></label><input id="topk" type="range" min="1" max="5" step="1" value="1">
+    <small>1이면 진짜 1등만 성공입니다. 3이면 상위 3명 가운데 누구를 뽑아도 성공으로 칩니다(만족화).</small>
+    <div class="btns"><button id="sim">다시 뽑아 보기</button></div>
+    <div class="status" id="st3" aria-live="polite"></div>
+  </div>
+</div>
+
+<p class="note">실험 하나에서 ‘37% 규칙’은 앞의 ⌊n/e⌋명(n은 지원자 수)을 보내고, 그 뒤로 그들 누구보다 나은 첫 사람을 뽑으며, 끝까지 없으면 마지막 사람을 뽑는 전략입니다. ‘이론상 성공 확률’은 그 전략의 정확한 확률입니다.<br>
+실험 셋의 곡선은 앞에서 r명을 보낼 때의 정확한 성공 확률 P(r) = (r/n) × (1/r + 1/(r+1) + … + 1/(n−1))입니다(r = 0이면 1/n). 성공 기준을 상위 2명 이상으로 넓히면 정확한 식이 복잡해져, 곡선 대신 모의실험 결과만 그립니다. n이 커질수록 가장 좋은 r/n과 그때의 성공 확률은 모두 1/e ≈ 0.368에 다가갑니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function exactP(n,r){if(r===0)return 1/n;let s=0;for(let i=r+1;i<=n;i++)s+=1/(i-1);return r/n*s}
+const cut=n=>Math.floor(n/Math.E);
+function ruleOutcome(seq,r){const n=seq.length;let mx=-1;for(let i=0;i<r;i++)mx=Math.max(mx,seq[i]);for(let i=r;i<n;i++)if(seq[i]>mx)return i;return n-1}
+
+/* 실험 하나 */
+const G={seq:[],i:0,done:false,pick:-1,tries:0,wins:0,rwins:0};
+function newGame(){const n=+$('n1').value;G.seq=shuffle([...Array(n).keys()].map(k=>k+1));G.i=0;G.done=false;G.pick=-1;render1()}
+function relRank(i){const v=G.seq[i];return 1+G.seq.slice(0,i).filter(x=>x>v).length}
+function finish(pick){G.done=true;G.pick=pick;G.tries++;const n=G.seq.length,ok=G.seq[pick]===n;if(ok)G.wins++;const rp=ruleOutcome(G.seq,cut(n));if(G.seq[rp]===n)G.rwins++;render1()}
+function render1(){const n=G.seq.length,r=cut(n);$('n1o').textContent=n;
+  if(!G.done){const rr=relRank(G.i);$('who').textContent=`${G.i+1}번째 지원자 (모두 ${n}명)`;$('rel').textContent=G.i===0?'첫 지원자':rr===1?'지금까지 본 사람 중 1등':`지금까지 본 ${G.i+1}명 중 ${rr}등`;
+    $('hint').textContent=G.i===n-1?'마지막 지원자입니다. 보내면 아무도 못 뽑습니다.':G.i<r?`37% 규칙이라면 아직 관찰 단계입니다(앞 ${r}명).`:'37% 규칙이라면 도약 단계입니다. 관찰 단계의 누구보다 나으면 뽑습니다.';}
+  else{const best=G.pick>=0&&G.seq[G.pick]===n;$('who').textContent='판이 끝났습니다';$('rel').textContent=G.pick<0?'아무도 뽑지 못했습니다':best?'진짜 1등을 뽑았습니다!':`실제 ${n-G.seq[G.pick]+1}등을 뽑았습니다`;
+    const rp=ruleOutcome(G.seq,r);$('hint').textContent=`37% 규칙(앞 ${r}명을 보내기)이었다면 ${rp+1}번째 지원자, 실제 ${n-G.seq[rp]+1}등을 뽑았을 것입니다.`}
+  $('take').disabled=G.done;$('pass').disabled=G.done;
+  const row=$('row');row.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+  row.innerHTML=G.seq.map((v,i)=>{const show=G.done||i<G.i,cls=['slot',i===G.i&&!G.done?'cur':'',G.done&&i===G.pick?'pick':'',G.done&&v===n?'best':''].join(' ');
+    return`<div class="${cls}" style="${i<r?'':'background:var(--panel);border:1px solid var(--rule)'}" title="${i+1}번째"><div class="bar" style="height:${show&&G.done?(v/n*100):0}%"></div><span>${i+1}</span></div>`}).join('');
+  $('sc1').textContent=`${G.wins} / ${G.tries}`;$('sc2').textContent=`${G.rwins} / ${G.tries}`;$('sc3').textContent=(exactP(n,r)*100).toFixed(1)+'%';
+  $('st1').textContent=G.tries?`지금까지 ${G.tries}판에서 직접 ${G.wins}번, 37% 규칙은 ${G.rwins}번 진짜 1등을 잡았습니다. 판을 거듭할수록 규칙의 성공률은 ${(exactP(n,r)*100).toFixed(0)}% 가까이로 모입니다.`:`옅은 칸 ${r}개가 37% 규칙의 관찰 단계입니다. 규칙을 따라도 좋고, 마음대로 해 봐도 좋습니다.`}
+$('take').addEventListener('click',()=>finish(G.i));
+$('pass').addEventListener('click',()=>{if(G.i===G.seq.length-1){finish(-1);return}G.i++;render1()});
+$('again').addEventListener('click',newGame);
+$('n1').addEventListener('input',()=>{G.tries=G.wins=G.rwins=0;newGame()});
+
+/* 실험 둘 */
+let K=1;const PERMS=[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]; // 숫자 = 등수(1이 최고)
+function render2(){document.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',+b.dataset.k===K));let ok=0;
+  const rows=PERMS.map(p=>{const v=p.map(x=>4-x),pk=ruleOutcome(v,K),win=p[pk]===1;if(win)ok++;
+    return`<tr><td>${p.map((x,i)=>`<span class="pc ${i<K?'sk':''} ${i===pk?'pk':''}">${x}</span>`).join('')}</td><td>${pk+1}번째 (${p[pk]}등)</td><td class="${win?'ok':'no'}">${win?'○ 1등':'×'}</td></tr>`}).join('');
+  $('perm').innerHTML='<tr><th>들어오는 순서 (숫자는 실제 등수)</th><th>뽑는 사람</th><th>결과</th></tr>'+rows;
+  $('st2').textContent=`${K===0?'첫 사람을 바로 뽑으면':K===1?'첫 사람을 보내고 그보다 나은 첫 사람을 뽑으면':'둘을 보내고 그 둘보다 나은 사람(없으면 마지막)을 뽑으면'} 여섯 순서 가운데 ${ok}가지에서 1등을 잡습니다. 성공 확률 ${ok}/6 = ${(ok/6*100).toFixed(0)}%.`+(K===1?' 한 명을 일부러 보냈을 뿐인데 3분의 1이 2분의 1이 됩니다.':'')}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{K=+b.dataset.k;render2()}));
+
+/* 실험 셋 */
+let SIM=[];
+function simulate(){const n=+$('n3').value,top=+$('topk').value,T=n>60?1500:3000;SIM=[];
+  for(let r=0;r<n;r++){let ok=0;for(let t=0;t<T;t++){const seq=shuffle([...Array(n).keys()]);const p=ruleOutcome(seq,r);if(seq[p]>=n-top)ok++}SIM.push(ok/T)}}
+function draw3(){const s=$('ch'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=+$('n3').value,top=+$('topk').value,L=46,R=W-14,T=14,B=H-40;
+  const ymax=top===1?0.5:1,X=f=>L+(R-L)*f,Y=p=>B-(B-T)*p/ymax;let h='';
+  for(let k=0;k<=(top===1?5:5);k++){const p=ymax*k/5;h+=`<line x1="${L}" x2="${R}" y1="${Y(p)}" y2="${Y(p)}" stroke="${css('--rule')}"/><text x="${L-6}" y="${Y(p)+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${Math.round(p*100)}%</text>`}
+  [0,.2,.4,.6,.8,1].forEach(f=>h+=`<text x="${X(f)}" y="${B+16}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${Math.round(f*100)}%</text>`);
+  h+=`<text x="${(L+R)/2}" y="${H-4}" text-anchor="middle" font-size="11.5" fill="${css('--mute')}">앞에서 보내는 몫 (관찰 단계)</text>`;
+  h+=`<line x1="${X(1/Math.E)}" x2="${X(1/Math.E)}" y1="${T}" y2="${B}" stroke="${css('--gold')}" stroke-dasharray="4 4"/><text x="${X(1/Math.E)+4}" y="${T+12}" font-size="11.5" fill="${css('--gold')}">1/e ≈ 36.8%</text>`;
+  if(top===1){let p='';for(let r=0;r<n;r++)p+=(r?'L':'M')+X(r/n).toFixed(1)+','+Y(exactP(n,r)).toFixed(1);h+=`<path d="${p}" fill="none" stroke="${css('--navy')}" stroke-width="2.5"/>`;
+    h+=`<line x1="${L}" x2="${R}" y1="${Y(1/Math.E)}" y2="${Y(1/Math.E)}" stroke="${css('--gold')}" stroke-dasharray="4 4" stroke-opacity=".6"/>`}
+  SIM.forEach((v,r)=>h+=`<circle cx="${X(r/n)}" cy="${Y(Math.min(v,ymax))}" r="${n>50?2.2:3.2}" fill="${css('--red')}" fill-opacity=".75"/>`);
+  let br=0;const val=r=>top===1?exactP(n,r):SIM[r];for(let r=1;r<n;r++)if(val(r)>val(br))br=r;
+  h+=`<circle cx="${X(br/n)}" cy="${Y(val(br))}" r="7" fill="none" stroke="${css('--ink')}" stroke-width="2"/>`;s.innerHTML=h;return br}
+function update3(sim=true){const n=+$('n3').value,top=+$('topk').value;$('n3o').textContent=n+'명';$('topo').textContent=top===1?'1등만':`상위 ${top}명`;
+  if(sim)simulate();const br=draw3(),val=top===1?exactP(n,br):SIM[br];
+  $('st3').textContent=top===1?`지원자 ${n}명이면 앞의 ${br}명(${(br/n*100).toFixed(0)}%)을 보낼 때 성공 확률이 ${(val*100).toFixed(1)}%로 가장 높습니다.`+(n>=20?` 관찰 비율도, 성공 확률도 37% 가까이입니다.`:` 지원자가 적으면 37%에서 조금 벗어나지만, 늘릴수록 둘 다 37%에 다가갑니다.`)
+    :`상위 ${top}명 안이면 성공으로 칠 때, 모의실험에서는 앞의 약 ${br}명(${(br/n*100).toFixed(0)}%)을 보낼 때 가장 좋았습니다(성공 약 ${(val*100).toFixed(0)}%). 완벽을 고집하지 않으면 관찰을 37%보다 짧게 하고 더 일찍 결단하는 편이 낫습니다.`}
+$('n3').addEventListener('change',()=>update3());$('n3').addEventListener('input',()=>{$('n3o').textContent=$('n3').value+'명'});
+$('topk').addEventListener('input',()=>update3());$('sim').addEventListener('click',()=>update3());
+
+const ro=new ResizeObserver(()=>draw3());ro.observe($('ch'));
+new MutationObserver(()=>draw3()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+newGame();render2();update3();
+}
+</script>
+</body>
+</html>

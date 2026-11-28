@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>믿음을 갱신하는 법</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 동전을 던질 때마다 믿음의 막대가 움직인다. 100번 해 보는 그림으로 같은 셈을 센다. 출발점이 다른 두 사람이 한곳으로 모인다.
+   COLOUR: 짙은 파랑 #1F4E79, 빨강 #B33A3A(무게 동전), 파랑 #2E74B5(멀쩡한 동전), 금색 #C8961E(확신론자). Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--gold:#C8961E;--panel:#f6f7f9;--pale:#e3e7ec;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--pale:#262c33;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--gold:#e2b84f;--panel:#1a1e23;--pale:#262c33;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{display:block;font-weight:500;font-size:15px;margin-top:8px}
+label output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+.meter{margin-top:10px}
+.mbar{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:14px;font-weight:700;color:#fff}
+.mbar div{display:flex;align-items:center;justify-content:center;transition:width .35s;white-space:nowrap;overflow:hidden}
+.seq{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;min-height:32px}
+.coin{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid var(--navy)}
+.coin.h{background:var(--navy);color:var(--bg)}.coin.t{background:var(--bg);color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin-top:8px;max-width:520px}
+.grid i{aspect-ratio:1/1;border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.chart{position:relative;height:300px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.tbl td.c{font-size:13.5px;color:var(--mute)}
+.scroll{max-height:320px;overflow:auto}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>믿음을 갱신하는 법</h1>
+<p class="lede">『선택의 수학』 3장의 실험대입니다. 친구가 멀쩡한 동전과 무게 동전 가운데 하나를 집어 던집니다. 앞면이나 뒷면이 나올 때마다 ‘지금 동전이 무게 동전일 확률’이 어떻게 바뀌는지 베이즈의 셈으로 따라갑니다.</p>
+
+<h2 class="sec">실험 하나 · 동전 하나로 따라가 보기</h2>
+<div class="two">
+  <div class="card">
+    <h3>지금의 믿음</h3><p>왼쪽이 ‘무게 동전’일 확률, 오른쪽이 ‘멀쩡한 동전’일 확률입니다.</p>
+    <div class="meter"><div class="mbar" id="bar1"><div id="bw" style="background:var(--red)"></div><div id="bf" style="background:var(--blue)"></div></div></div>
+    <div class="seq" id="seq" aria-label="지금까지 나온 면"></div>
+    <div class="btns"><button class="main" id="toss">친구에게 던지게 하기</button><button id="addH">앞면 넣기</button><button id="addT">뒷면 넣기</button></div>
+    <div class="btns"><button id="reveal">동전 확인하기</button><button id="new1">새 판 (동전 다시 집기)</button></div>
+    <div class="status" id="st1" aria-live="polite"></div>
+  </div>
+  <div class="card">
+    <h3>100번 되풀이해 보는 그림</h3><p>이 장난을 100번 되풀이한다면, 지금의 믿음대로 무게 동전(빨강)과 멀쩡한 동전(파랑)이 몇 번씩 잡히고, 그 가운데 다음에 앞면이 나오는 경우(진한 칸)가 몇 번인지 셉니다.</p>
+    <div class="grid" id="grid" role="img" aria-label="100번 되풀이한 그림"></div>
+    <div class="legend"><span><span class="sw" style="background:var(--red)"></span>무게 동전, 앞면</span><span><span class="sw" style="background:var(--red);opacity:.3"></span>무게 동전, 뒷면</span><span><span class="sw" style="background:var(--blue)"></span>멀쩡한 동전, 앞면</span><span><span class="sw" style="background:var(--blue);opacity:.3"></span>멀쩡한 동전, 뒷면</span></div>
+    <div class="status" id="nf" aria-live="polite"></div>
+    <label for="pw">무게 동전의 앞면 확률 <output id="pwo"></output></label><input id="pw" type="range" min="0.55" max="0.99" step="0.01" value="0.9">
+    <label for="p0">처음 믿음 (사전 확률) <output id="p0o"></output></label><input id="p0" type="range" min="0" max="1" step="0.01" value="0.5">
+    <small>바꾸면 지금까지 나온 면을 그대로 두고 처음부터 다시 셉니다.</small>
+  </div>
+</div>
+
+<h2 class="sec">실험 둘 · 출발점이 달라도, 증거가 충분하면 (그림 7, 표 1)</h2>
+<p class="lede">회의론자와 확신론자가 같은 동전 던지기를 지켜봅니다. 처음 믿음은 달라도 같은 증거가 쌓이면 어디로 가는지 보세요.</p>
+<div class="two">
+  <div class="card"><div class="chart"><svg id="ch" role="img" aria-label="두 사람의 믿음 변화"></svg></div>
+    <div class="legend"><span><span class="sw" style="background:var(--navy)"></span>회의론자</span><span><span class="sw" style="background:var(--gold)"></span>확신론자</span></div></div>
+  <div class="card">
+    <label for="a0">회의론자의 처음 믿음 <output id="a0o"></output></label><input id="a0" type="range" min="0" max="1" step="0.01" value="0.10">
+    <label for="b0">확신론자의 처음 믿음 <output id="b0o"></output></label><input id="b0" type="range" min="0" max="1" step="0.01" value="0.90">
+    <div class="btns"><button class="main" id="h2">앞면</button><button id="t2">뒷면</button><button id="w10">무게 동전으로 10번</button><button id="f10">멀쩡한 동전으로 10번</button><button id="r2">처음부터</button></div>
+    <div class="status" id="st2" aria-live="polite"></div>
+  </div>
+</div>
+<div class="card" style="margin-top:14px"><h3>회의론자의 셈 (표 1과 같은 방식)</h3><p>분모는 그 면이 나오는 전체 몫입니다.</p><div class="scroll"><table class="tbl" id="tb"></table></div></div>
+
+<p class="note">무게 동전일 확률을 p라 하면, 앞면을 본 뒤의 믿음은 (q × p) ÷ (q × p + 0.5 × (1 − p)), 뒷면을 본 뒤에는 ((1 − q) × p) ÷ ((1 − q) × p + 0.5 × (1 − p))입니다(q는 무게 동전의 앞면 확률, 책에서는 0.9). 본문의 수치(50% → 64% → 76% → 85% → 91%, 확신론자 90% → 94.2% → 96.7% → 98.1%)가 그대로 나옵니다. 회의론자는 이 페이지가 반올림 없이 계산해 16.7%, 26.5%, 39.3%, 53.8%, …, 97.5%가 나옵니다. 책의 표 1은 각 단계의 사후 확률을 소수 셋째 자리에서 반올림해 다음 단계에 넣었기 때문에 3, 4, 10단계에서 0.1%p씩 다릅니다(39.4%, 53.9%, 97.6%). ‘친구에게 던지게 하기’는 새 판마다 두 동전 가운데 하나를 반반의 확률로 몰래 고르고, 그 동전으로 실제로 던집니다. 사전 확률이 0%나 100%이면 어떤 증거로도 바뀌지 않습니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const upd=(p,h,q)=>{const a=(h?q:1-q)*p,b=0.5*(1-p);return a+b?a/(a+b):p};
+const pc=v=>{const x=v*100;return(x>0&&x<0.1?'<0.1':x>99.9&&x<100?'>99.9':x.toFixed(x>=99||x<=1?1:x%1?1:0))+'%'};
+
+/* 실험 하나 */
+const S={coin:null,seq:[],revealed:false};
+function newGame(){S.coin=Math.random()<0.5?'w':'f';S.seq=[];S.revealed=false;render1()}
+function post(seq,p0,q){let p=p0;for(const h of seq)p=upd(p,h,q);return p}
+function render1(){const q=+$('pw').value,p0=+$('p0').value,p=post(S.seq,p0,q);$('pwo').textContent=pc(q);$('p0o').textContent=pc(p0);
+  $('bw').style.width=(p*100)+'%';$('bf').style.width=((1-p)*100)+'%';$('bw').textContent=p>0.12?'무게 '+pc(p):'';$('bf').textContent=1-p>0.12?'멀쩡 '+pc(1-p):'';
+  $('seq').innerHTML=S.seq.length?S.seq.map(h=>`<span class="coin ${h?'h':'t'}">${h?'앞':'뒤'}</span>`).join(''):'<span style="color:var(--mute);font-size:14px">아직 던지지 않았습니다.</span>';
+  const hist=[p0];S.seq.forEach((h,i)=>hist.push(upd(hist[i],h,q)));
+  let t=S.seq.length?`${S.seq.length}번 던져 앞면 ${S.seq.filter(Boolean).length}번, 뒷면 ${S.seq.filter(x=>!x).length}번. 믿음의 변화: ${hist.slice(-6).map(pc).join(' → ')}.`:`처음 믿음은 ${pc(p0)}입니다. 던져 보세요.`;
+  if(S.seq.length&&!S.seq[S.seq.length-1])t+=` 뒷면은 멀쩡한 동전에서 ${pc(0.5)}, 무게 동전에서 ${pc(1-q)} 나오니, 한 번만 나와도 믿음이 크게 내려갑니다.`;
+  if(S.revealed)t+=` 정답: 친구가 집은 것은 ${S.coin==='w'?'무게 동전':'멀쩡한 동전'}이었습니다.`;
+  $('st1').textContent=t;$('reveal').disabled=S.revealed;
+  // 자연 빈도
+  const nw=Math.round(p*100),nf=100-nw,hw=Math.round(nw*q),hf=Math.round(nf*0.5);let g='';
+  for(let i=0;i<100;i++){const w=i<nw,head=w?i<hw:(i-nw)<hf;g+=`<i style="background:var(${w?'--red':'--blue'});opacity:${head?1:.3}"></i>`}$('grid').innerHTML=g;
+  $('nf').innerHTML=`100번 가운데 무게 동전 <b>${nw}</b>번, 멀쩡한 동전 <b>${nf}</b>번. 다음에 앞면이 나오는 것은 무게 동전에서 약 <b style="color:var(--red)">${hw}</b>번, 멀쩡한 동전에서 약 <b style="color:var(--blue)">${hf}</b>번. 앞면이 또 나온다면, 그 ${hw+hf}번 가운데 무게 동전은 ${hw}번이니 믿음은 ${hw}/${hw+hf} ≈ ${hw+hf?pc(hw/(hw+hf)):'—'}로 갑니다.`}
+$('toss').addEventListener('click',()=>{const q=+$('pw').value;S.seq.push(Math.random()<(S.coin==='w'?q:0.5));render1()});
+$('addH').addEventListener('click',()=>{S.seq.push(true);render1()});$('addT').addEventListener('click',()=>{S.seq.push(false);render1()});
+$('reveal').addEventListener('click',()=>{S.revealed=true;render1()});$('new1').addEventListener('click',newGame);
+$('pw').addEventListener('input',()=>{render1();render2()});$('p0').addEventListener('input',render1);
+
+/* 실험 둘 */
+let SEQ2=[];
+function render2(){const q=+$('pw').value,a0=+$('a0').value,b0=+$('b0').value;$('a0o').textContent=pc(a0);$('b0o').textContent=pc(b0);
+  const A=[a0],B=[b0];SEQ2.forEach((h,i)=>{A.push(upd(A[i],h,q));B.push(upd(B[i],h,q))});
+  const s=$('ch'),W=s.clientWidth,H=s.clientHeight;if(W){const n=Math.max(10,SEQ2.length),L=42,R=W-12,T=12,Bm=H-30,X=i=>L+(R-L)*i/n,Y=v=>Bm-(Bm-T)*v;let h='';
+    [0,.25,.5,.75,1].forEach(v=>h+=`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--rule')}"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="${css('--mute')}">${v*100}%</text>`);
+    for(let i=0;i<=n;i+=Math.max(1,Math.ceil(n/10)))h+=`<text x="${X(i)}" y="${Bm+16}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${i}</text>`;
+    h+=`<text x="${(L+R)/2}" y="${H-2}" text-anchor="middle" font-size="11" fill="${css('--mute')}">던진 횟수</text>`;
+    SEQ2.forEach((x,i)=>h+=`<rect x="${X(i)+1}" y="${Bm-6}" width="${Math.max(2,X(i+1)-X(i)-2)}" height="6" fill="${x?css('--ink'):css('--rule')}"/>`);
+    const line=(V,c)=>`<polyline points="${V.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.6"/>`+V.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${c}"/>`).join('');
+    h+=line(A,css('--navy'))+line(B,css('--gold'));s.innerHTML=h}
+  const k=SEQ2.length,gap=Math.abs(A[k]-B[k]);
+  $('st2').textContent=k===0?`처음에는 두 사람의 믿음이 ${pc(a0)}와 ${pc(b0)}로 ${Math.round(Math.abs(a0-b0)*100)}%p 떨어져 있습니다. 앞면을 눌러 보세요.`
+    :(a0===0||b0===0||a0===1||b0===1)?`처음 믿음이 0% 또는 100%인 사람은 아무리 증거가 쌓여도 움직이지 않습니다. 0에는 무엇을 곱해도 0이기 때문입니다.`
+    :`${k}번 뒤 회의론자 ${pc(A[k])}, 확신론자 ${pc(B[k])}. 두 사람의 차이는 ${(gap*100).toFixed(1)}%p로 ${gap<Math.abs(a0-b0)?'줄었습니다':'그대로입니다'}.`+(gap<0.05?' 같은 증거 앞에서 출발점의 차이가 거의 사라졌습니다.':'');
+  $('tb').innerHTML='<tr><th>던진 횟수</th><th>나온 면</th><th>사전 확률</th><th>베이즈 계산</th><th>사후 확률</th></tr>'+SEQ2.map((h,i)=>{const p=A[i],lw=h?q:1-q;return`<tr><td>${i+1}</td><td>${h?'앞':'뒤'}</td><td>${pc(p)}</td><td class="c">${lw.toFixed(2)}×${p.toFixed(3)} ÷ (${lw.toFixed(2)}×${p.toFixed(3)} + 0.5×${(1-p).toFixed(3)})</td><td><b>${pc(A[i+1])}</b></td></tr>`}).join('')}
+$('h2').addEventListener('click',()=>{SEQ2.push(true);render2()});$('t2').addEventListener('click',()=>{SEQ2.push(false);render2()});
+$('w10').addEventListener('click',()=>{const q=+$('pw').value;for(let i=0;i<10;i++)SEQ2.push(Math.random()<q);render2()});
+$('f10').addEventListener('click',()=>{for(let i=0;i<10;i++)SEQ2.push(Math.random()<0.5);render2()});
+$('r2').addEventListener('click',()=>{SEQ2=[];render2()});$('a0').addEventListener('input',render2);$('b0').addEventListener('input',render2);
+
+const ro=new ResizeObserver(render2);ro.observe($('ch'));
+new MutationObserver(()=>{render1();render2()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+newGame();render2();
+}
+</script>
+</body>
+</html>

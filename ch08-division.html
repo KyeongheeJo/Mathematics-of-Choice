@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공평하게 나누기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 가로로 긴 케이크 띠. 사람마다 맛별 가치가 달라 같은 조각이 다르게 보인다. 칼을 대고, 다듬고, 고른다.
+   COLOUR: 초콜릿 #6B4A3A, 딸기 #D46A7E, 바닐라 #E8D49A. 사람 A 짙은 파랑, B 초록, C 보라. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--grn:#3E8E5E;--gold:#C8961E;--panel:#f6f7f9;--hi:#fdf1d8;
+  --pA:#1F4E79;--pB:#3E8E5E;--pC:#8A5FA8;--choc:#6B4A3A;--straw:#D46A7E;--van:#E8D49A}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020;--pA:#6aa6dc;--pB:#7cc49a;--pC:#c29be0}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--hi:#3a3020;--pA:#6aa6dc;--pB:#7cc49a;--pC:#c29be0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.card{background:var(--panel);border-radius:10px;padding:14px;margin-top:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.prefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.pp{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+.pp h4{margin:0 0 4px;font-size:15px}
+.pp label{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em;gap:6px;align-items:center;font-size:13.5px}
+.pp input[type=range]{height:30px}
+.pp output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+label.rg{display:block;font-weight:500;font-size:15px;margin-top:6px}
+label.rg output{float:right;font-variant-numeric:tabular-nums;color:var(--navy);font-weight:700}
+.cake{position:relative;height:150px}.cake>svg{position:absolute;inset:0;width:100%;height:100%}
+.vt{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:8px}
+.vt th,.vt td{padding:7px 6px;border-bottom:1px solid var(--rule);text-align:center}
+.vt th:first-child,.vt td:first-child{text-align:left}
+.vt th{font-size:12.5px;color:var(--mute);font-weight:500}
+.vt td.own{background:var(--hi);font-weight:700}
+.vt td.env{color:var(--red);font-weight:700}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.status.good{border-left-color:var(--grn)}.status.bad{border-left-color:var(--red)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13.5px}
+.steps span{padding:4px 10px;border-radius:14px;border:1px solid var(--rule);color:var(--mute)}
+.steps span.cur{border-color:var(--navy);color:var(--navy);font-weight:700}
+.rent{position:relative;height:210px}.rent>svg{position:absolute;inset:0;width:100%;height:100%}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two,.prefs{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>공평하게 나누기</h1>
+<p class="lede">『선택의 수학』 8장의 실험대입니다. 초콜릿·딸기·바닐라가 이어 붙은 긴 케이크를 세 사람이 나눕니다. 사람마다 맛의 가치를 다르게 매기기 때문에, 같은 조각도 누구에게는 크고 누구에게는 작습니다.</p>
+
+<div class="card"><h3>세 사람의 입맛</h3><p>맛마다 얼마나 좋아하는지 정합니다. 합이 100%가 되도록 자동으로 맞춥니다. 각자 케이크 전체를 100%로 봅니다.</p>
+  <div class="prefs" id="prefs"></div>
+  <div class="btns"><button id="pr0" class="on">A는 초콜릿, B는 딸기, C는 고르게</button><button id="pr1">셋 다 똑같은 입맛</button><button id="pr2">B와 C가 초콜릿을 다툼</button></div></div>
+
+<h2 class="sec">실험 하나 · 너 자르고, 나 고르기</h2>
+<p class="lede">A가 자르고 B가 고릅니다. 칼을 움직여 보세요. B는 자기 눈에 더 큰 쪽을 가져가고, A는 남은 쪽을 갖습니다. A가 손해를 보지 않으려면 어디를 잘라야 할까요?</p>
+<div class="card"><div class="cake"><svg id="k1" role="img" aria-label="자르고 고르기"></svg></div>
+  <label class="rg" for="knife">칼의 자리 <output id="knifeo"></output></label><input id="knife" type="range" min="0.02" max="0.98" step="any" value="0.3">
+  <div class="btns"><button id="fair">A 기준으로 정확히 반 자르기</button><button id="mk">움직이는 칼로 세 사람 나누기</button></div>
+  <div class="status" id="st1" aria-live="polite"></div></div>
+
+<h2 class="sec">실험 둘 · 셀프리지–콘웨이: 세 사람의 부러움 없는 분배 (그림 18)</h2>
+<p class="lede">‘다음 단계’를 눌러 한 걸음씩 진행하세요. 아래 표는 각 사람이 누구의 몫을 얼마로 보는지입니다. 노란 칸이 자기 몫이고, 자기 몫보다 크게 보이는 남의 몫이 있으면 붉게 표시합니다(부러움).</p>
+<div class="card"><div class="steps" id="steps"></div><div class="cake"><svg id="k2" role="img" aria-label="셀프리지–콘웨이 절차"></svg></div>
+  <div class="btns"><button class="main" id="next">다음 단계</button><button id="sc0">처음부터</button></div>
+  <div class="two" style="margin-top:6px"><div class="status" id="st2" aria-live="polite"></div><table class="vt" id="vt"></table></div></div>
+
+<h2 class="sec">실험 셋 · 쪼갤 수 없는 것은 돈으로 (그림 19)</h2>
+<p class="lede">A와 B가 큰 방과 작은 방이 있는 집의 임대료 100만 원을 나눕니다. 각자 큰 방을 얼마로 치는지, 그리고 큰 방을 쓰는 사람이 낼 몫 p를 정해 보세요.</p>
+<div class="card"><div class="two">
+  <div><div class="rent"><svg id="rs" role="img" aria-label="부러움 없는 임대료 구간"></svg></div></div>
+  <div><label class="rg" for="ra">A가 보는 큰 방의 가치 <output id="rao"></output></label><input id="ra" type="range" min="10" max="90" step="1" value="70">
+    <label class="rg" for="rb">B가 보는 큰 방의 가치 <output id="rbo"></output></label><input id="rb" type="range" min="10" max="90" step="1" value="55">
+    <label class="rg" for="rp">큰 방 값 p <output id="rpo"></output></label><input id="rp" type="range" min="0" max="100" step="1" value="60">
+    <div class="status" id="st3" aria-live="polite"></div></div></div></div>
+
+<p class="note">케이크의 왼쪽 3분의 1은 초콜릿, 가운데는 딸기, 오른쪽은 바닐라이고, 한 맛 안에서는 어디를 잘라도 같은 비율로 가치가 나뉩니다. 셀프리지–콘웨이에서 B가 가장 큰 조각을 다듬을 때는 그 조각의 오른쪽 끝을 잘라 냅니다. 자투리는 다듬은 조각을 갖지 않은 사람이 자기 기준으로 셋으로 자르고, 다듬은 조각을 가진 사람, A, 자른 사람 순으로 고릅니다. ‘움직이는 칼’은 칼을 왼쪽에서 오른쪽으로 밀다가, 아직 몫이 없는 누군가에게 칼 왼쪽이 전체의 1/3이 되는 순간 그 사람이 가져가는 방식입니다(마지막 사람은 남은 것 전부). 방세 예시의 기본값(A 70만 원, B 55만 원)은 책과 같습니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const FL=['초콜릿','딸기','바닐라'],FC=['--choc','--straw','--van'],PN=['A','B','C'],PC=['--pA','--pB','--pC'];
+const PRESET=[[[6,2,2],[2,6,2],[1,1,1]],[[1,1,1],[1,1,1],[1,1,1]],[[2,3,5],[7,2,1],[7,1,2]]];
+let RAW=PRESET[0].map(r=>r.slice());
+const W=i=>{const s=RAW[i].reduce((a,b)=>a+b,0)||1;return RAW[i].map(v=>v/s)};
+// value of [a,b] for person i
+function val(i,a,b){const w=W(i);let s=0;for(let f=0;f<3;f++){const lo=Math.max(a,f/3),hi=Math.min(b,(f+1)/3);if(hi>lo)s+=(hi-lo)*3*w[f]}return s}
+const valS=(i,S)=>S.reduce((t,[a,b])=>t+val(i,a,b),0);
+// point x such that val(i,a,x)=t
+function cutAt(i,a,t){const w=W(i);let x=a,acc=0;for(let f=Math.floor(a*3+1e-9);f<3;f++){const hi=(f+1)/3,lo=Math.max(x,f/3),dens=3*w[f],seg=(hi-lo)*dens;if(acc+seg>=t-1e-12){return dens>0?lo+(t-acc)/dens:lo}acc+=seg;x=hi}return 1}
+const pc=v=>(v*100).toFixed(1)+'%';
+function renderPrefs(){$('prefs').innerHTML=[0,1,2].map(i=>`<div class="pp"><h4 style="color:var(${PC[i]})">${PN[i]}</h4>${FL.map((f,k)=>`<label>${f}<input type="range" min="0" max="10" step="1" value="${RAW[i][k]}" data-i="${i}" data-k="${k}" aria-label="${PN[i]}가 ${f}를 좋아하는 정도"><output>${Math.round(W(i)[k]*100)}%</output></label>`).join('')}</div>`).join('');
+  $('prefs').querySelectorAll('input').forEach(r=>r.addEventListener('input',()=>{RAW[+r.dataset.i][+r.dataset.k]=+r.value;if(RAW[+r.dataset.i].every(v=>v===0))RAW[+r.dataset.i][+r.dataset.k]=1;
+    $('prefs').querySelectorAll(`[data-i="${r.dataset.i}"]`).forEach((x,k)=>x.nextElementSibling.textContent=Math.round(W(+r.dataset.i)[k]*100)+'%');['pr0','pr1','pr2'].forEach(id=>$(id).classList.remove('on'));all()}))}
+['pr0','pr1','pr2'].forEach((id,n)=>$(id).addEventListener('click',()=>{RAW=PRESET[n].map(r=>r.slice());['pr0','pr1','pr2'].forEach(x=>$(x).classList.toggle('on',x===id));renderPrefs();all()}));
+
+// cake drawing: shares = [{S:[[a,b]...], who:i|null, label}], cuts: [x...]
+function drawCake(svg,shares,cuts,extra=''){const W_=svg.clientWidth,H=svg.clientHeight;if(!W_)return;const L=14,R=W_-14,T=30,B=H-40,X=x=>L+(R-L)*x;let h='';
+  for(let f=0;f<3;f++)h+=`<rect x="${X(f/3)}" y="${T}" width="${X((f+1)/3)-X(f/3)}" height="${B-T}" fill="${css(FC[f])}"/><text x="${X((f+.5)/3)}" y="${T-10}" text-anchor="middle" font-size="12" fill="${css('--mute')}">${FL[f]}</text>`;
+  shares.forEach(s=>{if(s.who==null)return;s.S.forEach(([a,b])=>{h+=`<rect x="${X(a)}" y="${B+4}" width="${Math.max(1,X(b)-X(a))}" height="12" fill="${css(PC[s.who])}"/>`});
+    const [a,b]=s.S[0];if(X(b)-X(a)>18)h+=`<text x="${(X(a)+X(b))/2}" y="${B+30}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${css(PC[s.who])}">${s.label||PN[s.who]}</text>`});
+  shares.forEach(s=>{if(s.hatch)s.S.forEach(([a,b])=>{h+=`<rect x="${X(a)}" y="${T}" width="${X(b)-X(a)}" height="${B-T}" fill="${css('--bg')}" fill-opacity=".55"/><text x="${(X(a)+X(b))/2}" y="${(T+B)/2+5}" text-anchor="middle" font-size="12" fill="${css('--ink')}">${s.hatch}</text>`})});
+  cuts.forEach(c=>{const x=typeof c==='number'?c:c.x,col=typeof c==='number'?css('--ink'):css(c.col);h+=`<line x1="${X(x)}" x2="${X(x)}" y1="${T-4}" y2="${B+2}" stroke="${col}" stroke-width="2.5"/>`});
+  svg.innerHTML=h+extra}
+
+/* 실험 하나 */
+let MK=null;
+function render1(){if(MK){renderMK();return}const x=+$('knife').value;$('knifeo').textContent=pc(x)+' 지점';
+  const L=[[0,x]],Rr=[[x,1]],bL=valS(1,L),bR=valS(1,Rr),bTake=bL>=bR?'L':'R',aGet=bTake==='L'?Rr:L,bGet=bTake==='L'?L:Rr;
+  drawCake($('k1'),[{S:aGet,who:0,label:'A 몫'},{S:bGet,who:1,label:'B 몫'}],[{x,col:'--red'}]);
+  const aV=valS(0,aGet),bV=valS(1,bGet);
+  $('st1').className='status '+(aV>=0.4995?'good':'bad');
+  $('st1').innerHTML=`A의 눈에 왼쪽 ${pc(valS(0,L))}, 오른쪽 ${pc(valS(0,Rr))}. B의 눈에 왼쪽 ${pc(bL)}, 오른쪽 ${pc(bR)}. B는 자기 눈에 더 큰 ${bTake==='L'?'왼쪽':'오른쪽'}을 가져갑니다. 결과: <b>A ${pc(aV)}</b>(A의 눈), <b>B ${pc(bV)}</b>(B의 눈).`+(aV<0.4995?' A가 손해를 봤습니다. 한쪽을 크게 자르면 B가 그쪽을 가져갑니다.':Math.abs(valS(0,L)-0.5)<0.006?' A는 자기 기준으로 정확히 반을 잘라 어느 쪽이 남아도 50%를 얻습니다. B는 50% 이상을 얻으니, 둘 다 부러워하지 않습니다.':'')}
+$('knife').addEventListener('input',()=>{MK=null;render1()});
+$('fair').addEventListener('click',()=>{MK=null;$('knife').value=cutAt(0,0,0.5);render1()});
+// 움직이는 칼
+$('mk').addEventListener('click',()=>{MK={t:0,start:0,left:[0,1,2],got:[],cuts:[]};const step=()=>{if(!MK)return;MK.t=Math.min(1,MK.t+0.004);
+  if(MK.left.length===1){MK.got.push({who:MK.left[0],S:[[MK.start,1]]});MK.left=[];renderMK();return}
+  const hit=MK.left.find(i=>val(i,MK.start,MK.t)>=1/3-1e-9);if(hit!=null){const x=cutAt(hit,MK.start,1/3);MK.got.push({who:hit,S:[[MK.start,x]]});MK.cuts.push(x);MK.start=x;MK.t=x;MK.left=MK.left.filter(i=>i!==hit)}
+  renderMK();if(MK.left.length)requestAnimationFrame(step)};requestAnimationFrame(step)});
+function renderMK(){const sh=MK.got.map(g=>({S:g.S,who:g.who}));drawCake($('k1'),sh,MK.cuts.concat(MK.left.length?[{x:MK.t,col:'--red'}]:[]));
+  $('knifeo').textContent='움직이는 칼';
+  if(MK.left.length){$('st1').className='status';$('st1').textContent=`칼이 움직입니다. 칼 왼쪽이 자기 눈에 전체의 1/3이 되는 순간 ‘정지!’를 외친 사람이 그 조각을 가져갑니다.`+(MK.got.length?` 지금까지: ${MK.got.map(g=>PN[g.who]).join(', ')}.`:'');return}
+  const own=MK.got.map(g=>[g.who,valS(g.who,g.S)]);$('st1').className='status good';
+  $('st1').innerHTML=`외친 순서: ${MK.got.map(g=>PN[g.who]).join(' → ')}. 자기 눈에 보인 몫: ${own.map(([i,v])=>`${PN[i]} <b>${pc(v)}</b>`).join(', ')}. 모두 1/3(33.3%) 이상을 얻었습니다(비례분배).`+(()=>{const env=[];MK.got.forEach(g=>MK.got.forEach(h=>{if(g!==h&&valS(g.who,h.S)>valS(g.who,g.S)+1e-6)env.push(`${PN[g.who]}는 ${PN[h.who]}의 몫(${pc(valS(g.who,h.S))})을 부러워합니다`)}));return env.length?` 그러나 ${env.join(', ')}. 비례분배는 부러움까지 없애 주지는 않습니다.`:' 이번에는 부러움도 없습니다.'})()}
+
+/* 실험 둘: 셀프리지–콘웨이 */
+let SCs=0;
+const STEPN=['① A가 셋으로 자르기','② B가 다듬기','③ C, B, A 순으로 고르기','④ 자투리 자르기','⑤ 자투리 고르기'];
+function sc(){const x1=cutAt(0,0,1/3),x2=cutAt(0,x1,1/3),P=[[[0,x1]],[[x1,x2]],[[x2,1]]];
+  const bv=P.map(S=>valS(1,S)),ord=[0,1,2].sort((a,b)=>bv[b]-bv[a]),top=ord[0],sec=ord[1];let trimmed=null,trim=null;const Q=P.map(S=>S.map(s=>s.slice()));
+  if(bv[top]-bv[sec]>1e-9){const[a]=P[top][0],t=cutAt(1,a,bv[sec]);trimmed=top;trim=[[t,P[top][0][1]]];Q[top]=[[a,t]]}
+  const cv=Q.map(S=>valS(2,S)),cPick=[0,1,2].sort((a,b)=>cv[b]-cv[a])[0];let bPick;
+  if(trimmed==null){const rest=[0,1,2].filter(k=>k!==cPick);bPick=rest.sort((a,b)=>valS(1,Q[b])-valS(1,Q[a]))[0]}
+  else if(cPick===trimmed){bPick=[0,1,2].filter(k=>k!==cPick).sort((a,b)=>valS(1,Q[b])-valS(1,Q[a]))[0]}else bPick=trimmed;
+  const aPick=[0,1,2].find(k=>k!==cPick&&k!==bPick);
+  const res={x1,x2,P,Q,trimmed,trim,cPick,bPick,aPick,share:[Q[aPick].slice(),Q[bPick].slice(),Q[cPick].slice()]};
+  if(trim){const gotT=cPick===trimmed?2:1,cutter=gotT===2?1:2,[ta,tb]=trim[0],y1=cutAt(cutter,ta,valS(cutter,trim)/3),y2=cutAt(cutter,y1,valS(cutter,trim)/3),T=[[[ta,y1]],[[y1,y2]],[[y2,tb]]];
+    const order=[gotT,0,cutter],left=[0,1,2],tp={};order.forEach(p=>{const best=left.sort((a,b)=>valS(p,T[b])-valS(p,T[a]))[0];tp[p]=best;left.splice(left.indexOf(best),1)});
+    Object.assign(res,{gotT,cutter,y:[y1,y2],T,tp})}
+  return res}
+function render2(){const r=sc(),last=r.trim?4:2;SCs=Math.min(SCs,last);$('next').disabled=SCs>=last;
+  $('steps').innerHTML=STEPN.slice(0,last+1).map((s,i)=>`<span class="${i===SCs?'cur':''}">${s}</span>`).join('');
+  let shares=[],cuts=[],txt='',S=[null,null,null];
+  cuts=[r.x1,r.x2];
+  if(SCs===0){shares=r.P.map((s,k)=>({S:s,who:null}));txt=`A가 자기 기준으로 세 조각이 똑같게(각 33.3%) 자릅니다. B의 눈에는 ${r.P.map(s=>pc(valS(1,s))).join(', ')}, C의 눈에는 ${r.P.map(s=>pc(valS(2,s))).join(', ')}입니다.`}
+  else if(SCs===1){shares=r.trim?[{S:r.trim,hatch:'자투리'}]:[];if(r.trim)cuts.push({x:r.trim[0][0],col:'--pB'});
+    txt=r.trimmed==null?'B의 눈에 가장 큰 조각이 이미 둘 이상이라, 다듬을 필요가 없습니다.':`B의 눈에 가장 큰 조각은 ${r.trimmed+1}번째(${pc(valS(1,r.P[r.trimmed]))})입니다. B가 그 오른쪽 끝을 잘라 내어 두 번째로 큰 조각(${pc(valS(1,r.Q[r.trimmed]))})과 똑같아 보이게 만듭니다. 잘라 낸 자투리는 옆에 치워 둡니다.`}
+  else{S=r.share.map(s=>s.slice());shares=[0,1,2].map(i=>({S:r.share[i],who:i}));if(r.trim)cuts.push({x:r.trim[0][0],col:'--pB'});
+    if(SCs===2){if(r.trim)shares.push({S:r.trim,hatch:'자투리'});txt=`C가 먼저 자기 눈에 가장 큰 ${r.cPick+1}번째 조각을 가져갑니다. `+(r.trimmed==null?'B가 남은 것 가운데 큰 것을 고릅니다.':r.cPick===r.trimmed?'C가 다듬은 조각을 가져갔으니, B는 손대지 않은 공동 1위 조각을 갖습니다.':'C가 다듬은 조각을 가져가지 않았으니, B가 반드시 다듬은 조각을 갖습니다.')+' A는 남은 한 조각을 갖습니다. 본체는 이미 누구도 부러워하지 않게 나뉘었습니다.'}
+    if(SCs>=3){cuts.push(...r.y.map(x=>({x,col:PC[r.cutter]})));if(SCs===3){shares.push(...r.T.map(s=>({S:s,hatch:'자투리'})));txt=`다듬은 조각을 갖지 않은 ${PN[r.cutter]}가 자투리를 자기 기준으로 셋으로 똑같이 자릅니다.`}
+      else{[r.gotT,0,r.cutter].forEach(p=>{S[p]=S[p].concat(r.T[r.tp[p]]);shares.push({S:r.T[r.tp[p]],who:p,label:''})});txt=`다듬은 조각을 가진 ${PN[r.gotT]}, A, 자른 ${PN[r.cutter]} 순으로 자투리를 고릅니다. 칼질은 모두 ${r.trim?5:2}번입니다.`}}}
+  drawCake($('k2'),shares,cuts);
+  // value table
+  const have=S.every(Boolean);let env=0;
+  $('vt').innerHTML='<tr><th>누가 보기에</th>'+PN.map((n,j)=>`<th>${n}의 몫</th>`).join('')+'</tr>'+[0,1,2].map(i=>`<tr><td style="color:var(${PC[i]});font-weight:700">${PN[i]}</td>${[0,1,2].map(j=>{if(!have)return'<td>—</td>';const v=valS(i,S[j]),own=valS(i,S[i]),e=i!==j&&v>own+1e-6;if(e)env++;return`<td class="${i===j?'own':e?'env':''}">${pc(v)}</td>`}).join('')}</tr>`).join('');
+  $('st2').className='status'+(have?(env?' bad':' good'):'');$('st2').innerHTML=txt+(have?(env?` <b>부러움 ${env}건</b>.`:' <b>표의 어느 줄에도 붉은 칸이 없습니다. 아무도 남을 부러워하지 않습니다.</b>'):'')}
+$('next').addEventListener('click',()=>{SCs++;render2()});$('sc0').addEventListener('click',()=>{SCs=0;render2()});
+
+/* 실험 셋 */
+function render3(){let a=+$('ra').value,b=+$('rb').value,p=+$('rp').value;$('rao').textContent=a+'만 원';$('rbo').textContent=b+'만 원';$('rpo').textContent=p+'만 원 (작은 방 '+(100-p)+'만 원)';
+  const big=a>=b?'A':'B',lo=Math.min(a,b),hi=Math.max(a,b),okA=big==='A'?p<=a:p>=a,okB=big==='A'?p>=b:p<=b;
+  const s=$('rs'),W_=s.clientWidth,H=s.clientHeight;if(W_){const L=20,R=W_-20,X=v=>L+(R-L)*v/100;let h='';
+    h+=`<rect x="${X(lo)}" y="40" width="${X(hi)-X(lo)}" height="${H-90}" fill="${css('--grn')}" fill-opacity=".18"/>`;
+    const bar=(y,from,to,col,lab)=>`<line x1="${X(from)}" x2="${X(to)}" y1="${y}" y2="${y}" stroke="${css(col)}" stroke-width="10" stroke-linecap="round"/><text x="${X((from+to)/2)}" y="${y-10}" text-anchor="middle" font-size="12.5" fill="${css(col)}">${lab}</text>`;
+    if(big==='A'){h+=bar(70,0,a,'--pA',`A가 만족 (p ≤ ${a})`)+bar(120,b,100,'--pB',`B가 만족 (p ≥ ${b})`)}else{h+=bar(70,a,100,'--pA',`A가 만족 (p ≥ ${a})`)+bar(120,0,b,'--pB',`B가 만족 (p ≤ ${b})`)}
+    for(let v=0;v<=100;v+=10)h+=`<text x="${X(v)}" y="${H-30}" text-anchor="middle" font-size="11" fill="${css('--mute')}">${v}</text>`;
+    h+=`<text x="${(L+R)/2}" y="${H-12}" text-anchor="middle" font-size="11" fill="${css('--mute')}">큰 방 값 p (만 원)</text>`;
+    h+=`<line x1="${X(p)}" x2="${X(p)}" y1="30" y2="${H-42}" stroke="${css('--red')}" stroke-width="2.5"/><circle cx="${X(p)}" cy="30" r="5" fill="${css('--red')}"/>`;s.innerHTML=h}
+  const ok=okA&&okB,st=$('st3');st.className='status '+(ok?'good':'bad');
+  st.innerHTML=(big==='B'?`이번에는 B가 큰 방을 더 높게 치니 B가 큰 방을 씁니다. `:'A가 큰 방, B가 작은 방을 씁니다. ')+`큰 방 ${p}만 원, 작은 방 ${100-p}만 원이면 `+(ok?`<b>둘 다 자기 방을 더 좋아합니다</b>. 부러움 없는 구간은 ${lo}~${hi}만 원입니다.`:`${!okA?'A':''}${!okA&&!okB?'와 ':''}${!okB?'B':''}가 상대의 방을 더 좋아합니다. 부러움 없는 구간 ${lo}~${hi}만 원 안으로 옮겨 보세요.`)+(p===50&&!ok?' 똑같이 50만 원씩 내는 것은 ‘평등’해 보이지만, 방의 가치가 다르니 공평하지 않습니다.':'')+(a===b?' 두 사람이 큰 방을 똑같이 치면 부러움 없는 값은 딱 하나뿐입니다.':'')}
+['ra','rb','rp'].forEach(id=>$(id).addEventListener('input',render3));
+
+function all(){MK=null;render1();render2();render3()}
+const ro=new ResizeObserver(()=>{render1();render2();render3()});['k1','k2','rs'].forEach(i=>ro.observe($(i)));
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+renderPrefs();all();
+}
+</script>
+</body>
+</html>

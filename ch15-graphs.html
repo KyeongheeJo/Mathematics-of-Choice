@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>점과 선으로 푸는 세상</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 강의실 실험대. 차분하고 정확하게, 숫자는 책과 같게.
+   IDEA: 다리를 더하고 빼며 홀수 차수를 센다. 싼 변부터 고르며 나무를 키운다. 링크를 바꾸며 무작위 서퍼가 머무는 비율을 본다.
+   COLOUR: 짙은 파랑 #1F4E79, 파랑 #2E74B5, 빨강 #B33A3A(홀수·트리), 금색 #C8961E(길). 강 #cfe2f3. Noto Sans KR. 820px 아래에서 세로로. */
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2430;--mute:#5d6672;--rule:#d9dee5;--navy:#1F4E79;--blue:#2E74B5;--red:#B33A3A;--grn:#3E8E5E;--gold:#C8961E;--panel:#f6f7f9;--river:#d6e6f4;--hi:#fdf1d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--river:#1f3346;--hi:#3a3020}}
+:root[data-theme=dark]{--bg:#121417;--ink:#e6e9ee;--mute:#9aa3ae;--rule:#2c333c;--navy:#a9c7e6;--blue:#6aa6dc;--red:#e07a7a;--grn:#7cc49a;--gold:#e2b84f;--panel:#1a1e23;--river:#1f3346;--hi:#3a3020}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 8px;text-wrap:balance}
+h2.sec{font-size:clamp(20px,2.4vw,26px);margin:36px 0 6px;color:var(--navy)}
+.lede{color:var(--mute);max-width:76ch;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+.card{background:var(--panel);border-radius:10px;padding:14px}
+.card h3{font-size:15px;margin:0 0 4px;color:var(--navy)}
+.card p{font-size:13px;color:var(--mute);margin:0 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button.on,button.main{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:700}
+button.sm{min-height:36px;min-width:36px;padding:0 8px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fig{position:relative;height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.br{width:100%;border-collapse:collapse;font-size:15px}
+.br td{padding:5px 4px;border-bottom:1px solid var(--rule)}
+.cnt{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.cnt b{min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums}
+.status{margin-top:12px;padding:12px 14px;border-left:4px solid var(--navy);background:var(--bg);font-size:15px}
+.status.good{border-left-color:var(--grn)}.status.bad{border-left-color:var(--red)}
+.log{font-size:14px;line-height:1.7;max-height:220px;overflow:auto;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;margin-top:10px;font-variant-numeric:tabular-nums}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:6px 6px;border-bottom:1px solid var(--rule);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{font-size:12.5px;color:var(--mute);font-weight:500}
+.note{color:var(--mute);font-size:13px;margin-top:22px;max-width:86ch}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
+<main class="band">
+<h1>점과 선으로 푸는 세상</h1>
+<p class="lede">『선택의 수학』 15장의 실험대입니다. 다리를 더하고 빼며 한붓그리기가 언제 가능한지 확인하고, 가장 싼 변부터 골라 모두를 잇는 나무를 키우고, 링크를 바꾸며 페이지랭크가 어떻게 매겨지는지 봅니다.</p>
+
+<h2 class="sec">실험 하나 · 다리 건너기 (그림 36)</h2>
+<p class="lede">쾨니히스베르크의 네 땅과 일곱 다리입니다. 오른쪽에서 땅과 땅 사이의 다리 수를 바꿔 보세요. 점의 숫자는 차수(그 땅에 놓인 다리 수)이고, 홀수 차수인 점은 붉게 표시합니다.</p>
+<div class="two">
+  <div class="card"><div class="fig"><svg id="s1" role="img" aria-label="쾨니히스베르크의 땅과 다리"></svg></div>
+    <div class="btns"><button class="main" id="walk">산책로 찾아 그리기</button><button id="k7">1736년의 일곱 다리로</button></div></div>
+  <div class="card"><table class="br" id="br"></table><div class="status" id="st1" aria-live="polite"></div></div>
+</div>
+
+<h2 class="sec">실험 둘 · 가장 싸게 잇기 (그림 37)</h2>
+<p class="lede">여섯 지점을 전력선으로 잇습니다. 변의 숫자는 비용입니다. ‘한 걸음’을 누르면 가장 싼 변부터 하나씩 살펴보고, 이미 이어진 두 점을 또 잇는(고리를 만드는) 변은 건너뜁니다.</p>
+<div class="two">
+  <div class="card"><div class="fig"><svg id="s2" role="img" aria-label="최소 신장 트리"></svg></div>
+    <div class="btns"><button class="main" id="k1">한 걸음</button><button id="kall">끝까지</button><button id="k0">처음부터</button><button id="kr">비용 무작위로 바꾸기</button></div></div>
+  <div class="card"><div class="status" id="st2" aria-live="polite" style="margin-top:0"></div><div class="log" id="log2"></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>한 글자의 함정: 모든 점을 한 번씩 도는 길의 수</h3><p>외판원 문제에서 도시가 n개면 비교할 순환 경로가 (n − 1)! ÷ 2가지입니다. 1초에 10억 개를 비교한다고 할 때 걸리는 시간입니다.</p>
+  <table class="tbl" id="tsp"></table></div>
+
+<h2 class="sec">실험 셋 · 누가 중요한가: 페이지랭크 (그림 38)</h2>
+<p class="lede">페이지 여섯 개와 그 사이의 링크입니다. 페이지를 하나 누른 뒤 다른 페이지를 누르면 그 링크를 걸거나 지웁니다. 원의 크기가 페이지랭크, 곧 무작위 서퍼가 그 페이지에 머무는 시간의 비율입니다.</p>
+<div class="two">
+  <div class="card"><div class="fig"><svg id="s3" role="img" aria-label="페이지와 링크"></svg></div>
+    <div class="btns"><button id="w0" class="on">예시 웹</button><button id="farm">링크 농장 만들기</button><button id="p1">한 번 갱신</button><button id="p0">고르게 다시 시작</button></div></div>
+  <div class="card"><table class="tbl" id="pr"></table><div class="status" id="st3" aria-live="polite"></div></div>
+</div>
+
+<p class="note">실험 하나의 일곱 다리는 1736년 쾨니히스베르크 그대로입니다(크나이프호프섬 5개, 나머지 세 땅 3개씩). 산책로는 홀수 차수인 점이 0개 또는 2개일 때 히어홀처의 방법으로 찾습니다.<br>
+실험 둘의 그래프 모양은 설명을 위해 만든 것이고, 비용은 그림 37의 과정(2, 3, 4, 4를 고르고 5 하나를 건너뛴 뒤 다른 5로 합쳐 총 18)과 같게 맞췄습니다. 방법은 크러스컬 알고리즘입니다.<br>
+실험 셋의 페이지랭크는 서퍼가 7번에 6번은 링크를 따라가고 1번은 아무 페이지로나 건너뛴다고 두고(감쇠 계수 6/7), 링크가 없는 페이지에서는 아무 페이지로 건너뜁니다. ‘한 번 갱신’은 거듭제곱법의 한 단계이고, 수십 번 거듭하면 하나의 분포로 수렴합니다.</p>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* 실험 하나 */
+const LN=['북쪽 강변','섬(크나이프호프)','남쪽 강변','동쪽 땅'],LS=['북','섬','남','동'];
+const PAIRS=[[0,1],[2,1],[0,3],[2,3],[1,3],[0,2]];
+const K7=[2,2,1,1,1,0];let NB=K7.slice(),WALK=null,anim=0;
+const POS=[[0.42,0.16],[0.36,0.52],[0.42,0.88],[0.82,0.52]];
+function deg(){const d=[0,0,0,0];PAIRS.forEach(([a,b],k)=>{d[a]+=NB[k];d[b]+=NB[k]});return d}
+function edgesList(){const E=[];PAIRS.forEach(([a,b],k)=>{for(let j=0;j<NB[k];j++)E.push({a,b,k,j,n:NB[k]})});return E}
+function connected(){const E=edgesList(),used=[0,1,2,3].filter(v=>E.some(e=>e.a===v||e.b===v));if(!used.length)return true;const seen=new Set([used[0]]),st=[used[0]];while(st.length){const u=st.pop();E.forEach(e=>{const v=e.a===u?e.b:e.b===u?e.a:null;if(v!=null&&!seen.has(v)){seen.add(v);st.push(v)}})}return used.every(v=>seen.has(v))}
+function euler(){const E=edgesList(),d=deg(),odd=[0,1,2,3].filter(v=>d[v]%2);if(!(odd.length===0||odd.length===2)||!connected()||!E.length)return null;
+  const used=new Array(E.length).fill(false),start=odd.length?odd[0]:E[0].a,st=[[start,-1]],path=[];
+  while(st.length){const[u]=st[st.length-1];const i=E.findIndex((e,k)=>!used[k]&&(e.a===u||e.b===u));if(i<0){path.push(st.pop());continue}used[i]=true;const e=E[i];st.push([e.a===u?e.b:e.a,i])}
+  path.reverse();return{nodes:path.map(p=>p[0]),edges:path.slice(1).map(p=>p[1]),E}}
+function edgePath(e,W,H){const p=POS[e.a],q=POS[e.b],x1=p[0]*W,y1=p[1]*H,x2=q[0]*W,y2=q[1]*H,mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,off=(e.j-(e.n-1)/2)*38;
+  return`M${x1},${y1} Q${mx+nx*off*2},${my+ny*off*2} ${x2},${y2}`}
+function draw1(hl=-1){const s=$('s1'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const d=deg();let h='';
+  // 강
+  h+=`<path d="M0,${H*0.36} C${W*0.3},${H*0.30} ${W*0.55},${H*0.33} ${W*0.70},${H*0.36} L${W*0.70},${H*0.36} C${W*0.8},${H*0.38} ${W},${H*0.30} ${W},${H*0.30}" stroke="${css('--river')}" stroke-width="${H*0.09}" fill="none"/>`;
+  h+=`<path d="M0,${H*0.68} C${W*0.3},${H*0.74} ${W*0.55},${H*0.71} ${W*0.70},${H*0.68} C${W*0.8},${H*0.66} ${W},${H*0.74} ${W},${H*0.74}" stroke="${css('--river')}" stroke-width="${H*0.09}" fill="none"/>`;
+  h+=`<path d="M${W*0.68},${H*0.36} C${W*0.66},${H*0.45} ${W*0.66},${H*0.6} ${W*0.68},${H*0.68}" stroke="${css('--river')}" stroke-width="${H*0.07}" fill="none"/>`;
+  const E=edgesList(),done=WALK?WALK.edges.slice(0,anim):[];
+  E.forEach((e,i)=>{const on=done.includes(i),cur=WALK&&WALK.edges[anim-1]===i;h+=`<path d="${edgePath(e,W,H)}" fill="none" stroke="${on?css('--gold'):css('--ink')}" stroke-opacity="${on?1:.6}" stroke-width="${cur?6:on?4.5:3}" stroke-linecap="round"/>`});
+  if(WALK&&anim>0){const v=WALK.nodes[anim];h+=`<circle cx="${POS[v][0]*W}" cy="${POS[v][1]*H}" r="30" fill="none" stroke="${css('--gold')}" stroke-width="3"/>`}
+  POS.forEach(([x,y],v)=>{const odd=d[v]%2;h+=`<circle cx="${x*W}" cy="${y*H}" r="22" fill="${odd?css('--red'):css('--navy')}"/><text x="${x*W}" y="${y*H+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">${d[v]}</text><text x="${v===3?x*W+30:x*W-30}" y="${y*H+5}" text-anchor="${v===3?'start':'end'}" font-size="13.5" font-weight="700" fill="${css('--ink')}">${LS[v]}</text>`});
+  s.innerHTML=h}
+function render1(){$('br').innerHTML='<tr><td style="font-size:13px;color:var(--mute)">어디와 어디 사이</td><td style="font-size:13px;color:var(--mute);text-align:right">다리 수</td></tr>'+PAIRS.map(([a,b],k)=>`<tr><td>${LS[a]} – ${LS[b]}</td><td><div class="cnt"><button class="sm" data-k="${k}" data-d="-1" ${NB[k]<=0?'disabled':''} aria-label="${LS[a]}와 ${LS[b]} 사이 다리 하나 없애기">−</button><b>${NB[k]}</b><button class="sm" data-k="${k}" data-d="1" ${NB[k]>=3?'disabled':''} aria-label="${LS[a]}와 ${LS[b]} 사이 다리 하나 놓기">+</button></div></td></tr>`).join('');
+  $('br').querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{NB[+b.dataset.k]+= +b.dataset.d;WALK=null;anim=0;render1();const e=$('br').querySelector(`[data-k="${b.dataset.k}"][data-d="${b.dataset.d}"]`);if(e&&!e.disabled)e.focus()}));
+  const d=deg(),odd=[0,1,2,3].filter(v=>d[v]%2),tot=NB.reduce((a,b)=>a+b,0),st=$('st1');
+  let t=`다리 ${tot}개. 차수: ${LS.map((n,v)=>`${n} ${d[v]}`).join(', ')}. 홀수 차수인 점 <b>${odd.length}</b>개. `;
+  if(!connected())t+='땅이 서로 끊겨 있어 모든 다리를 한 번에 건널 수 없습니다.';
+  else if(odd.length===0)t+='모든 점이 짝수라 <b>출발점으로 돌아오는 산책로(오일러 회로)</b>가 있습니다.';
+  else if(odd.length===2)t+=`홀수 점이 둘이라 <b>${LS[odd[0]]}에서 출발해 ${LS[odd[1]]}에서 끝나는 산책로</b>가 있습니다(돌아오지는 못합니다).`;
+  else t+='홀수 점이 셋 이상이라 모든 다리를 한 번씩만 건너는 산책로는 없습니다.'+(NB.join()===K7.join()?' 1736년 오일러가 내린 결론입니다(3, 5, 3, 3).':'');
+  st.className='status '+(connected()&&(odd.length===0||odd.length===2)?'good':'bad');st.innerHTML=t;$('walk').disabled=!euler();draw1()}
+$('walk').addEventListener('click',()=>{WALK=euler();if(!WALK)return;anim=0;const tick=()=>{if(!WALK)return;anim++;draw1();$('st1').innerHTML=`산책로: ${WALK.nodes.slice(0,anim+1).map(v=>LS[v]).join(' → ')}`+(anim>=WALK.edges.length?` (다리 ${WALK.edges.length}개를 모두 한 번씩 건넜습니다)`:'');if(anim<WALK.edges.length)setTimeout(tick,550)};tick()});
+$('k7').addEventListener('click',()=>{NB=K7.slice();WALK=null;anim=0;render1()});
+
+/* 실험 둘: 크러스컬 */
+const VP=[[0.12,0.25],[0.40,0.12],[0.42,0.55],[0.72,0.40],[0.88,0.80],[0.30,0.88]],VN='ABCDEF';
+const BASE=[[0,1,2],[2,3,3],[4,5,4],[1,2,4],[0,2,5],[3,4,5],[2,5,6],[0,5,7],[1,3,8],[2,4,9]];
+let EG=BASE.map(e=>e.slice()),KS={i:0,taken:[],skipped:[],log:[]};
+function sorted(){return EG.map((e,k)=>[...e,k]).sort((a,b)=>a[2]-b[2]||a[3]-b[3])}
+function kStep(){const S=sorted();if(KS.taken.length>=5||KS.i>=S.length)return false;const[u,v,w,k]=S[KS.i++];
+  const par=[0,1,2,3,4,5],f=x=>{while(par[x]!==x)x=par[x];return x};KS.taken.forEach(t=>{const[a,b]=EG[t];par[f(a)]=f(b)});
+  if(f(u)===f(v)){KS.skipped.push(k);KS.log.push(`${VN[u]}–${VN[v]} (${w}): ${VN[u]}와 ${VN[v]}는 이미 이어져 있어 고리가 생깁니다. 건너뜀.`)}else{KS.taken.push(k);KS.log.push(`${VN[u]}–${VN[v]} (${w}): 고름.`)}return true}
+function draw2(){const s=$('s2'),W=s.clientWidth,H=s.clientHeight;if(!W)return;let h='';const S=sorted(),cur=KS.i?S[KS.i-1][3]:-1;
+  EG.forEach(([u,v,w],k)=>{const t=KS.taken.includes(k),sk=KS.skipped.includes(k),x1=VP[u][0]*W,y1=VP[u][1]*H,x2=VP[v][0]*W,y2=VP[v][1]*H;
+    h+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${t?css('--red'):css('--ink')}" stroke-opacity="${t?1:sk?.35:.45}" stroke-width="${t?5:k===cur?4:2}"${sk?' stroke-dasharray="6 5"':''}/>`;
+    h+=`<circle cx="${(x1+x2)/2}" cy="${(y1+y2)/2}" r="13" fill="${css('--bg')}" stroke="${k===cur?css('--gold'):css('--rule')}" stroke-width="${k===cur?3:1}"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${css('--ink')}">${w}</text>`});
+  VP.forEach(([x,y],i)=>h+=`<circle cx="${x*W}" cy="${y*H}" r="18" fill="${css('--navy')}"/><text x="${x*W}" y="${y*H+6}" text-anchor="middle" font-size="16" font-weight="700" fill="${css('--bg')}">${VN[i]}</text>`);s.innerHTML=h}
+function render2(){draw2();const cost=KS.taken.reduce((a,k)=>a+EG[k][2],0),done=KS.taken.length>=5;$('k1').disabled=$('kall').disabled=done;
+  $('st2').className='status'+(done?' good':'');$('st2').innerHTML=done?`끝났습니다. 고른 변 5개(점 6개를 잇는 데 꼭 필요한 수)로 모두 이어졌고, 총비용은 <b>${cost}</b>입니다. 이보다 싸게 모두를 잇는 방법은 없습니다.`:KS.i?`지금까지 고른 변 ${KS.taken.length}개, 비용 합 ${cost}.`:'비용이 가장 싼 변부터 살펴봅니다.';
+  $('log2').innerHTML=KS.log.length?KS.log.map((l,i)=>`<div>${i+1}. ${l}</div>`).join(''):'<span style="color:var(--mute)">아직 시작하지 않았습니다.</span>';$('log2').scrollTop=1e6}
+$('k1').addEventListener('click',()=>{kStep();render2()});$('kall').addEventListener('click',()=>{while(kStep());render2()});
+$('k0').addEventListener('click',()=>{KS={i:0,taken:[],skipped:[],log:[]};render2()});
+$('kr').addEventListener('click',()=>{EG=BASE.map(([u,v])=>[u,v,1+Math.floor(Math.random()*9)]);KS={i:0,taken:[],skipped:[],log:[]};render2()});
+const fact=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f};
+const dur=s=>s<1?'1초도 안 걸림':s<60?`${s.toFixed(0)}초`:s<3600?`${(s/60).toFixed(0)}분`:s<86400?`${(s/3600).toFixed(0)}시간`:s<3.15e7?`${(s/86400).toFixed(0)}일`:s<3.15e9?`${(s/3.15e7).toFixed(0)}년`:`약 ${(s/3.15e7).toExponential(1).replace('e+',' × 10^')}년`+(s/3.15e7>1.38e10?' (우주의 나이 138억 년보다 김)':'');
+$('tsp').innerHTML='<tr><th>도시 수</th><th>순환 경로의 수</th><th>모두 비교하는 시간</th></tr>'+[5,10,15,20,25,30,40].map(n=>{const c=fact(n-1)/2;return`<tr><td>${n}</td><td>${c<1e15?Math.round(c).toLocaleString():c.toExponential(2).replace('e+',' × 10^')}</td><td>${dur(c/1e9)}</td></tr>`}).join('');
+
+/* 실험 셋: 페이지랭크 */
+const PN='ABCDEF',PP=[[0.18,0.22],[0.5,0.12],[0.82,0.25],[0.78,0.72],[0.45,0.85],[0.2,0.7]];
+const WEB0=[[0,1],[0,2],[1,2],[2,0],[3,2],[4,2],[4,3],[5,4],[5,0],[1,4]];
+let L=WEB0.map(e=>e.slice()),R=new Array(6).fill(1/6),SEL=null,IT=0;const D=6/7;
+function step(r){const n=6,out=[...Array(n)].map((_,i)=>L.filter(e=>e[0]===i).map(e=>e[1])),nr=new Array(n).fill((1-D)/n);
+  for(let i=0;i<n;i++){if(!out[i].length){for(let j=0;j<n;j++)nr[j]+=D*r[i]/n}else out[i].forEach(j=>nr[j]+=D*r[i]/out[i].length)}return nr}
+function converge(){let r=new Array(6).fill(1/6);for(let k=0;k<200;k++)r=step(r);return r}
+function draw3(){const s=$('s3'),W=s.clientWidth,H=s.clientHeight;if(!W)return;let h=`<defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${css('--ink')}"/></marker></defs>`;
+  const rad=i=>14+70*Math.sqrt(R[i]);
+  L.forEach(([a,b])=>{const p=[PP[a][0]*W,PP[a][1]*H],q=[PP[b][0]*W,PP[b][1]*H],dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,two=L.some(e=>e[0]===b&&e[1]===a),off=two?7:0;
+    h+=`<line x1="${p[0]+ux*rad(a)-uy*off}" y1="${p[1]+uy*rad(a)+ux*off}" x2="${q[0]-ux*(rad(b)+3)-uy*off}" y2="${q[1]-uy*(rad(b)+3)+ux*off}" stroke="${css('--ink')}" stroke-opacity=".6" stroke-width="1.8" marker-end="url(#pa)"/>`});
+  PP.forEach(([x,y],i)=>{h+=`<g data-p="${i}" style="cursor:pointer" role="button" tabindex="0" aria-label="페이지 ${PN[i]}"><circle cx="${x*W}" cy="${y*H}" r="${rad(i)}" fill="${css('--blue')}" fill-opacity=".85" stroke="${i===SEL?css('--gold'):css('--bg')}" stroke-width="${i===SEL?5:2}"/><text x="${x*W}" y="${y*H+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${PN[i]}</text></g>`});
+  s.innerHTML=h;s.querySelectorAll('[data-p]').forEach(g=>{const act=()=>{const i=+g.dataset.p;if(SEL==null){SEL=i}else if(SEL===i){SEL=null}else{const k=L.findIndex(e=>e[0]===SEL&&e[1]===i);if(k>=0)L.splice(k,1);else L.push([SEL,i]);SEL=null;R=converge();$('w0').classList.remove('on')}render3()};g.addEventListener('click',act);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})})}
+function render3(){draw3();const inn=i=>L.filter(e=>e[1]===i).length,outn=i=>L.filter(e=>e[0]===i).length,ord=[0,1,2,3,4,5].sort((a,b)=>R[b]-R[a]);
+  $('pr').innerHTML='<tr><th>순위</th><th>페이지</th><th>받은 링크</th><th>건 링크</th><th>페이지랭크</th></tr>'+ord.map((i,k)=>`<tr><td>${k+1}</td><td><b>${PN[i]}</b></td><td>${inn(i)}</td><td>${outn(i)}</td><td>${(R[i]*100).toFixed(1)}%</td></tr>`).join('');
+  const top=ord[0],mostIn=[0,1,2,3,4,5].sort((a,b)=>inn(b)-inn(a)||R[b]-R[a])[0];
+  $('st3').innerHTML=SEL!=null?`페이지 ${PN[SEL]}를 골랐습니다. 링크를 걸거나 지울 다른 페이지를 누르세요(같은 페이지를 다시 누르면 취소).`
+    :`가장 중요한 페이지는 <b>${PN[top]}</b>(${(R[top]*100).toFixed(1)}%)입니다.`+(IT?` 고르게 시작해 ${IT}번 갱신한 값입니다.`:'')+(()=>{const pairs=[];for(let i=0;i<6;i++)for(let j=0;j<6;j++)if(inn(i)===inn(j)&&i<j&&Math.abs(R[i]-R[j])>0.02)pairs.push([i,j]);if(pairs.length){const[i,j]=pairs[0];const hi=R[i]>R[j]?i:j,lo=hi===i?j:i;return` ${PN[i]}와 ${PN[j]}는 받은 링크 수(${inn(i)}개)가 같은데 페이지랭크는 ${PN[hi]}가 더 높습니다. 중요한 페이지에게서 링크를 받았기 때문입니다.`}return''})()}
+$('p1').addEventListener('click',()=>{R=step(R);IT++;render3()});$('p0').addEventListener('click',()=>{R=new Array(6).fill(1/6);IT=0;render3()});
+$('w0').addEventListener('click',()=>{L=WEB0.map(e=>e.slice());R=converge();IT=0;SEL=null;$('w0').classList.add('on');render3()});
+$('farm').addEventListener('click',()=>{L=WEB0.map(e=>e.slice()).filter(e=>![3,4,5].includes(e[0]));[[3,5],[4,5],[3,4],[4,3]].forEach(e=>L.push(e));L.push([5,3]);R=converge();IT=0;SEL=null;$('w0').classList.remove('on');render3();
+  $('st3').innerHTML+=` <br>D, E, F가 서로에게만 링크를 걸어 ‘링크 농장’을 만들었습니다. 바깥에서 들어온 서퍼가 그 안에서 맴돌아 세 페이지의 점수가 부풀었습니다. 검색 엔진이 방어 장치를 겹겹이 더하는 까닭입니다.`});
+
+const ro=new ResizeObserver(()=>{draw1();draw2();draw3()});['s1','s2','s3'].forEach(i=>ro.observe($(i)));
+new MutationObserver(()=>{draw1();draw2();draw3()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+render1();render2();R=converge();render3();
+}
+</script>
+</body>
+</html>
