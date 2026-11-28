@@ -71,7 +71,7 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
 <h1>정보의 무게를 재다</h1>
 <p class="lede">『선택의 수학』 12장의 실험대입니다. 드문 일일수록 정보가 큰 까닭, 질문 하나가 왜 1비트인지, 엔트로피가 왜 압축의 바닥인지, 그리고 같은 크기의 사진이 왜 저장 공간을 다르게 차지하는지 직접 확인합니다.</p>
 
-<h2 class="sec">실험 하나 · 놀라움이 곧 정보다 (그림 27)</h2>
+<h2 class="sec">실험 1 · 놀라움이 곧 정보다 (그림 27)</h2>
 <p class="lede">확률이 p인 일이 일어났다는 소식은 log₂(1/p)비트의 정보를 담습니다. 확률을 움직이거나 예를 골라 보세요. 오른쪽에서는 숨긴 수를 ‘예/아니요’ 질문으로 찾아냅니다.</p>
 <div class="two">
   <div class="card">
@@ -100,7 +100,7 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
   </div>
 </div>
 
-<h2 class="sec">실험 둘 · 불확실할수록 무겁다, 그리고 압축의 바닥 (그림 28)</h2>
+<h2 class="sec">실험 2 · 불확실할수록 무겁다, 그리고 압축의 바닥 (그림 28)</h2>
 <p class="lede">글을 적을 때 흔한 글자에는 짧은 부호를, 드문 글자에는 긴 부호를 줍니다(모스와 같은 생각입니다). 그렇게 해도 한 글자 평균 비트 수는 엔트로피 아래로 내려가지 않습니다. 글을 고치거나 예를 골라 보세요.</p>
 <div class="two">
   <div class="card">
@@ -123,7 +123,7 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
   <div class="tw"><table class="tbl" id="t2"></table></div>
 </div>
 
-<h2 class="sec">실험 셋 · 같은 크기, 다른 무게</h2>
+<h2 class="sec">실험 3 · 같은 크기, 다른 무게</h2>
 <p class="lede">가로세로 64점, 밝기 16단계의 그림을 만들었습니다(실제 사진이 아니라 실험용으로 만든 그림입니다). 그대로 적으면 어느 그림이든 16,384비트입니다. 이웃한 점으로 다음 점을 짐작하고 그 어긋남만 적으면 얼마로 줄어드는지 봅니다.</p>
 <div class="two">
   <div class="card">
@@ -139,9 +139,9 @@ textarea{width:100%;min-height:120px;font:inherit;font-size:15px;padding:10px;bo
   </div>
 </div>
 
-<p class="note">실험 하나: 정보량은 log₂(1/p)비트입니다. 한여름 눈의 확률 1/1000은 설명을 위한 예시값이고, 로또 1등 확률 1/8,145,060은 45개 가운데 6개를 고르는 경우의 수입니다. 스무고개에서 갈래가 N이면 반으로 가르는 질문으로 많아야 ⌈log₂N⌉번이면 찾습니다. 한쪽으로 치우친 질문은 운이 좋으면 1비트보다 많이 알려 주지만, 평균으로는 1비트보다 적게 알려 줍니다.<br>
-실험 둘: 엔트로피 H = Σ p·log₂(1/p)는 글자의 빈도만 보고 계산했습니다. 허프만 부호의 한 글자 평균 길이 L은 언제나 H ≤ L &lt; H + 1을 만족합니다. 실제 압축 프로그램은 앞 글자로 다음 글자를 짐작하는 데까지 나아가므로, 이렇게 빈도만 본 값보다 더 줄일 수도 있습니다. 그 바닥은 짐작까지 반영한 엔트로피입니다.<br>
-실험 셋: 그림은 실험용으로 만든 것입니다. ‘옆 점으로 짐작’은 바로 왼쪽 점(첫 열은 바로 위 점)과의 밝기 차이의 엔트로피입니다. ‘실제로 묶어 보기’는 그 차이를 zip과 같은 deflate 방식으로 묶은 크기이며, 브라우저가 지원할 때만 나옵니다. 묶은 파일에는 부호표 같은 덧붙는 몫이 있어 엔트로피 값보다 조금 큽니다. 밝기 단계를 줄이면 원래 그림으로 되돌릴 수 없는 대신 더 작아집니다.</p>
+<p class="note">실험 1: 정보량은 log₂(1/p)비트입니다. 한여름 눈의 확률 1/1000은 설명을 위한 예시값이고, 로또 1등 확률 1/8,145,060은 45개 가운데 6개를 고르는 경우의 수입니다. 스무고개에서 갈래가 N이면 반으로 가르는 질문으로 많아야 ⌈log₂N⌉번이면 찾습니다. 한쪽으로 치우친 질문은 운이 좋으면 1비트보다 많이 알려 주지만, 평균으로는 1비트보다 적게 알려 줍니다.<br>
+실험 2: 엔트로피 H = Σ p·log₂(1/p)는 글자의 빈도만 보고 계산했습니다. 허프만 부호의 한 글자 평균 길이 L은 언제나 H ≤ L &lt; H + 1을 만족합니다. 실제 압축 프로그램은 앞 글자로 다음 글자를 짐작하는 데까지 나아가므로, 이렇게 빈도만 본 값보다 더 줄일 수도 있습니다. 그 바닥은 짐작까지 반영한 엔트로피입니다.<br>
+실험 3: 그림은 실험용으로 만든 것입니다. ‘옆 점으로 짐작’은 바로 왼쪽 점(첫 열은 바로 위 점)과의 밝기 차이의 엔트로피입니다. ‘실제로 묶어 보기’는 그 차이를 zip과 같은 deflate 방식으로 묶은 크기이며, 브라우저가 지원할 때만 나옵니다. 묶은 파일에는 부호표 같은 덧붙는 몫이 있어 엔트로피 값보다 조금 큽니다. 밝기 단계를 줄이면 원래 그림으로 되돌릴 수 없는 대신 더 작아집니다.</p>
 </main>
 <script>
 {
@@ -154,7 +154,7 @@ function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math
 function fmtP(p){if(p>=0.5)return f1(p*100,1)+'%';const r=1/p,ri=Math.round(r);return '1/'+(Math.abs(r-ri)/r<0.005?ri.toLocaleString('ko-KR'):f1(r,1))}
 function size(el){const r=el.getBoundingClientRect();return[Math.max(260,r.width),Math.max(160,r.height)]}
 
-/* 실험 하나: 놀라움 */
+/* 실험 1: 놀라움 */
 function render1(){const v=+$("pv").value,p=10**v,b=Math.max(0,-L2(p));$('pvo').textContent=fmtP(p);
   const el=$('ch1'),[W,H]=size(el),L=42,R=W-14,T=16,B=H-38,YM=10,X=q=>L+(R-L)*q,Y=y=>B-(B-T)*Math.min(y,YM)/YM;
   const ink=css('--ink'),mu=css('--mute'),ru=css('--rule'),nv=css('--navy'),rd=css('--red'),gd=css('--gold');
@@ -204,7 +204,7 @@ $('half').addEventListener('click',()=>ask(G.lo+Math.floor((G.hi-G.lo+1)/2)));
 $('newg').addEventListener('click',()=>newGame());
 document.querySelectorAll('#np button').forEach(x=>x.addEventListener('click',()=>newGame(+x.dataset.n)));
 
-/* 실험 둘: 동전 엔트로피 */
+/* 실험 2: 동전 엔트로피 */
 const Hb=p=>p<=0||p>=1?0:-(p*L2(p)+(1-p)*L2(1-p));
 function render2a(){const p=+$('cv').value,h=Hb(p);$('cvo').textContent=Math.round(p*100)+'%';
   const el=$('ch2'),[W,H]=size(el),L=42,R=W-14,T=14,B=H-36,X=q=>L+(R-L)*q,Y=y=>B-(B-T)*y;
@@ -249,7 +249,7 @@ function render2(){const s=[...$('tx').value];const n=s.length;
 $('tx').addEventListener('input',render2);
 document.querySelectorAll('#tp button').forEach(x=>x.addEventListener('click',()=>{$('tx').value=TX[x.dataset.t];render2()}));
 
-/* 실험 셋: 그림 */
+/* 실험 3: 그림 */
 const NP=64,R1=rng(7),R2=rng(99);const white=Float32Array.from({length:NP*NP},()=>R1()*2-1);
 const coarse=Array.from({length:9*9},()=>R2()*2-1),R3=rng(31),fineG=Array.from({length:23*23},()=>R3()*2-1);
 function smooth(x,y){const gx=x/8,gy=y/8,i=Math.floor(gx),j=Math.floor(gy),fx=gx-i,fy=gy-j,s=t=>t*t*(3-2*t),a=coarse[j*9+i],b=coarse[j*9+i+1],c=coarse[(j+1)*9+i],d=coarse[(j+1)*9+i+1];return a+(b-a)*s(fx)+(c-a)*s(fy)+(a-b-c+d)*s(fx)*s(fy)}

@@ -68,12 +68,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 <h1>서로의 수를 읽다</h1>
 <p class="lede">『선택의 수학』 14장의 실험대입니다. 보수표에서 내시 균형을 찾아보고, 반복 죄수의 딜레마를 직접 두어 본 뒤, 액설로드처럼 여러 전략을 겨루게 하고 세대를 거듭시켜 협력이 살아남는지 봅니다.</p>
 
-<h2 class="sec">실험 하나 · 균형은 어디에 있나</h2>
+<h2 class="sec">실험 1 · 균형은 어디에 있나</h2>
 <p class="lede">게임을 고르면 두 사람의 보수표가 나옵니다. 각 칸의 ‘최선’ 표시는 상대의 수를 전제로 그 사람에게 가장 좋은 대응입니다. 두 사람 모두 최선인 칸, 곧 누구도 혼자 바꿔서 나아질 수 없는 칸이 내시 균형입니다.</p>
 <div class="btns" role="group" aria-label="게임"><button data-g="pd" class="on">두 죄수 (그림 32)</button><button data-g="chicken">치킨 게임</button><button data-g="rps">가위바위보 (그림 33)</button></div>
 <div class="two"><div class="card"><table class="mx" id="mx"></table></div><div class="card"><div class="status" id="st1" style="margin-top:0" aria-live="polite"></div></div></div>
 
-<h2 class="sec">실험 둘 · 반복 죄수의 딜레마 직접 두기</h2>
+<h2 class="sec">실험 2 · 반복 죄수의 딜레마 직접 두기</h2>
 <p class="lede">상대 전략을 하나 고르고, 판마다 협력할지 배신할지 정하세요. 두 사람은 한 판에 <b>동시에</b> 냅니다. 상대는 이번 판의 내 수를 보지 못하고, 지난 판까지의 기록만 보고 미리 정해 둡니다. 몇 판으로 끝나는지는 미리 알려 주지 않습니다. 점수는 액설로드 대회와 같습니다: 둘 다 협력 3점씩, 둘 다 배신 1점씩, 혼자 배신하면 5점과 0점.</p>
 <div class="two">
   <div class="card"><label for="opp" style="font-weight:500">상대</label> <select id="opp"></select>
@@ -83,7 +83,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
     <div class="status" id="st2" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 셋 · 액설로드의 대회 (그림 35)</h2>
+<h2 class="sec">실험 3 · 액설로드의 대회 (그림 35)</h2>
 <p class="lede">참가 전략을 고르고 대회를 엽니다. 모든 전략이 서로, 그리고 자기 복제본과 200판씩 겨루고, 판당 평균 점수로 순위를 매깁니다. 아래 그래프는 점수가 높은 전략일수록 다음 세대에 더 많이 퍼지는 ‘생태계’를 50세대 돌린 결과입니다.</p>
 <div class="card" style="margin-top:12px"><div class="chk" id="field"></div>
   <label class="rg" for="noise" style="max-width:520px">실수 확률 (의도와 반대로 둘 확률) <output id="noiseo"></output></label><input id="noise" type="range" min="0" max="0.1" step="0.01" value="0" style="max-width:520px">
@@ -94,15 +94,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 </div>
 <div class="status" id="st3" aria-live="polite" style="background:var(--panel)"></div>
 
-<p class="note">실험 하나의 두 죄수 보수표는 책 본문의 형량(년)을 그대로 쓰며 작을수록 좋습니다. 치킨 게임과 가위바위보의 숫자는 설명을 위해 정한 값입니다. 가위바위보에는 순수 전략의 균형이 없고, 셋을 1/3씩 섞는 혼합전략만이 균형입니다.<br>
-실험 셋의 전략 가운데 ‘몰래 배신’과 ‘떠보기꾼’은 액설로드 대회에 실제로 나왔던 전략의 생각을 단순하게 옮긴 것입니다. 무작위가 섞인 전략이 있어 대회를 열 때마다 점수가 조금씩 달라지며, 대회는 매번 10번 되풀이해 평균합니다. 어떤 전략이 이기는지는 누가 참가하느냐에 크게 달려 있습니다. 액설로드도 이 점을 강조했습니다. 생태계는 각 전략의 몫에 그 세대의 평균 점수를 곱해 다음 세대의 몫을 정합니다.</p>
+<p class="note">실험 1의 두 죄수 보수표는 책 본문의 형량(년)을 그대로 쓰며 작을수록 좋습니다. 치킨 게임과 가위바위보의 숫자는 설명을 위해 정한 값입니다. 가위바위보에는 순수 전략의 균형이 없고, 셋을 1/3씩 섞는 혼합전략만이 균형입니다.<br>
+실험 3의 전략 가운데 ‘몰래 배신’과 ‘떠보기꾼’은 액설로드 대회에 실제로 나왔던 전략의 생각을 단순하게 옮긴 것입니다. 무작위가 섞인 전략이 있어 대회를 열 때마다 점수가 조금씩 달라지며, 대회는 매번 10번 되풀이해 평균합니다. 어떤 전략이 이기는지는 누가 참가하느냐에 크게 달려 있습니다. 액설로드도 이 점을 강조했습니다. 생태계는 각 전략의 몫에 그 세대의 평균 점수를 곱해 다음 세대의 몫을 정합니다.</p>
 </main>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-/* 실험 하나 */
+/* 실험 1 */
 const GM={pd:{r:['입 다물기','자백'],c:['입 다물기','자백'],u:[[[-1,-1],[-5,0]],[[0,-5],[-3,-3]]],fmt:v=>v===0?'석방':`${-v}년`,unit:'형량(짧을수록 좋음)'},
   chicken:{r:['꺾기','직진'],c:['꺾기','직진'],u:[[[0,0],[-1,1]],[[1,-1],[-10,-10]]],fmt:v=>v>0?`+${v}`:String(v),unit:'보수'},
   rps:{r:['가위','바위','보'],c:['가위','바위','보'],u:[[[0,0],[-1,1],[1,-1]],[[1,-1],[0,0],[-1,1]],[[-1,1],[1,-1],[0,0]]],fmt:v=>v>0?'이김':v<0?'짐':'비김',unit:'승패'}};
@@ -133,7 +133,7 @@ const ST={
 const KEYS=Object.keys(ST),COL={tft:'#1F4E79',allc:'#3E8E5E',alld:'#B33A3A',rand:'#8a8f98',joss:'#C8961E',grim:'#9a4a4a',tester:'#8A5FA8',gtft:'#2E74B5',tf2t:'#5FA88A',pav:'#B5762E'};
 const PAY={CC:[3,3],CD:[0,5],DC:[5,0],DD:[1,1]};
 
-/* 실험 둘 */
+/* 실험 2 */
 const G2={opp:'tft',me:[],op:[],sm:0,so:0,len:0,done:false};
 $('opp').innerHTML=KEYS.map(k=>`<option value="${k}">${ST[k].n}</option>`).join('')+'<option value="secret">비밀 (무작위로 하나)</option>';
 function new2(){const v=$('opp').value;G2.opp=v==='secret'?KEYS[Math.floor(Math.random()*KEYS.length)]:v;G2.secret=v==='secret';G2.me=[];G2.op=[];G2.sm=G2.so=0;G2.len=8+Math.floor(Math.random()*7);G2.done=false;G2.pend=ST[G2.opp].f([],[]);G2.why='';render2()}
@@ -166,7 +166,7 @@ function render2(){$('me').textContent=G2.sm;$('op').textContent=G2.so;$('mC').d
     :`${n}판: 나 ${W(G2.me[n-1])}, 상대 ${W(G2.op[n-1])}. `+(G2.secret?'':G2.why)}
 $('mC').addEventListener('click',()=>play('C'));$('mD').addEventListener('click',()=>play('D'));$('mR').addEventListener('click',new2);$('opp').addEventListener('change',new2);
 
-/* 실험 셋 */
+/* 실험 3 */
 const DEF=new Set(['tft','allc','alld','rand','joss','grim','tester']);
 $('field').innerHTML=KEYS.map(k=>`<label><input type="checkbox" value="${k}" ${DEF.has(k)?'checked':''}><span><b><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${COL[k]};margin-right:5px"></span>${ST[k].n}</b><small>${ST[k].d}</small></span></label>`).join('');
 function match(a,b,R,noise){const ma=[],mb=[];let sa=0,sb=0;for(let r=0;r<R;r++){let x=ST[a].f(ma,mb),y=ST[b].f(mb,ma);if(Math.random()<noise)x=x==='C'?'D':'C';if(Math.random()<noise)y=y==='C'?'D':'C';ma.push(x);mb.push(y);const p=PAY[x+y];sa+=p[0];sb+=p[1]}return[sa/R,sb/R]}

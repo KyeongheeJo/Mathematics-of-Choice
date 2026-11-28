@@ -59,7 +59,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 <h1>믿음을 갱신하는 법</h1>
 <p class="lede">『선택의 수학』 3장의 실험대입니다. 친구가 멀쩡한 동전과 무게 동전 가운데 하나를 집어 던집니다. 앞면이나 뒷면이 나올 때마다 ‘지금 동전이 무게 동전일 확률’이 어떻게 바뀌는지 베이즈의 셈으로 따라갑니다.</p>
 
-<h2 class="sec">실험 하나 · 동전 하나로 따라가 보기</h2>
+<h2 class="sec">실험 1 · 동전 하나로 따라가 보기</h2>
 <div class="two">
   <div class="card">
     <h3>지금의 믿음</h3><p>왼쪽이 ‘무게 동전’일 확률, 오른쪽이 ‘멀쩡한 동전’일 확률입니다.</p>
@@ -80,7 +80,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<h2 class="sec">실험 둘 · 출발점이 달라도, 증거가 충분하면 (그림 7, 표 1)</h2>
+<h2 class="sec">실험 2 · 출발점이 달라도, 증거가 충분하면 (그림 7, 표 1)</h2>
 <p class="lede">회의론자와 확신론자가 같은 동전 던지기를 지켜봅니다. 처음 믿음은 달라도 같은 증거가 쌓이면 어디로 가는지 보세요.</p>
 <div class="two">
   <div class="card"><div class="chart"><svg id="ch" role="img" aria-label="두 사람의 믿음 변화"></svg></div>
@@ -104,7 +104,7 @@ const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim
 const upd=(p,h,q)=>{const a=(h?q:1-q)*p,b=0.5*(1-p);return a+b?a/(a+b):p};
 const pc=v=>{const x=v*100;return(x>0&&x<0.1?'<0.1':x>99.9&&x<100?'>99.9':x.toFixed(x>=99||x<=1?1:x%1?1:0))+'%'};
 
-/* 실험 하나 */
+/* 실험 1 */
 const S={coin:null,seq:[],revealed:false};
 function newGame(){S.coin=Math.random()<0.5?'w':'f';S.seq=[];S.revealed=false;render1()}
 function post(seq,p0,q){let p=p0;for(const h of seq)p=upd(p,h,q);return p}
@@ -125,7 +125,7 @@ $('addH').addEventListener('click',()=>{S.seq.push(true);render1()});$('addT').a
 $('reveal').addEventListener('click',()=>{S.revealed=true;render1()});$('new1').addEventListener('click',newGame);
 $('pw').addEventListener('input',()=>{render1();render2()});$('p0').addEventListener('input',render1);
 
-/* 실험 둘 */
+/* 실험 2 */
 let SEQ2=[];
 function render2(){const q=+$('pw').value,a0=+$('a0').value,b0=+$('b0').value;$('a0o').textContent=pc(a0);$('b0o').textContent=pc(b0);
   const A=[a0],B=[b0];SEQ2.forEach((h,i)=>{A.push(upd(A[i],h,q));B.push(upd(B[i],h,q))});

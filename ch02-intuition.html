@@ -62,7 +62,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 <h1>직관이 무너지는 자리</h1>
 <p class="lede">『선택의 수학』 2장의 실험대입니다. 곱으로 불어나는 변화를 덧셈의 감으로 어림할 때, 그리고 검사 결과나 진행자의 행동 같은 증거를 기저율 없이 읽을 때 직관이 어떻게 빗나가는지 직접 확인합니다.</p>
 
-<h2 class="sec">실험 하나 · 덧셈의 감, 곱셈의 현실</h2>
+<h2 class="sec">실험 1 · 덧셈의 감, 곱셈의 현실</h2>
 <p class="lede">예시를 고르고 단계를 늘려 보세요. 파랑은 처음 한 걸음만큼씩 더해 가는 덧셈(선형), 빨강은 같은 배율로 곱해 가는 곱셈(기하급수)입니다.</p>
 <div class="btns" role="group" aria-label="예시"><button data-e="rice" class="on">체스판의 쌀</button><button data-e="paper">종이 접기</button><button data-e="money">복리와 단리</button><button data-e="virus">감염재생산수 R</button></div>
 <div class="two">
@@ -76,7 +76,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<h2 class="sec">실험 둘 · 양성인데, 환자가 아니라고?</h2>
+<h2 class="sec">실험 2 · 양성인데, 환자가 아니라고?</h2>
 <p class="lede">1만 명을 한 칸에 한 사람씩 그렸습니다. 병이 얼마나 흔한지(유병률)와 검사가 얼마나 정확한지를 바꾸어 보세요. 양성 판정을 받은 사람 가운데 진짜 환자는 몇이나 될까요?</p>
 <div class="two">
   <div class="card"><canvas id="cv" class="cv" width="100" height="100" role="img" aria-label="1만 명의 검사 결과"></canvas>
@@ -92,7 +92,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<h2 class="sec">실험 셋 · 문을 바꿔야 할까</h2>
+<h2 class="sec">실험 3 · 문을 바꿔야 할까</h2>
 <p class="lede">문 하나를 고르면 진행자가 염소가 있는 문을 열어 보여 줍니다. 그다음 그대로 둘지 바꿀지 정하세요. 여러 번 해 보거나, 기계에게 수천 번 시켜 보세요.</p>
 <div class="two">
   <div class="card">
@@ -109,9 +109,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   </div>
 </div>
 
-<p class="note">실험 하나의 수치는 책과 같습니다. 체스판의 n번째 칸에는 2^(n−1)톨, 64칸을 모두 더하면 2^64 − 1 ≈ 1,845경 톨입니다. 종이는 두께 0.1mm에서 접을 때마다 두 배입니다(지구–달 평균 거리 약 38만 km). 복리는 원금 100만 원, 연 7%이고, 단리는 매년 7만 원씩 더합니다. 감염은 한 사람에서 시작해 한 세대(5일)마다 R배씩 늘며, 누적 감염자는 각 세대 신규 감염자의 합입니다. 덧셈(파랑)은 처음 한 걸음의 증가량을 매번 그대로 더한 것입니다.<br>
-실험 둘은 자연 빈도로 셉니다. 진짜 양성 = 환자 수 × 가려내는 비율, 거짓 양성 = 비환자 수 × (1 − 음성으로 가려내는 비율). 칸 수는 반올림했습니다.<br>
-실험 셋에서 ‘진행자도 모르는’ 경우, 진행자가 우연히 자동차 문을 열어 버린 판은 셈에서 뺍니다. 그때는 바꾸든 두든 1/2이 됩니다. 진행자가 아는 것이 확률을 바꾸는 정보라는 뜻입니다.</p>
+<p class="note">실험 1의 수치는 책과 같습니다. 체스판의 n번째 칸에는 2^(n−1)톨, 64칸을 모두 더하면 2^64 − 1 ≈ 1,845경 톨입니다. 종이는 두께 0.1mm에서 접을 때마다 두 배입니다(지구–달 평균 거리 약 38만 km). 복리는 원금 100만 원, 연 7%이고, 단리는 매년 7만 원씩 더합니다. 감염은 한 사람에서 시작해 한 세대(5일)마다 R배씩 늘며, 누적 감염자는 각 세대 신규 감염자의 합입니다. 덧셈(파랑)은 처음 한 걸음의 증가량을 매번 그대로 더한 것입니다.<br>
+실험 2는 자연 빈도로 셉니다. 진짜 양성 = 환자 수 × 가려내는 비율, 거짓 양성 = 비환자 수 × (1 − 음성으로 가려내는 비율). 칸 수는 반올림했습니다.<br>
+실험 3에서 ‘진행자도 모르는’ 경우, 진행자가 우연히 자동차 문을 열어 버린 판은 셈에서 뺍니다. 그때는 바꾸든 두든 1/2이 됩니다. 진행자가 아는 것이 확률을 바꾸는 정보라는 뜻입니다.</p>
 </main>
 
 <script>
@@ -120,7 +120,7 @@ const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const fmtK=v=>{const u=[[1e16,'경'],[1e12,'조'],[1e8,'억'],[1e4,'만']];for(const[d,s]of u)if(v>=d){const q=v/d;return(q>=100||Number.isInteger(q)?Math.round(q).toLocaleString():q.toFixed(q>=10?1:2))+s}return v<1?String(+v.toFixed(2)):Math.round(v).toLocaleString()};
 
-/* 실험 하나 */
+/* 실험 1 */
 const EX={
   rice:{t:'체스판의 쌀',u:'톨',p:'칸마다 두 배씩 놓는 쌀알. 파랑은 칸마다 한 톨씩 더 놓을 때입니다.',kl:'몇 번째 칸',max:64,def:30,
     exp:k=>2**(k-1),lin:k=>k,v:k=>[`${fmtK(2**(k-1))} 톨`,`${k}번째 칸에 놓이는 쌀`,`${fmtK(2**k-1)} 톨`,`1번째부터 ${k}번째 칸까지 모두`],
@@ -151,7 +151,7 @@ document.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>
 $('k1').addEventListener('input',update1);$('r1').addEventListener('input',update1);
 $('logT').addEventListener('click',()=>{LOG=!LOG;$('logT').setAttribute('aria-pressed',LOG);$('logT').classList.toggle('on',LOG);draw1()});
 
-/* 실험 둘 */
+/* 실험 2 */
 const PREV=v=>{const p=+v;return p<=0.5?0.001+p/0.5*(0.01-0.001)*1:0.01+(p-0.5)/0.5*0.29}; // 0~0.5: 0.1%~1%, 0.5~1: 1%~30%
 let MIX=false,ORDER=[...Array(10000).keys()];{let s=12345;const r=()=>(s=(s*1103515245+12345)%2147483648)/2147483648;for(let i=ORDER.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ORDER[i],ORDER[j]]=[ORDER[j],ORDER[i]]}}
 function update2(){const p=PREV($('prev').value),se=+$('sens').value,sp=+$('spec').value,N=10000;
@@ -165,7 +165,7 @@ function update2(){const p=PREV($('prev').value),se=+$('sens').value,sp=+$('spec
 for(const id of['prev','sens','spec'])$(id).addEventListener('input',update2);
 $('mix').addEventListener('click',()=>{MIX=!MIX;$('mix').textContent=MIX?'모아서 보기':'흩어 놓고 보기';$('mix').setAttribute('aria-pressed',MIX);update2()});
 
-/* 실험 셋 */
+/* 실험 3 */
 const M={n:3,host:'know',car:0,pick:-1,open:[],stage:0,res:{know:{stay:[0,0],swap:[0,0]},blind:{stay:[0,0],swap:[0,0]}},void:{know:0,blind:0},last:''};
 function newRound(){M.car=Math.floor(Math.random()*M.n);M.pick=-1;M.open=[];M.stage=0;M.last='';render3()}
 function hostOpen(pick,car,n,host){const others=[...Array(n).keys()].filter(i=>i!==pick);

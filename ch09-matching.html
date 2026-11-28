@@ -68,14 +68,14 @@ select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px 
 <div class="card" style="margin-top:14px"><h3>선호 순위</h3><p>왼쪽일수록 더 원하는 상대입니다. ⇄를 눌러 이웃한 둘의 순서를 바꿀 수 있습니다.</p>
   <div class="two" style="margin-top:4px"><table class="prefs" id="pa"></table><table class="prefs" id="pc"></table></div></div>
 
-<h2 class="sec">실험 하나 · 흔들리는 짝, 흔들리지 않는 짝</h2>
+<h2 class="sec">실험 1 · 흔들리는 짝, 흔들리지 않는 짝</h2>
 <p class="lede">지원자마다 회사를 하나씩 골라 짝을 지어 보세요. 서로 지금 짝보다 상대를 더 원하는 ‘불안정 쌍’이 있으면 붉은 점선으로 이어집니다.</p>
 <div class="two">
   <div class="card"><div class="pairsel" id="sel"></div><div class="fig"><svg id="s1" role="img" aria-label="지금의 매칭과 불안정 쌍"></svg></div></div>
   <div class="card"><div class="status" id="st1" aria-live="polite" style="margin-top:0"></div></div>
 </div>
 
-<h2 class="sec">실험 둘 · 제안하고, 보류하고, 거절하라</h2>
+<h2 class="sec">실험 2 · 제안하고, 보류하고, 거절하라</h2>
 <p class="lede">제안하는 쪽을 고르고 ‘한 걸음’을 누르세요. 제안은 화살표, 보류는 금색 실선, 거절은 붉은 ×로 그립니다.</p>
 <div class="btns" role="group" aria-label="제안하는 쪽"><button data-s="A" class="on">지원자가 제안</button><button data-s="C">회사가 제안</button></div>
 <div class="two">
@@ -84,7 +84,7 @@ select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px 
   <div class="card"><div class="status" id="st2" aria-live="polite" style="margin-top:0"></div><div class="log" id="log" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 셋 · 누구에게 유리한가</h2>
+<h2 class="sec">실험 3 · 누구에게 유리한가</h2>
 <p class="lede">가능한 모든 매칭 가운데 안정적인 것을 모두 찾아, 지원자와 회사가 각자 몇 순위 짝을 얻는지 견줍니다.</p>
 <div class="card" style="margin-top:12px"><table class="tbl" id="all"></table><div class="status" id="st3" aria-live="polite"></div></div>
 
@@ -116,7 +116,7 @@ function nodes(L){let h='';for(const[a,[x,y]]of Object.entries(L.pa))h+=`<circle
   h+=`<text x="${L.W*0.22}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">지원자</text><text x="${L.W*0.78}" y="14" text-anchor="middle" font-size="12" fill="${css('--mute')}">회사</text>`;return h}
 const seg=(p,q,r=22)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);return[p[0]+dx/L*r,p[1]+dy/L*r,q[0]-dx/L*r,q[1]-dy/L*r]};
 
-/* 실험 하나 */
+/* 실험 1 */
 function render1(){$('sel').innerHTML=P.A.map(a=>`<label>${a} –<select data-a="${a}" aria-label="${a}의 짝">${P.C.map(c=>`<option ${P.m[a]===c?'selected':''}>${c}</option>`).join('')}</select></label>`).join('');
   $('sel').querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{const a=s.dataset.a,c=s.value,prev=P.m[a],other=P.A.find(x=>x!==a&&P.m[x]===c);if(other)P.m[other]=prev;P.m[a]=c;render1()}));
   const s=$('s1'),L=layout(s);if(!L.W)return;const bp=blocking(P.m);let h='';
@@ -128,7 +128,7 @@ function render1(){$('sel').innerHTML=P.A.map(a=>`<label>${a} –<select data-a=
   $('st1').innerHTML=`지금 매칭: ${P.A.map(a=>`${a}–${P.m[a]}`).join(', ')}.<br>`+(bp.length?bp.map(([a,c])=>`<b style="color:var(--red)">(${a}, ${c})</b>: ${a}는 지금 짝 ${P.m[a]}보다 ${c}를 더 원하고(${rk(P.pa[a],c)+1}순위 &gt; ${rk(P.pa[a],P.m[a])+1}순위), ${c}도 지금 짝 ${inv[c]}보다 ${a}를 더 원합니다.`).join('<br>')+'<br>이런 쌍이 있으면 둘은 각자의 짝을 버리고 서로에게 갈아탈 수 있습니다. 매칭이 흔들립니다.'
     :'불안정 쌍이 하나도 없습니다. 안정적 매칭입니다. 누구든 지금 짝보다 더 원하는 상대가 있어도, 그 상대는 자기 짝을 더 좋아합니다.')}
 
-/* 실험 둘 */
+/* 실험 2 */
 const GS={side:'A',held:{},next:{},round:0,done:false,last:null,log:[]};
 function resetGS(){const pro=GS.side==='A'?P.A:P.C;GS.held={};GS.next=Object.fromEntries(pro.map(x=>[x,0]));GS.round=0;GS.done=false;GS.last=null;GS.log=[]}
 function stepGS(){if(GS.done)return;const pro=GS.side==='A'?P.A:P.C,pp=GS.side==='A'?P.pa:P.pc,rp=GS.side==='A'?P.pc:P.pa;
@@ -155,7 +155,7 @@ $('step').addEventListener('click',()=>{stepGS();render2()});$('run').addEventLi
 $('rs').addEventListener('click',()=>{resetGS();render2()});
 document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{GS.side=b.dataset.s;resetGS();render2()}));
 
-/* 실험 셋 */
+/* 실험 3 */
 function perms(a){if(a.length<=1)return[a];const o=[];a.forEach((x,i)=>perms(a.slice(0,i).concat(a.slice(i+1))).forEach(p=>o.push([x,...p])));return o}
 function gsResult(side){const save={...GS,held:{...GS.held},next:{...GS.next},log:GS.log.slice()};GS.side=side;resetGS();let g=0;while(!GS.done&&g++<100)stepGS();const m=matchOf();Object.assign(GS,save);return m}
 function render3(){const st=perms(P.C).map(p=>Object.fromEntries(P.A.map((a,i)=>[a,p[i]]))).filter(m=>!blocking(m).length);

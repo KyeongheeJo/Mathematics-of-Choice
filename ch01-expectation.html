@@ -61,7 +61,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 <h1>불확실한 것에 값을 매기다</h1>
 <p class="lede">『선택의 수학』 1장의 실험대입니다. 중간에 멈춘 승부의 판돈을 어떻게 나눌지, 기댓값이 왜 분포의 무게중심인지, 그리고 기댓값이 무한대인 게임이 실제로는 왜 몇 원짜리로 느껴지는지 직접 확인합니다.</p>
 
-<h2 class="sec">실험 하나 · 점수의 문제 (그림 1)</h2>
+<h2 class="sec">실험 1 · 점수의 문제 (그림 1)</h2>
 <p class="lede">두 사람이 판돈을 걸고 먼저 목표 점수에 닿는 쪽이 다 가져가기로 했는데, 승부가 중간에 멈췄습니다. 지금까지의 점수가 아니라, 계속했다면 각자 이겼을 확률로 나눕니다.</p>
 <div class="two">
   <div class="card">
@@ -75,7 +75,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   <div class="card"><h3>페르마의 셈: 남은 판을 모두 치렀다고 치고 늘어놓기</h3><p id="fp"></p><div class="seqs" id="seqs"></div></div>
 </div>
 
-<h2 class="sec">실험 둘 · 무게중심에 값이 있다 (그림 2)</h2>
+<h2 class="sec">실험 2 · 무게중심에 값이 있다 (그림 2)</h2>
 <p class="lede">결과마다 막대를 세우고 그 높이를 확률로 둡니다. 막대들이 균형을 이루는 받침점(▲)이 기댓값입니다. 막대를 눌러 높이를 바꿔 보세요.</p>
 <div class="btns" role="group" aria-label="예시"><button data-e="dice" class="on">주사위 게임</button><button data-e="bent">찌그러진 주사위</button><button data-e="out">야외 행사 (강행)</button><button data-e="lot">복권</button></div>
 <div class="two">
@@ -83,7 +83,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
   <div class="card"><table class="tbl" id="t2"></table><div class="status" id="st2" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 셋 · 무한대의 상금, 왜 돈을 걸지 않나</h2>
+<h2 class="sec">실험 3 · 무한대의 상금, 왜 돈을 걸지 않나</h2>
 <p class="lede">동전을 앞면이 나올 때까지 던져, n번째에 처음 앞면이 나오면 2ⁿ원을 받습니다. 기댓값은 무한대입니다. 정말 그런지 판을 늘려 가며 평균 상금을 재 보고, 베르누이의 효용으로 이 게임의 값을 다시 매겨 봅니다.</p>
 <div class="two">
   <div class="card"><div class="chart"><svg id="ch3" role="img" aria-label="판 수에 따른 평균 상금"></svg></div>
@@ -93,9 +93,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
     <div class="status" id="st3" aria-live="polite"></div></div>
 </div>
 
-<p class="note">실험 하나: A가 이기려면 a점, B가 이기려면 b점이 더 필요할 때, 많아야 a + b − 1판이면 승부가 납니다. 페르마는 그 판들을 모두 치렀다고 치고 가능한 결과를 늘어놓아 셌습니다. 한 판 승률이 반반이 아닐 때는 각 나열에 그 확률을 곱해 더합니다. 책의 예(목표 3점, A 2점, B 1점, 판돈 64만 원)는 3 : 1, 48만 원과 16만 원입니다.<br>
-실험 둘: 기댓값 = Σ (값 × 확률). 복권은 한 장 1,000원, 100만 장 중 한 장이 5억 원인 책의 예입니다(당첨 막대는 너무 낮아 보이지 않으므로 숫자로 나타냅니다). 야외 행사는 맑으면(60%) +100만 원, 비가 오면(40%) −50만 원입니다.<br>
-실험 셋: 효용으로 본 값은 베르누이의 로그 효용을 따른 확실성 등가입니다. 재산 W인 사람에게 이 게임의 값 c는 log(W + c) = Σ (1/2ⁿ) log(W + 2ⁿ)을 만족합니다. 재산이 0이면 정확히 4원입니다.</p>
+<p class="note">실험 1: A가 이기려면 a점, B가 이기려면 b점이 더 필요할 때, 많아야 a + b − 1판이면 승부가 납니다. 페르마는 그 판들을 모두 치렀다고 치고 가능한 결과를 늘어놓아 셌습니다. 한 판 승률이 반반이 아닐 때는 각 나열에 그 확률을 곱해 더합니다. 책의 예(목표 3점, A 2점, B 1점, 판돈 64만 원)는 3 : 1, 48만 원과 16만 원입니다.<br>
+실험 2: 기댓값 = Σ (값 × 확률). 복권은 한 장 1,000원, 100만 장 중 한 장이 5억 원인 책의 예입니다(당첨 막대는 너무 낮아 보이지 않으므로 숫자로 나타냅니다). 야외 행사는 맑으면(60%) +100만 원, 비가 오면(40%) −50만 원입니다.<br>
+실험 3: 효용으로 본 값은 베르누이의 로그 효용을 따른 확실성 등가입니다. 재산 W인 사람에게 이 게임의 값 c는 log(W + c) = Σ (1/2ⁿ) log(W + 2ⁿ)을 만족합니다. 재산이 0이면 정확히 4원입니다.</p>
 </main>
 
 <script>
@@ -103,7 +103,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const won=v=>Math.round(v).toLocaleString()+'원';
-/* 실험 하나 */
+/* 실험 1 */
 const S={t:3,a:2,b:1,pot:640000};
 function C(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r}
 function render1(){S.a=Math.min(S.a,S.t-1);S.b=Math.min(S.b,S.t-1);const p=+$('pw').value,q=1-p,a=S.t-S.a,b=S.t-S.b,n=a+b-1;
@@ -121,7 +121,7 @@ function render1(){S.a=Math.min(S.a,S.t-1);S.b=Math.min(S.b,S.t-1);const p=+$('p
 document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.c,d=+b.dataset.d;if(k==='t')S.t=Math.max(2,Math.min(7,S.t+d));else S[k]=Math.max(0,Math.min(S.t-1,S[k]+d));render1();b.focus()}));
 $('pw').addEventListener('input',render1);
 
-/* 실험 둘 */
+/* 실험 2 */
 const EX={dice:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,1,1,1],lab:v=>v.toLocaleString()+'원',edit:true},bent:{v:[1000,2000,3000,4000,5000,6000],p:[1,1,1,2,3,4],lab:v=>v.toLocaleString()+'원',edit:true},
   out:{v:[-50,100],p:[4,6],lab:v=>(v>0?'+':'')+v+'만 원',edit:true},lot:{v:[0,500000000],p:[999999,1],lab:v=>v?'5억 원':'꽝',edit:false}};
 let EK='dice',EV;
@@ -140,7 +140,7 @@ function render2(){const x=EX[EK],T=EV.p.reduce((a,b)=>a+b,0),pr=EV.p.map(v=>v/T
   $('st2').textContent=EK==='dice'&&mean!==3500?`받침점이 ${won(mean)}으로 옮겨 갔습니다. 확률이 큰 막대 쪽으로 기웁니다.`:t}
 document.querySelectorAll('[data-e]').forEach(b=>b.addEventListener('click',()=>load2(b.dataset.e)));
 
-/* 실험 셋 */
+/* 실험 3 */
 let G={n:0,sum:0,max:0,hist:[],next:1};
 function play(k){for(let i=0;i<k;i++){let n=1;while(Math.random()<0.5)n++;const v=2**n;G.n++;G.sum+=v;if(v>G.max)G.max=v;if(G.n>=G.next){G.hist.push([G.n,G.sum/G.n]);G.next=Math.ceil(G.next*1.12)}}G.hist.push([G.n,G.sum/G.n]);render3()}
 function ce(W){let s=0;for(let n=1;n<=200;n++)s+=Math.log(W+2**n)/2**n;return Math.exp(s)-W}

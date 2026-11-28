@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <h1>점과 선으로 푸는 세상</h1>
 <p class="lede">『선택의 수학』 15장의 실험대입니다. 다리를 더하고 빼며 한붓그리기가 언제 가능한지 확인하고, 가장 싼 변부터 골라 모두를 잇는 나무를 키우고, 링크를 바꾸며 페이지랭크가 어떻게 매겨지는지 봅니다.</p>
 
-<h2 class="sec">실험 하나 · 다리 건너기 (그림 36)</h2>
+<h2 class="sec">실험 1 · 다리 건너기 (그림 36)</h2>
 <p class="lede">쾨니히스베르크의 네 땅과 일곱 다리입니다. 오른쪽에서 땅과 땅 사이의 다리 수를 바꿔 보세요. 점의 숫자는 차수(그 땅에 놓인 다리 수)이고, 홀수 차수인 점은 붉게 표시합니다.</p>
 <div class="two">
   <div class="card"><div class="fig"><svg id="s1" role="img" aria-label="쾨니히스베르크의 땅과 다리"></svg></div>
@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   <div class="card"><table class="br" id="br"></table><div class="status" id="st1" aria-live="polite"></div></div>
 </div>
 
-<h2 class="sec">실험 둘 · 가장 싸게 잇기 (그림 37)</h2>
+<h2 class="sec">실험 2 · 가장 싸게 잇기 (그림 37)</h2>
 <p class="lede">여섯 지점을 전력선으로 잇습니다. 변의 숫자는 비용입니다. ‘한 걸음’을 누르면 가장 싼 변부터 하나씩 살펴보고, 이미 이어진 두 점을 또 잇는(고리를 만드는) 변은 건너뜁니다.</p>
 <div class="two">
   <div class="card"><div class="fig"><svg id="s2" role="img" aria-label="최소 신장 트리"></svg></div>
@@ -68,7 +68,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <div class="card" style="margin-top:14px"><h3>한 글자의 함정: 모든 점을 한 번씩 도는 길의 수</h3><p>외판원 문제에서 도시가 n개면 비교할 순환 경로가 (n − 1)! ÷ 2가지입니다. 1초에 10억 개를 비교한다고 할 때 걸리는 시간입니다.</p>
   <table class="tbl" id="tsp"></table></div>
 
-<h2 class="sec">실험 셋 · 누가 중요한가: 페이지랭크 (그림 38)</h2>
+<h2 class="sec">실험 3 · 누가 중요한가: 페이지랭크 (그림 38)</h2>
 <p class="lede">페이지 여섯 개와 그 사이의 링크입니다. 페이지를 하나 누른 뒤 다른 페이지를 누르면 그 링크를 걸거나 지웁니다. 원의 크기가 페이지랭크, 곧 무작위 서퍼가 그 페이지에 머무는 시간의 비율입니다.</p>
 <div class="two">
   <div class="card"><div class="fig"><svg id="s3" role="img" aria-label="페이지와 링크"></svg></div>
@@ -77,9 +77,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 </div>
 
 <div class="xlink" style="margin-top:22px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-size:14.5px;max-width:86ch"><a style="color:var(--navy);font-weight:700" href="https://kyeongheejo.github.io/Geometry-of-Relations/ch01-bridges.html" target="_blank" rel="noopener">함께 보기 · 『관계의 기하학』 1장 「쾨니히스베르크의 다리」 →</a><br>같은 다리를 지도처럼 늘이고 구부려도 답이 그대로인지 보고, 오일러의 글자 세기로 다시 풉니다.</div>
-<p class="note">실험 하나의 일곱 다리는 1736년 쾨니히스베르크 그대로입니다(크나이프호프섬 5개, 나머지 세 땅 3개씩). 산책로는 홀수 차수인 점이 0개 또는 2개일 때 히어홀처의 방법으로 찾습니다.<br>
-실험 둘의 그래프 모양은 설명을 위해 만든 것이고, 비용은 그림 37의 과정(2, 3, 4, 4를 고르고 5 하나를 건너뛴 뒤 다른 5로 합쳐 총 18)과 같게 맞췄습니다. 방법은 크러스컬 알고리즘입니다.<br>
-실험 셋의 페이지랭크는 서퍼가 7번에 6번은 링크를 따라가고 1번은 아무 페이지로나 건너뛴다고 두고(감쇠 계수 6/7), 링크가 없는 페이지에서는 아무 페이지로 건너뜁니다. ‘한 번 갱신’은 거듭제곱법의 한 단계이고, 수십 번 거듭하면 하나의 분포로 수렴합니다.</p>
+<p class="note">실험 1의 일곱 다리는 1736년 쾨니히스베르크 그대로입니다(크나이프호프섬 5개, 나머지 세 땅 3개씩). 산책로는 홀수 차수인 점이 0개 또는 2개일 때 히어홀처의 방법으로 찾습니다.<br>
+실험 2의 그래프 모양은 설명을 위해 만든 것이고, 비용은 그림 37의 과정(2, 3, 4, 4를 고르고 5 하나를 건너뛴 뒤 다른 5로 합쳐 총 18)과 같게 맞췄습니다. 방법은 크러스컬 알고리즘입니다.<br>
+실험 3의 페이지랭크는 서퍼가 7번에 6번은 링크를 따라가고 1번은 아무 페이지로나 건너뛴다고 두고(감쇠 계수 6/7), 링크가 없는 페이지에서는 아무 페이지로 건너뜁니다. ‘한 번 갱신’은 거듭제곱법의 한 단계이고, 수십 번 거듭하면 하나의 분포로 수렴합니다.</p>
 </main>
 
 <script>
@@ -87,7 +87,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-/* 실험 하나 */
+/* 실험 1 */
 const LN=['북쪽 강변','섬(크나이프호프)','남쪽 강변','동쪽 땅'],LS=['북','섬','남','동'];
 const PAIRS=[[0,1],[2,1],[0,3],[2,3],[1,3],[0,2]];
 const K7=[2,2,1,1,1,0];let NB=K7.slice(),WALK=null,anim=0;
@@ -123,7 +123,7 @@ function render1(){$('br').innerHTML='<tr><td style="font-size:13px;color:var(--
 $('walk').addEventListener('click',()=>{WALK=euler();if(!WALK)return;anim=0;const tick=()=>{if(!WALK)return;anim++;draw1();$('st1').innerHTML=`산책로: ${WALK.nodes.slice(0,anim+1).map(v=>LS[v]).join(' → ')}`+(anim>=WALK.edges.length?` (다리 ${WALK.edges.length}개를 모두 한 번씩 건넜습니다)`:'');if(anim<WALK.edges.length)setTimeout(tick,550)};tick()});
 $('k7').addEventListener('click',()=>{NB=K7.slice();WALK=null;anim=0;render1()});
 
-/* 실험 둘: 크러스컬 */
+/* 실험 2: 크러스컬 */
 const VP=[[0.12,0.25],[0.40,0.12],[0.42,0.55],[0.72,0.40],[0.88,0.80],[0.30,0.88]],VN='ABCDEF';
 const BASE=[[0,1,2],[2,3,3],[4,5,4],[1,2,4],[0,2,5],[3,4,5],[2,5,6],[0,5,7],[1,3,8],[2,4,9]];
 let EG=BASE.map(e=>e.slice()),KS={i:0,taken:[],skipped:[],log:[]};
@@ -146,7 +146,7 @@ const fact=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f};
 const dur=s=>s<1?'1초도 안 걸림':s<60?`${s.toFixed(0)}초`:s<3600?`${(s/60).toFixed(0)}분`:s<86400?`${(s/3600).toFixed(0)}시간`:s<3.15e7?`${(s/86400).toFixed(0)}일`:s<3.15e9?`${(s/3.15e7).toFixed(0)}년`:`약 ${(s/3.15e7).toExponential(1).replace('e+',' × 10^')}년`+(s/3.15e7>1.38e10?' (우주의 나이 138억 년보다 김)':'');
 $('tsp').innerHTML='<tr><th>도시 수</th><th>순환 경로의 수</th><th>모두 비교하는 시간</th></tr>'+[5,10,15,20,25,30,40].map(n=>{const c=fact(n-1)/2;return`<tr><td>${n}</td><td>${c<1e15?Math.round(c).toLocaleString():c.toExponential(2).replace('e+',' × 10^')}</td><td>${dur(c/1e9)}</td></tr>`}).join('');
 
-/* 실험 셋: 페이지랭크 */
+/* 실험 3: 페이지랭크 */
 const PN='ABCDEF',PP=[[0.18,0.22],[0.5,0.12],[0.82,0.25],[0.78,0.72],[0.45,0.85],[0.2,0.7]];
 const WEB0=[[0,1],[0,2],[1,2],[2,0],[3,2],[4,2],[4,3],[5,4],[5,0],[1,4]];
 let L=WEB0.map(e=>e.slice()),R=new Array(6).fill(1/6),SEL=null,IT=0;const D=6/7;

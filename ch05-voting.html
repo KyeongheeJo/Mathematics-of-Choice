@@ -60,9 +60,9 @@ button.sm{min-height:36px;min-width:36px;padding:0 8px;font-size:14px}
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
 <main class="band">
 <h1>같은 표, 다른 승자</h1>
-<p class="lede">『선택의 수학』 5장의 실험대입니다. 실험 하나에서는 같은 순위표를 다섯 가지 방식으로 세어 보고, 실험 둘에서는 같은 유권자를 선거구로 묶는 경계선만 바꾸어 의석이 어떻게 달라지는지 봅니다.</p>
+<p class="lede">『선택의 수학』 5장의 실험대입니다. 실험 1에서는 같은 순위표를 다섯 가지 방식으로 세어 보고, 실험 2에서는 같은 유권자를 선거구로 묶는 경계선만 바꾸어 의석이 어떻게 달라지는지 봅니다.</p>
 
-<h2 class="sec">실험 하나 · 다섯 가지 셈</h2>
+<h2 class="sec">실험 1 · 다섯 가지 셈</h2>
 <p class="lede">왼쪽 표는 유권자 무리별 순위입니다. 사람 수를 − +로 바꾸거나, 이웃한 두 후보 사이의 ⇄를 눌러 순서를 맞바꾸면 오른쪽 결과가 바로 다시 계산됩니다.</p>
 <div class="btns" role="group" aria-label="예시">
   <button data-p="book" class="on">책의 표 2 (100명, 후보 넷)</button>
@@ -80,7 +80,7 @@ button.sm{min-height:36px;min-width:36px;padding:0 8px;font-size:14px}
 </div>
 <div class="status" id="st1" aria-live="polite"></div>
 
-<h2 class="sec">실험 둘 · 표가 아니라 경계선을 그리다</h2>
+<h2 class="sec">실험 2 · 표가 아니라 경계선을 그리다</h2>
 <p class="lede">유권자 25명이 가로세로 다섯 칸씩 살고 있습니다. 빨강 지지자가 15명(60%), 파랑 지지자가 10명(40%)입니다. 이들을 5명씩 다섯 선거구로 묶고, 선거구마다 다수(3명 이상)를 얻은 쪽이 한 석을 가져갑니다.</p>
 <div class="two">
   <div class="card"><h3>선거구 지도</h3><p>아래에서 선거구 번호를 고른 뒤 칸을 누르면 그 칸이 그 선거구에 들어갑니다. 선거구는 5칸씩, 칸끼리 변으로 이어져야 합니다.</p>
@@ -97,8 +97,8 @@ button.sm{min-height:36px;min-width:36px;padding:0 8px;font-size:14px}
     <div class="status" id="st2" aria-live="polite" style="background:var(--bg)"></div></div>
 </div>
 
-<p class="note">실험 하나의 다섯 방식은 책의 정의를 따릅니다. 결선 투표는 1순위 표의 1, 2위만 남겨 다시 세고, 헤어 방식은 1순위 표가 가장 적은 후보를 한 명씩 떨어뜨리며 그 표를 다음 순위로 넘깁니다. 보르다 점수는 후보가 넷이면 3·2·1·0점, 셋이면 2·1·0점입니다. 쌍쌍 비교는 일대일로 이긴 횟수를 셉니다. 동점이 생겨 결선 진출자나 탈락자를 정할 수 없으면 ‘동점’으로 표시합니다. ‘다수결의 표 갈림’ 예시는 설명을 위해 만든 숫자입니다.<br>
-실험 둘의 지도는 모두 5칸씩 변으로 이어진 다섯 선거구이며, 그런 지도 4006가지를 페이지가 직접 모두 찾아 셉니다. 무작위 지도를 수천 개 만들어 지금 지도와 견주는 방식(책의 미주 18)을, 작은 격자에서는 모든 지도를 다 세는 것으로 대신했습니다. 버려진 표는 진 쪽의 모든 표와, 이긴 쪽이 당선에 필요한 3표를 넘겨 얻은 표입니다. 효율성 격차 = (빨강의 버려진 표 − 파랑의 버려진 표) ÷ 전체 25표.</p>
+<p class="note">실험 1의 다섯 방식은 책의 정의를 따릅니다. 결선 투표는 1순위 표의 1, 2위만 남겨 다시 세고, 헤어 방식은 1순위 표가 가장 적은 후보를 한 명씩 떨어뜨리며 그 표를 다음 순위로 넘깁니다. 보르다 점수는 후보가 넷이면 3·2·1·0점, 셋이면 2·1·0점입니다. 쌍쌍 비교는 일대일로 이긴 횟수를 셉니다. 동점이 생겨 결선 진출자나 탈락자를 정할 수 없으면 ‘동점’으로 표시합니다. ‘다수결의 표 갈림’ 예시는 설명을 위해 만든 숫자입니다.<br>
+실험 2의 지도는 모두 5칸씩 변으로 이어진 다섯 선거구이며, 그런 지도 4006가지를 페이지가 직접 모두 찾아 셉니다. 무작위 지도를 수천 개 만들어 지금 지도와 견주는 방식(책의 미주 18)을, 작은 격자에서는 모든 지도를 다 세는 것으로 대신했습니다. 버려진 표는 진 쪽의 모든 표와, 이긴 쪽이 당선에 필요한 3표를 넘겨 얻은 표입니다. 효율성 격차 = (빨강의 버려진 표 − 파랑의 버려진 표) ÷ 전체 25표.</p>
 </main>
 
 <script>
@@ -107,7 +107,7 @@ const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const col=c=>`var(--c${c})`;
 
-/* ---------- 실험 하나 ---------- */
+/* ---------- 실험 1 ---------- */
 const PRESETS={
   book:{C:['A','B','C','D'],G:[[35,'ABCD'],[30,'DBCA'],[25,'CBDA'],[10,'BCAD']]},
   cycle:{C:['A','B','C'],G:[[1,'ABC'],[1,'BCA'],[1,'CAB']]},
@@ -165,7 +165,7 @@ function drawPairs(beats){const s=$('pairs'),W=s.clientWidth,H=s.clientHeight;if
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.p)));
 $('addRow').addEventListener('click',()=>{P.G.push([5,P.C.slice()]);render1()});
 
-/* ---------- 실험 둘 ---------- */
+/* ---------- 실험 2 ---------- */
 const N=5,S=25,NB=[...Array(S).keys()].map(i=>{const r=Math.floor(i/N),c=i%N,a=[];if(r)a.push(i-N);if(r<N-1)a.push(i+N);if(c)a.push(i-1);if(c<N-1)a.push(i+1);return a});
 function partitions(){const out=[],asg=new Int8Array(S).fill(-1);
   function rec(k){let s=-1;for(let i=0;i<S;i++)if(asg[i]<0){s=i;break}if(s<0){out.push(Int8Array.from(asg));return}

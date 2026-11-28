@@ -67,19 +67,19 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
   <button data-k="isbn">옛 ISBN-10 (11법산)</button>
 </div>
 
-<h2 class="sec">실험 하나 · 마지막 한 자리 구하기</h2>
+<h2 class="sec">실험 1 · 마지막 한 자리 구하기</h2>
 <div class="card"><h3 id="kname"></h3><p id="kdesc"></p>
   <div class="inrow"><label for="num" style="font-weight:500">검사숫자를 뺀 앞자리</label><input id="num" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
   <div class="wtab"><table class="wt" id="wt"></table></div>
   <div class="calc" id="calc" aria-live="polite"></div></div>
 
-<h2 class="sec">실험 둘 · 실수를 넣어 보기</h2>
+<h2 class="sec">실험 2 · 실수를 넣어 보기</h2>
 <p class="lede">완성된 번호입니다. 숫자 위의 ▲▼로 한 자리를 바꾸거나, 사이의 ⇄로 이웃한 두 자리를 맞바꿔 보세요. 검사가 실수를 잡는지 바로 보여 줍니다.</p>
 <div class="card"><div class="errrow" id="err"></div>
   <div class="btns"><button id="restore">원래 번호로</button></div>
   <div class="status" id="st2" aria-live="polite"></div></div>
 
-<h2 class="sec">실험 셋 · 무엇을 잡고 무엇을 놓치나</h2>
+<h2 class="sec">실험 3 · 무엇을 잡고 무엇을 놓치나</h2>
 <p class="lede">지금 번호에서 일어날 수 있는 실수를 모두 만들어 검사에 넣어 봅니다. 아래 표는 이웃한 두 숫자의 모든 조합(서로 다른 두 숫자 90가지)을 방식마다 시험한 결과입니다.</p>
 <div class="card"><div class="calc" id="mine" aria-live="polite" style="margin-top:0"></div></div>
 <div class="card"><table class="tbl" id="cmp"></table></div>

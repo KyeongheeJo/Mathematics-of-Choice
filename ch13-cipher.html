@@ -74,7 +74,7 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
 <h1>비밀을 지키는 법</h1>
 <p class="lede">『선택의 수학』 13장의 실험대입니다. 글자를 밀거나 바꿔 적는 옛 암호가 어떻게 뚫리는지, 곱하기는 쉬운데 되돌리기는 왜 어려운지, 그리고 세제곱으로 잠그고 일곱제곱으로 푸는 RSA의 뼈대를 직접 확인합니다.</p>
 
-<h2 class="sec">실험 하나 · 글자를 옮기던 시절</h2>
+<h2 class="sec">실험 1 · 글자를 옮기던 시절</h2>
 <p class="lede">시저 암호는 열쇠가 25가지뿐이라 다 시도하면 뚫립니다. 글자를 제멋대로 짝지어 바꾸는 치환 암호는 열쇠가 약 4 × 10²⁶가지인데도, 글자 빈도라는 규칙성 때문에 풀립니다.</p>
 <div class="two">
   <div class="card">
@@ -101,7 +101,7 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
   <div class="status" id="st1b" aria-live="polite"></div>
 </div>
 
-<h2 class="sec">실험 둘 · 곱하기는 쉽고, 되돌리기는 어렵다 (그림 30)</h2>
+<h2 class="sec">실험 2 · 곱하기는 쉽고, 되돌리기는 어렵다 (그림 30)</h2>
 <p class="lede">소수 두 개를 곱하는 데는 곱셈 한 번이면 됩니다. 곱한 수만 보고 두 소수를 찾으려면, 가장 단순한 방법으로는 작은 수부터 하나씩 나눠 봐야 합니다. 소수의 자릿수를 늘려 가며 시도 횟수를 견주어 보세요.</p>
 <div class="two">
   <div class="card">
@@ -124,7 +124,7 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
   </div>
 </div>
 
-<h2 class="sec">실험 셋 · 세제곱으로 잠그고 일곱제곱으로 푼다 (그림 31, 표 8)</h2>
+<h2 class="sec">실험 3 · 세제곱으로 잠그고 일곱제곱으로 푼다 (그림 31, 표 8)</h2>
 <p class="lede">두 소수를 고르면 잠그는 수(공개키)와 푸는 수(개인키)가 정해집니다. 기본값은 책의 예, 3 × 11 = 33, 잠그는 수 3, 푸는 수 7입니다.</p>
 <div class="two">
   <div class="card">
@@ -154,9 +154,9 @@ input[type=text]{width:100%;letter-spacing:1px;text-transform:uppercase}
   </div>
 </div>
 
-<p class="note">실험 하나: 치환 암호 문제의 글은 이 페이지를 위해 쓴 영어 글입니다. ‘빈도 순서대로 짐작’은 영어 글자 빈도의 일반적인 순서(E, T, A, O, I, N, S, H, R, D, L, C, U, M, W, F, G, Y, P, B, V, K, J, X, Q, Z)를 암호문 글자 빈도 순서에 그대로 대응시킨 것입니다. 26글자를 줄 세우는 경우의 수는 26! ≈ 4.03 × 10²⁶입니다.<br>
-실험 둘: 인수분해는 2부터 곱한 수의 제곱근까지 차례로 나눠 보는 가장 단순한 방법으로 했습니다. 실제로는 훨씬 빠른 방법들이 있지만, 600자리가 넘는 수 앞에서는 그 방법들로도 오늘날의 컴퓨터로 끝낼 수 없습니다. 아래의 어림은 이 단순한 방법을 기준으로 한 것입니다.<br>
-실험 셋: 푸는 수 d는 (잠그는 수 × d)를 (p−1)(q−1)로 나눈 나머지가 1이 되는 수입니다. 실제 RSA는 수백 자리 소수를 쓰고, 같은 숫자가 늘 같은 암호문이 되지 않도록 덧붙이는 장치도 함께 씁니다. 여기서는 뼈대만 보입니다.</p>
+<p class="note">실험 1: 치환 암호 문제의 글은 이 페이지를 위해 쓴 영어 글입니다. ‘빈도 순서대로 짐작’은 영어 글자 빈도의 일반적인 순서(E, T, A, O, I, N, S, H, R, D, L, C, U, M, W, F, G, Y, P, B, V, K, J, X, Q, Z)를 암호문 글자 빈도 순서에 그대로 대응시킨 것입니다. 26글자를 줄 세우는 경우의 수는 26! ≈ 4.03 × 10²⁶입니다.<br>
+실험 2: 인수분해는 2부터 곱한 수의 제곱근까지 차례로 나눠 보는 가장 단순한 방법으로 했습니다. 실제로는 훨씬 빠른 방법들이 있지만, 600자리가 넘는 수 앞에서는 그 방법들로도 오늘날의 컴퓨터로 끝낼 수 없습니다. 아래의 어림은 이 단순한 방법을 기준으로 한 것입니다.<br>
+실험 3: 푸는 수 d는 (잠그는 수 × d)를 (p−1)(q−1)로 나눈 나머지가 1이 되는 수입니다. 실제 RSA는 수백 자리 소수를 쓰고, 같은 숫자가 늘 같은 암호문이 되지 않도록 덧붙이는 장치도 함께 씁니다. 여기서는 뼈대만 보입니다.</p>
 </main>
 <script>
 {
@@ -205,7 +205,7 @@ $('sguess').addEventListener('click',()=>{Sb.g={};order().forEach((c,i)=>Sb.g[c]
 $('sclr').addEventListener('click',()=>{Sb.g={};renderS()});$('snew').addEventListener('click',newKey);
 $('sans').addEventListener('click',()=>{Sb.g={};order().forEach(c=>Sb.g[c]=Sb.inv[c]);renderS()});
 
-/* 실험 둘 */
+/* 실험 2 */
 let fr=rng(42);const isP=n=>{if(n<2)return false;if(n%2===0)return n===2;for(let i=3;i*i<=n;i+=2)if(n%i===0)return false;return true};
 function rp(d){const lo=d===1?2:10**(d-1),hi=10**d-1;for(;;){const n=lo+Math.floor(fr()*(hi-lo+1));if(isP(n))return n}}
 const F={p:61,q:53,n:3233,done:false,hist:[]};
@@ -221,7 +221,7 @@ $('fnew').addEventListener('click',()=>{const d=+$('fd').value;let p=rp(d),q=rp(
 $('ffac').addEventListener('click',()=>{const t0=performance.now(),[a,c]=trial(F.n),ms=performance.now()-t0;F.done={a,c,ms};F.hist.unshift({n:F.n,c,ms});F.hist=F.hist.slice(0,8);renderF()});
 document.querySelector('#fp button').addEventListener('click',()=>{F.p=53;F.q=61;F.n=3233;F.done=false;$('fd').value=2;renderF()});
 
-/* 실험 셋 */
+/* 실험 3 */
 const PR=[3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function inv(e,m){let [a,b,x,y]=[e,m,1,0];while(b){const q=Math.floor(a/b);[a,b]=[b,a-q*b];[x,y]=[y,x-q*y]}return((x%m)+m)%m}
@@ -252,7 +252,7 @@ function renderSig(){const {n,e,d}=K;if(!SG){$('st3s').textContent='메시지 �
   const v=mp(SG.s,e,n),ok=v===SG.m;$('st3s').innerHTML=`메시지 <b>${SG.m}</b>, 서명 <b>${SG.s}</b> (= ${SG.m0}${SUP(d)}을 ${jo(n,'으로','로')} 나눈 나머지).<br>받는 쪽 확인: 서명을 ${pw(e)}하면 ${v} → `+(ok?'<span style="color:var(--grn);font-weight:700">메시지와 같습니다. 개인키를 가진 사람이 보낸 것이 맞습니다.</span>':`<span style="color:var(--red);font-weight:700">메시지(${SG.m})와 다릅니다. 도중에 바뀌었거나 다른 사람이 만든 서명입니다.</span>`)}
 $('ssign').addEventListener('click',()=>{keys();let m=Math.max(0,Math.min(K.n-1,Math.floor(+$('sm').value||0)));$('sm').value=m;SG={m,m0:m,s:mp(m,K.d,K.n)};renderSig()});
 $('stamp').addEventListener('click',()=>{if(!SG)return;SG.m=(SG.m+1)%K.n;$('sm').value=SG.m;renderSig()});
-$('atk').addEventListener('click',()=>{keys();const [a,c]=trial(K.n),b=K.n/a,ph=(a-1)*(b-1),dd=inv(K.e,ph);$('st3a').innerHTML=`${jo(ni(K.n),'을','를')} 2부터 나눠 보니 ${c}번 만에 ${a} × ${jo(b,'으로','로')} 갈렸습니다. 그러면 (${a}−1) × (${b}−1) = ${ph}, 푸는 수는 <b>${dd}</b>입니다. 이렇게 작은 n이라 순식간에 열렸지만, 실험 둘에서 본 것처럼 n이 600자리라면 이 첫 단계에서 막힙니다.`});
+$('atk').addEventListener('click',()=>{keys();const [a,c]=trial(K.n),b=K.n/a,ph=(a-1)*(b-1),dd=inv(K.e,ph);$('st3a').innerHTML=`${jo(ni(K.n),'을','를')} 2부터 나눠 보니 ${c}번 만에 ${a} × ${jo(b,'으로','로')} 갈렸습니다. 그러면 (${a}−1) × (${b}−1) = ${ph}, 푸는 수는 <b>${dd}</b>입니다. 이렇게 작은 n이라 순식간에 열렸지만, 실험 2에서 본 것처럼 n이 600자리라면 이 첫 단계에서 막힙니다.`});
 $('rp').addEventListener('change',()=>{fillE(+$('re').value);SG=null;renderR()});$('rq').addEventListener('change',()=>{fillE(+$('re').value);SG=null;renderR()});
 $('re').addEventListener('change',()=>{SG=null;renderR()});$('rm').addEventListener('input',renderR);$('rw').addEventListener('input',renderW);
 
