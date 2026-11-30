@@ -16,8 +16,12 @@ main{max-width:980px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,18px)}
 h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:0 0 12px}
 .lede{color:var(--mute);max-width:62ch;margin:0 0 32px}
 ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-li a{display:block;height:100%;padding:18px 18px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--rule);color:inherit;text-decoration:none;transition:border-color .15s}
-li a:hover{border-color:var(--blue)}
+ol>li{display:flex;flex-direction:column;border-radius:12px;background:var(--panel);border:1px solid var(--rule);transition:border-color .15s}
+ol>li:hover{border-color:var(--blue)}
+ol>li>a{display:block;flex:1;padding:18px 18px 10px;border-radius:12px;color:inherit;text-decoration:none}
+.exps{list-style:none;margin:0;padding:4px 18px 14px;border-top:1px dashed var(--rule);font-size:13.5px}
+.exps a{display:block;padding:4px 0;color:var(--blue);text-decoration:none;line-height:1.45}
+.exps a:hover{text-decoration:underline}
 li a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ch{font-size:13px;font-weight:700;color:var(--red)}
 h2{font-size:19px;margin:2px 0 6px;color:var(--navy)}
@@ -31,21 +35,21 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);font-si
 <h1>손으로 해 보는 선택의 수학</h1>
 <p class="lede">책에서 읽은 셈과 규칙을 브라우저에서 직접 해 볼 수 있게 만든 페이지들입니다. 설치할 것은 없고, 휴대전화에서도 열립니다. 모든 계산은 여러분의 브라우저 안에서 이루어집니다.</p>
 <ol>
-<li><a href="ch01-expectation.html"><span class="ch">1장</span><h2>불확실한 것에 값을 매기다</h2><p>멈춘 승부의 판돈을 앞으로의 확률로 나누고, 기댓값이 분포의 무게중심임을 확인하고, 기댓값이 무한대인 게임이 왜 몇 원짜리인지 봅니다.</p></a></li>
-<li><a href="ch02-intuition.html"><span class="ch">2장</span><h2>직관이 무너지는 자리</h2><p>곱으로 불어나는 변화, 양성인데 환자가 아닌 사람들, 몬티 홀의 문을 직접 세고 바꿔 보며 직관이 어디서 빗나가는지 확인합니다.</p></a></li>
-<li><a href="ch03-bayes.html"><span class="ch">3장</span><h2>믿음을 갱신하는 법</h2><p>동전을 던질 때마다 ‘무게 동전일 확률’이 어떻게 바뀌는지 베이즈의 셈으로 따라가고, 출발점이 다른 두 사람이 같은 증거 앞에서 한곳으로 모이는 것을 봅니다.</p></a></li>
-<li><a href="ch04-stopping.html"><span class="ch">4장</span><h2>언제 멈출 것인가</h2><p>지원자를 한 명씩 만나며 직접 골라 보고, 관찰에 쓰는 몫을 바꿔 가며 37퍼센트 법칙을 확인합니다.</p></a></li>
-<li><a href="ch05-voting.html"><span class="ch">5장</span><h2>같은 표, 다른 승자</h2><p>같은 순위표를 다섯 가지 방식으로 세어 당선자가 어떻게 갈리는지 보고, 선거구 경계선만 바꾸어 의석이 달라지는 것을 확인합니다.</p></a></li>
-<li><a href="ch06-power.html"><span class="ch">6장</span><h2>표의 무게가 곧 권력일까</h2><p>표의 무게와 정족수를 바꾸며 반자프·섀플리–슈빅 권력 지수를 직접 세고, 표를 가졌는데 권력이 0인 사람을 찾아봅니다.</p></a></li>
-<li><a href="ch07-auction.html"><span class="ch">7장</span><h2>값을 매겨 파는 법</h2><p>네 가지 경매를 같은 사람들로 치러 보고, 둘째가격 경매에서 정직이 최선인 까닭과 이기고도 손해 보는 승자의 저주를 확인합니다.</p></a></li>
-<li><a href="ch08-division.html"><span class="ch">8장</span><h2>공평하게 나누기</h2><p>입맛이 다른 세 사람이 케이크를 나눕니다. 자르고 고르기, 움직이는 칼, 셀프리지–콘웨이 절차를 따라가고, 부러움 없는 방세 구간을 찾아봅니다.</p></a></li>
-<li><a href="ch09-matching.html"><span class="ch">9장</span><h2>흔들리지 않는 짝 찾기</h2><p>직접 짝을 지어 불안정 쌍을 찾고, 게일–섀플리의 잠정 수락을 한 걸음씩 돌려 보며, 누가 제안하느냐에 따라 결과가 누구에게 유리해지는지 봅니다.</p></a></li>
-<li><a href="ch10-seats.html"><span class="ch">10장</span><h2>의석을 어떻게 나눌까</h2><p>같은 인구를 다섯 가지 방식으로 나누어 보고, 의석을 한 석씩 늘리며 어느 주의 의석이 오히려 줄어드는 앨라배마 역설을 찾아봅니다.</p></a></li>
-<li><a href="ch11-checkdigit.html"><span class="ch">11장</span><h2>틀린 숫자를 잡아내는 법</h2><p>바코드·신용카드·ISBN의 마지막 한 자리를 직접 계산하고, 한 자리를 바꾸거나 두 자리를 뒤바꿔 검사가 어떤 실수를 잡고 놓치는지 봅니다.</p></a></li>
-<li><a href="ch12-information.html"><span class="ch">12장</span><h2>정보의 무게를 재다</h2><p>드문 소식이 왜 더 많은 비트인지, 스무고개 질문 하나가 왜 1비트인지 확인하고, 엔트로피가 압축의 바닥임을 글과 그림으로 봅니다.</p></a></li>
-<li><a href="ch13-cipher.html"><span class="ch">13장</span><h2>비밀을 지키는 법</h2><p>시저 암호와 치환 암호를 직접 깨 보고, 곱하기와 인수분해의 비대칭을 재 보고, 세제곱으로 잠그고 일곱제곱으로 푸는 RSA와 전자서명을 따라갑니다.</p></a></li>
-<li><a href="ch14-games.html"><span class="ch">14장</span><h2>서로의 수를 읽다</h2><p>보수표에서 내시 균형을 찾고, 반복 죄수의 딜레마를 직접 두어 본 뒤, 액설로드처럼 전략들의 대회와 생태계를 돌려 협력이 살아남는지 봅니다.</p></a></li>
-<li><a href="ch15-graphs.html"><span class="ch">15장</span><h2>점과 선으로 푸는 세상</h2><p>다리를 더하고 빼며 한붓그리기가 언제 가능한지 확인하고, 싼 변부터 골라 모두를 잇는 나무를 키우고, 링크를 바꾸며 페이지랭크를 매겨 봅니다.</p></a></li>
+<li><a href="ch01-expectation.html"><span class="ch">1장</span><h2>불확실한 것에 값을 매기다</h2><p>멈춘 승부의 판돈을 앞으로의 확률로 나누고, 기댓값이 분포의 무게중심임을 확인하고, 기댓값이 무한대인 게임이 왜 몇 원짜리인지 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch01-expectation.html?only=1">실험 1 · 점수의 문제</a></li><li><a href="ch01-expectation.html?only=2">실험 2 · 무게중심에 값이 있다</a></li><li><a href="ch01-expectation.html?only=3">실험 3 · 무한대의 상금, 왜 돈을 걸지 않나</a></li></ul></li>
+<li><a href="ch02-intuition.html"><span class="ch">2장</span><h2>직관이 무너지는 자리</h2><p>곱으로 불어나는 변화, 양성인데 환자가 아닌 사람들, 몬티 홀의 문을 직접 세고 바꿔 보며 직관이 어디서 빗나가는지 확인합니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch02-intuition.html?only=1">실험 1 · 덧셈의 감, 곱셈의 현실</a></li><li><a href="ch02-intuition.html?only=2">실험 2 · 양성인데, 환자가 아니라고?</a></li><li><a href="ch02-intuition.html?only=3">실험 3 · 문을 바꿔야 할까</a></li></ul></li>
+<li><a href="ch03-bayes.html"><span class="ch">3장</span><h2>믿음을 갱신하는 법</h2><p>동전을 던질 때마다 ‘무게 동전일 확률’이 어떻게 바뀌는지 베이즈의 셈으로 따라가고, 출발점이 다른 두 사람이 같은 증거 앞에서 한곳으로 모이는 것을 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch03-bayes.html?only=1">실험 1 · 동전 하나로 따라가 보기</a></li><li><a href="ch03-bayes.html?only=2">실험 2 · 출발점이 달라도, 증거가 충분하면</a></li></ul></li>
+<li><a href="ch04-stopping.html"><span class="ch">4장</span><h2>언제 멈출 것인가</h2><p>지원자를 한 명씩 만나며 직접 골라 보고, 관찰에 쓰는 몫을 바꿔 가며 37퍼센트 법칙을 확인합니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch04-stopping.html?only=1">실험 1 · 직접 면접해 보기</a></li><li><a href="ch04-stopping.html?only=2">실험 2 · 지원자가 셋일 때</a></li><li><a href="ch04-stopping.html?only=3">실험 3 · 마법의 숫자, 37퍼센트</a></li></ul></li>
+<li><a href="ch05-voting.html"><span class="ch">5장</span><h2>같은 표, 다른 승자</h2><p>같은 순위표를 다섯 가지 방식으로 세어 당선자가 어떻게 갈리는지 보고, 선거구 경계선만 바꾸어 의석이 달라지는 것을 확인합니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch05-voting.html?only=1">실험 1 · 다섯 가지 셈</a></li><li><a href="ch05-voting.html?only=2">실험 2 · 표가 아니라 경계선을 그리다</a></li></ul></li>
+<li><a href="ch06-power.html"><span class="ch">6장</span><h2>표의 무게가 곧 권력일까</h2><p>표의 무게와 정족수를 바꾸며 반자프·섀플리–슈빅 권력 지수를 직접 세고, 표를 가졌는데 권력이 0인 사람을 찾아봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch06-power.html?only=1">반자프: 승리 연합에서 결정적인 사람 세기</a></li><li><a href="ch06-power.html?only=2">섀플리–슈빅: 줄을 설 때 정족수를 채우는 사람 세기</a></li></ul></li>
+<li><a href="ch07-auction.html"><span class="ch">7장</span><h2>값을 매겨 파는 법</h2><p>네 가지 경매를 같은 사람들로 치러 보고, 둘째가격 경매에서 정직이 최선인 까닭과 이기고도 손해 보는 승자의 저주를 확인합니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch07-auction.html?only=1">실험 1 · 네 가지 경매</a></li><li><a href="ch07-auction.html?only=2">실험 2 · 둘째 값을 내라, 정직이 최선이 되는 규칙</a></li><li><a href="ch07-auction.html?only=3">실험 3 · 이기고도 손해 보는 저주</a></li></ul></li>
+<li><a href="ch08-division.html"><span class="ch">8장</span><h2>공평하게 나누기</h2><p>입맛이 다른 세 사람이 케이크를 나눕니다. 자르고 고르기, 움직이는 칼, 셀프리지–콘웨이 절차를 따라가고, 부러움 없는 방세 구간을 찾아봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch08-division.html?only=1">실험 1 · 너 자르고, 나 고르기</a></li><li><a href="ch08-division.html?only=2">실험 2 · 셀프리지–콘웨이: 세 사람의 부러움 없는 분배</a></li><li><a href="ch08-division.html?only=3">실험 3 · 쪼갤 수 없는 것은 돈으로</a></li></ul></li>
+<li><a href="ch09-matching.html"><span class="ch">9장</span><h2>흔들리지 않는 짝 찾기</h2><p>직접 짝을 지어 불안정 쌍을 찾고, 게일–섀플리의 잠정 수락을 한 걸음씩 돌려 보며, 누가 제안하느냐에 따라 결과가 누구에게 유리해지는지 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch09-matching.html?only=1">실험 1 · 흔들리는 짝, 흔들리지 않는 짝</a></li><li><a href="ch09-matching.html?only=2">실험 2 · 제안하고, 보류하고, 거절하라</a></li><li><a href="ch09-matching.html?only=3">실험 3 · 누구에게 유리한가</a></li></ul></li>
+<li><a href="ch10-seats.html"><span class="ch">10장</span><h2>의석을 어떻게 나눌까</h2><p>같은 인구를 다섯 가지 방식으로 나누어 보고, 의석을 한 석씩 늘리며 어느 주의 의석이 오히려 줄어드는 앨라배마 역설을 찾아봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch10-seats.html?only=1">실험 1 · 같은 인구, 다섯 가지 배분</a></li><li><a href="ch10-seats.html?only=2">실험 2 · 의석을 늘렸는데, 줄어든다</a></li></ul></li>
+<li><a href="ch11-checkdigit.html"><span class="ch">11장</span><h2>틀린 숫자를 잡아내는 법</h2><p>바코드·신용카드·ISBN의 마지막 한 자리를 직접 계산하고, 한 자리를 바꾸거나 두 자리를 뒤바꿔 검사가 어떤 실수를 잡고 놓치는지 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch11-checkdigit.html?only=1">실험 1 · 마지막 한 자리 구하기</a></li><li><a href="ch11-checkdigit.html?only=2">실험 2 · 실수를 넣어 보기</a></li><li><a href="ch11-checkdigit.html?only=3">실험 3 · 무엇을 잡고 무엇을 놓치나</a></li></ul></li>
+<li><a href="ch12-information.html"><span class="ch">12장</span><h2>정보의 무게를 재다</h2><p>드문 소식이 왜 더 많은 비트인지, 스무고개 질문 하나가 왜 1비트인지 확인하고, 엔트로피가 압축의 바닥임을 글과 그림으로 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch12-information.html?only=1">실험 1 · 놀라움이 곧 정보다</a></li><li><a href="ch12-information.html?only=2">실험 2 · 불확실할수록 무겁다, 그리고 압축의 바닥</a></li><li><a href="ch12-information.html?only=3">실험 3 · 같은 크기, 다른 무게</a></li></ul></li>
+<li><a href="ch13-cipher.html"><span class="ch">13장</span><h2>비밀을 지키는 법</h2><p>시저 암호와 치환 암호를 직접 깨 보고, 곱하기와 인수분해의 비대칭을 재 보고, 세제곱으로 잠그고 일곱제곱으로 푸는 RSA와 전자서명을 따라갑니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch13-cipher.html?only=1">실험 1 · 글자를 옮기던 시절</a></li><li><a href="ch13-cipher.html?only=2">실험 2 · 곱하기는 쉽고, 되돌리기는 어렵다</a></li><li><a href="ch13-cipher.html?only=3">실험 3 · 세제곱으로 잠그고 일곱제곱으로 푼다</a></li></ul></li>
+<li><a href="ch14-games.html"><span class="ch">14장</span><h2>서로의 수를 읽다</h2><p>보수표에서 내시 균형을 찾고, 반복 죄수의 딜레마를 직접 두어 본 뒤, 액설로드처럼 전략들의 대회와 생태계를 돌려 협력이 살아남는지 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch14-games.html?only=1">실험 1 · 균형은 어디에 있나</a></li><li><a href="ch14-games.html?only=2">실험 2 · 반복 죄수의 딜레마 직접 두기</a></li><li><a href="ch14-games.html?only=3">실험 3 · 액설로드의 대회</a></li></ul></li>
+<li><a href="ch15-graphs.html"><span class="ch">15장</span><h2>점과 선으로 푸는 세상</h2><p>다리를 더하고 빼며 한붓그리기가 언제 가능한지 확인하고, 싼 변부터 골라 모두를 잇는 나무를 키우고, 링크를 바꾸며 페이지랭크를 매겨 봅니다.</p></a><ul class="exps" aria-label="실험 바로 가기"><li><a href="ch15-graphs.html?only=1">실험 1 · 다리 건너기</a></li><li><a href="ch15-graphs.html?only=2">실험 2 · 가장 싸게 잇기</a></li><li><a href="ch15-graphs.html?only=3">실험 3 · 누가 중요한가: 페이지랭크</a></li></ul></li>
 </ol>
 <footer>조경희 · 국립목포해양대학교. 예시로 만든 숫자는 페이지마다 밝혀 두었습니다.</footer>
 </main>
