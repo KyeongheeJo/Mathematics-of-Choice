@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 </style>
 </head>
 <body><a href="index.html" style="display:inline-block;margin:14px 0 0 max(4vw,16px);font:14px/1 'Noto Sans KR',system-ui,sans-serif;padding:8px 12px;border-radius:8px;background:var(--panel);color:var(--navy);text-decoration:none;border:1px solid var(--rule)">← 실험 목록</a>
-<main class="band">
+<main class="band" data-single>
 <h1>표의 무게가 곧 권력일까</h1>
 <p class="lede">『선택의 수학』 6장의 실험대입니다. 투표자마다 표의 무게가 다른 가중치 투표에서, 무게와 정족수를 바꾸면 실제 권력이 어떻게 나뉘는지 두 가지 잣대(반자프, 섀플리–슈빅)로 바로 다시 셉니다.</p>
 
@@ -169,7 +169,7 @@ load('a');
 </style>
 <script>
 (()=>{
-  const main=document.querySelector('main');if(!main)return;
+  const main=document.querySelector('main');if(!main||main.hasAttribute('data-single'))return;
   const secs=[...main.children].filter(e=>e.matches('section.exp')&&e.querySelector('h2'));
   let hs,segs;
   if(secs.length>1){hs=secs.map(x=>x.querySelector('h2'));segs=secs.map(x=>[x])}
